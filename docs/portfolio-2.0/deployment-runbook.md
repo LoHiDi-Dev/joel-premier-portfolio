@@ -6,23 +6,20 @@
 - Vercel: `lohidi-devs-projects/joel-premier-portfolio`
 - Production URL: https://joel-premier-portfolio.vercel.app/
 - Production branch: `main`
-- Implementation branch: `feature/portfolio-2.0`
 
 Do not introduce a custom domain.
 
 ## Preview
 
-Push `feature/portfolio-2.0` and use the existing GitHub/Vercel integration. Verify the preview before any production promotion.
+Push the working branch and use the existing GitHub/Vercel integration. Verify the preview before any production promotion.
 
 ## Environment
 
-Set in Vercel:
+The application does not require database or admin authentication variables.
+
+Optional:
 
 - `NEXT_PUBLIC_SITE_URL`
-- `DATABASE_URL` if dashboard persistence is required
-- `AUTH_SECRET`
-- `ADMIN_ALLOWED_EMAIL`
-- `ADMIN_PASSWORD`
 
 Confirm Web Analytics and Speed Insights are enabled on the Vercel project.
 
@@ -42,10 +39,10 @@ Legacy URL `/Joel_Premier_Senior_Product_Designer_Resume.pdf` must redirect to t
 
 ## Production gate
 
-Production release requires owner approval. This implementation prepares a pull request; it does not merge or promote production automatically.
+Production release requires owner approval.
 
 ## Rollback
 
-1. In Vercel, promote the last known stable production deployment (`main` at `1398413` before this release).
+1. In Vercel, promote the last known stable production deployment.
 2. Confirm the previous public site is restored.
 3. Re-verify the résumé checksum of whichever document that deployment serves.

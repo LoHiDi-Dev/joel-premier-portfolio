@@ -4,8 +4,12 @@ import { useEffect, useRef } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { CASE_STUDY_SLUGS } from "@/lib/analytics/events";
-import { getCampaignIdFromClient, trackRecruitmentEvent } from "@/lib/analytics/client";
+import {
+  CASE_STUDY_SLUGS,
+  hasUtmAttribution,
+  readUtmFromSearchParams,
+} from "@/lib/analytics/events";
+import { trackRecruitmentEvent } from "@/lib/analytics/client";
 
 function pageIdFromPath(pathname: string): string {
   if (pathname === "/") return "home";
@@ -27,18 +31,15 @@ export function AnalyticsProvider() {
   const maxScroll = useRef(0);
 
   useEffect(() => {
-    if (pathname.startsWith("/admin")) return;
-
-    const campaignId = getCampaignIdFromClient();
     const pageId = pageIdFromPath(pathname);
     const caseStudySlug = caseStudySlugFromPath(pathname);
-    const ref = searchParams.get("ref");
+    const utm = readUtmFromSearchParams(searchParams);
 
-    if (ref && campaignId) {
+    if (hasUtmAttribution(utm)) {
       trackRecruitmentEvent(
         "campaign_landing",
-        { pageId, campaignId, placement: "url" },
-        { onceKey: `campaign_landing:${campaignId}:${pageId}` },
+        { pageId, placement: "url", ...utm },
+        { onceKey: `campaign_landing:${utm.utmCampaign ?? utm.utmSource ?? "utm"}:${pageId}` },
       );
     }
 
@@ -102,10 +103,6 @@ export function AnalyticsProvider() {
       window.removeEventListener("scroll", onScroll);
     };
   }, [pathname, searchParams]);
-
-  if (pathname.startsWith("/admin")) {
-    return null;
-  }
 
   return (
     <>

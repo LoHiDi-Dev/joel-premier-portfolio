@@ -48,11 +48,6 @@ export function Footer() {
   const variant = useFooterVariant();
   const classes = variantClasses[variant];
   const pathname = usePathname();
-
-  if (pathname.startsWith("/admin")) {
-    return null;
-  }
-
   return (
     <footer className={classes.footer} role="contentinfo">
       <div className="mx-auto max-w-[1280px]">

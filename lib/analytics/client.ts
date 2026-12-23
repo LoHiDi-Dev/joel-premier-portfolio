@@ -2,20 +2,11 @@
 
 import { track } from "@vercel/analytics";
 import {
-  CAMPAIGN_COOKIE,
   type AnalyticsEventName,
   type AnalyticsEventProperties,
-  sanitizeCampaignId,
+  readUtmFromSearchParams,
   sanitizeEventProperties,
 } from "@/lib/analytics/events";
-
-function readCookie(name: string): string | undefined {
-  if (typeof document === "undefined") return undefined;
-  const match = document.cookie
-    .split("; ")
-    .find((row) => row.startsWith(`${name}=`));
-  return match?.split("=")[1];
-}
 
 function deviceCategory(): AnalyticsEventProperties["deviceCategory"] {
   if (typeof window === "undefined") return "unknown";
@@ -27,8 +18,9 @@ function deviceCategory(): AnalyticsEventProperties["deviceCategory"] {
 
 const fired = new Set<string>();
 
-export function getCampaignIdFromClient(): string | undefined {
-  return sanitizeCampaignId(readCookie(CAMPAIGN_COOKIE));
+export function getUtmFromClient(): ReturnType<typeof readUtmFromSearchParams> {
+  if (typeof window === "undefined") return {};
+  return readUtmFromSearchParams(new URLSearchParams(window.location.search));
 }
 
 export function trackRecruitmentEvent(
@@ -43,12 +35,11 @@ export function trackRecruitmentEvent(
   if (fired.has(onceKey)) return;
   fired.add(onceKey);
 
-  const campaignId = properties.campaignId ?? getCampaignIdFromClient();
+  const utm = getUtmFromClient();
   const payload = sanitizeEventProperties({
+    ...utm,
     ...properties,
-    campaignId,
     deviceCategory: properties.deviceCategory ?? deviceCategory(),
-    trafficSource: properties.trafficSource ?? (campaignId ? "campaign" : undefined),
   });
 
   try {
@@ -56,11 +47,4 @@ export function trackRecruitmentEvent(
   } catch {
     // Analytics must never interrupt the public experience.
   }
-
-  void fetch("/api/analytics/events", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name, properties: payload }),
-    keepalive: true,
-  }).catch(() => undefined);
 }

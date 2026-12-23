@@ -27,7 +27,7 @@ In-progress Portfolio 2.0 work already on disk, uncommitted:
 - Central professional identity in `lib/professional.ts`
 - Authoritative PDF copy and résumé redirects in `next.config.ts`
 - Homepage designation, experience, expertise, and featured-work updates
-- Analytics, campaign, auth, Prisma, admin, sitemap, robots, and privacy scaffolding
+- Native Vercel Analytics, UTM campaign attribution, sitemap, robots, and privacy scaffolding
 
 ## Production content gaps
 
@@ -54,6 +54,6 @@ Five professional case studies exist: Jillamy, Ulta Beauty, Tractor Supply, Aetn
 ## Risks carried into implementation
 
 1. Replacing the PDF without cache-busting headers and legacy redirects would leave recruiters on the obsolete document.
-2. Analytics and the private dashboard cannot be fully verified in production until the preview/production deploy and environment variables exist.
+2. Native Vercel Analytics and Speed Insights are verified after the preview or production deploy.
 3. Vercel CLI is not authenticated in this environment; preview deploys depend on the existing GitHub integration after the branch is pushed.
-4. Dashboard persistence requires `DATABASE_URL`. Until that is provisioned, public pages must keep working and the dashboard must show a truthful not-configured state.
+4. The public site must continue to operate without a database or admin authentication secrets.

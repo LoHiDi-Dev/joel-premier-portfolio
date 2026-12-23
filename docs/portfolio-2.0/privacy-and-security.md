@@ -2,15 +2,12 @@
 
 ## Controls
 
-- Owner-only authentication with allowlisted email and password from environment variables
-- HttpOnly session cookie, 8-hour expiry
-- Same-origin checks on state-changing admin requests
-- Login and event rate limiting
-- Admin APIs return 401 when unauthenticated
-- CSV export strips formula prefixes
-- Campaign IDs are validated against `^[a-z0-9]{8,32}$`
-- No administrator credentials are committed
+- Public pages do not require authentication or a private dashboard
+- No administrator credentials or database connection strings are committed
+- Native Vercel Analytics and Speed Insights are the only analytics providers
+- UTM values are sanitized before they are attached to custom events
+- No first-party visitor database is maintained by this application
 
 ## Remaining provisioning
 
-Production secrets must be set in Vercel, not in Git. Database migrations should be applied with `npx prisma migrate deploy` after `DATABASE_URL` is available.
+Enable Web Analytics and Speed Insights on the existing Vercel project. No `DATABASE_URL`, `AUTH_SECRET`, `ADMIN_ALLOWED_EMAIL`, or `ADMIN_PASSWORD` values are required.

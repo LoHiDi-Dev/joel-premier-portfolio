@@ -11,7 +11,6 @@ Production: https://joel-premier-portfolio.vercel.app/
 - TypeScript
 - Tailwind CSS 4
 - Vercel Web Analytics and Speed Insights
-- Optional Prisma + PostgreSQL for Portfolio Intelligence
 
 ## Setup
 
@@ -23,12 +22,12 @@ npm run dev
 
 Open http://localhost:3000.
 
-The public site runs without analytics database credentials. The private dashboard requires the variables in `.env.example`.
+The public site does not require a database, authentication secrets, or an admin dashboard.
 
 ## Scripts
 
 - `npm run dev` – development server
-- `npm run build` – generate Prisma client and create a production build
+- `npm run build` – create a production build
 - `npm run start` – start the production server
 - `npm run lint` – ESLint
 - `npm run typecheck` – TypeScript
@@ -38,9 +37,9 @@ The public site runs without analytics database credentials. The private dashboa
 ## Architecture
 
 - `lib/professional.ts` – authoritative identity, résumé path, and employment data
-- `app/` – public pages, admin routes, and APIs
-- `components/` – public UI and admin dashboard
-- `docs/portfolio-2.0/` – audit, analytics, privacy, QA, and deployment notes
+- `app/` – public pages
+- `components/` – public UI
+- `docs/portfolio-2.0/` – content, analytics, privacy, and deployment notes
 
 ## Case studies
 

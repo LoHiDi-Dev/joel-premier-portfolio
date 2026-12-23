@@ -11,7 +11,13 @@ const AUTHORITATIVE_SHA =
 
 function walk(dir, files = []) {
   for (const entry of readdirSync(dir)) {
-    if (["node_modules", ".next", ".git", "output", "test-results", "playwright-report"].includes(entry)) continue;
+    if (
+      ["node_modules", ".next", ".git", "output", "test-results", "playwright-report", "tmp", "docs"].includes(
+        entry,
+      )
+    ) {
+      continue;
+    }
     const full = join(dir, entry);
     const stats = statSync(full);
     if (stats.isDirectory()) walk(full, files);
@@ -105,27 +111,40 @@ test("all five professional case studies remain published", () => {
   assert.equal(projects.includes('status: "coming-soon"'), false);
 });
 
-test("admin pages stay dynamic so runtime secrets can enable login", () => {
-  for (const file of [
-    "app/admin/login/page.tsx",
-    "app/admin/analytics/page.tsx",
-    "app/admin/campaigns/page.tsx",
-  ]) {
-    const source = readFileSync(join(ROOT, file), "utf8");
-    assert.match(source, /export const dynamic = "force-dynamic"/);
+test("custom analytics storage and admin authentication are removed", () => {
+  const pkg = readFileSync(join(ROOT, "package.json"), "utf8");
+  assert.equal(pkg.includes("prisma"), false);
+  assert.equal(pkg.includes("jose"), false);
+  assert.match(pkg, /"build": "next build"/);
+  assert.equal(pkg.includes("postinstall"), false);
+
+  const files = walk(ROOT).filter(
+    (file) =>
+      !file.includes("/docs/") &&
+      !file.includes("/tests/") &&
+      !file.includes("/e2e/") &&
+      !file.endsWith("package-lock.json"),
+  );
+  for (const file of files) {
+    const text = readFileSync(file, "utf8");
+    assert.equal(text.includes("DATABASE_URL"), false, file);
+    assert.equal(text.includes("AUTH_SECRET"), false, file);
+    assert.equal(text.includes("ADMIN_ALLOWED_EMAIL"), false, file);
+    assert.equal(text.includes("ADMIN_PASSWORD"), false, file);
+    assert.equal(text.includes("@prisma/client"), false, file);
+    assert.equal(text.includes("/api/analytics/events"), false, file);
   }
-  const session = readFileSync(join(ROOT, "lib/auth/session.ts"), "utf8");
-  const readFn = session.slice(session.indexOf("export async function readAdminSession"));
-  assert.ok(readFn.indexOf("await cookies()") < readFn.indexOf("if (!isAuthConfigured())"));
 });
 
-test("CSV helper strips formula injection prefixes", async () => {
-  const { toCsv } = await import("../lib/analytics/csv.ts").catch(() => ({ toCsv: null }));
-  if (!toCsv) {
-    const source = readFileSync(join(ROOT, "lib/analytics/csv.ts"), "utf8");
-    assert.match(source, /\^\[=\+\\-@\]/);
-    return;
-  }
-  const csv = toCsv(["Company"], [["=CMD"]]);
-  assert.equal(csv.includes("=CMD"), false);
+test("native Vercel analytics and UTM helpers remain available", () => {
+  const layout = readFileSync(join(ROOT, "app/layout.tsx"), "utf8");
+  const provider = readFileSync(join(ROOT, "components/AnalyticsProvider.tsx"), "utf8");
+  const client = readFileSync(join(ROOT, "lib/analytics/client.ts"), "utf8");
+  const events = readFileSync(join(ROOT, "lib/analytics/events.ts"), "utf8");
+  assert.match(layout, /AnalyticsProvider/);
+  assert.match(provider, /@vercel\/analytics\/next/);
+  assert.match(provider, /@vercel\/speed-insights\/next/);
+  assert.match(client, /track\(/);
+  assert.match(events, /utm_campaign/);
+  assert.match(events, /utm_source/);
 });
