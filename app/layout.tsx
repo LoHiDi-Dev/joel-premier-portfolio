@@ -10,16 +10,17 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://joel-premier-portfolio.vercel.app"),
   title: {
     default: "Joel Premier | Senior Product Designer | Open to New Opportunities",
     template: "%s | Joel Premier",
   },
   description:
-    "Senior Product Designer focused on complex digital products, systems thinking, and accessibility. Designing accessible, systems-driven digital experiences.",
+    "Senior Product Designer with 12+ years of experience across enterprise SaaS, e-commerce, healthcare and travel.",
   openGraph: {
     title: "Joel Premier | Senior Product Designer | Open to New Opportunities",
     description:
-      "Senior Product Designer focused on complex digital products, systems thinking, and accessibility.",
+      "Senior Product Designer specializing in UX strategy, digital products, enterprise SaaS and e-commerce.",
     type: "website",
   },
 };
