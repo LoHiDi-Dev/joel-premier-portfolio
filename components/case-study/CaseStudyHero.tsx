@@ -9,22 +9,18 @@ import { SECTION_MAX } from "./constants";
 
 interface CaseStudyHeroProps {
   project: CaseStudy;
-  heroTitle?: string;
-  heroSubtitle?: string;
   heroSupportingLine?: string;
   heroEyebrow?: string;
 }
 
 export function CaseStudyHero({
   project,
-  heroTitle,
-  heroSubtitle,
   heroSupportingLine,
   heroEyebrow,
 }: CaseStudyHeroProps) {
   const reducedMotion = Boolean(useReducedMotion());
-  const title = heroTitle ?? project.title;
-  const subtitle = heroSubtitle;
+  const title = project.title;
+  const specialization = project.specialization;
   const supportingLine = heroSupportingLine ?? project.summary;
   const eyebrow = heroEyebrow ?? "CASE STUDY";
   const heroSrc = project.caseStudyHeroImage ?? project.image;
@@ -38,7 +34,7 @@ export function CaseStudyHero({
     >
       <motion.div
         className="absolute inset-0"
-        initial="hidden"
+        initial={false}
         animate="visible"
         variants={fadeUpVariants(reducedMotion, 16)}
       >
@@ -65,7 +61,7 @@ export function CaseStudyHero({
 
       <motion.div
         className={`relative z-10 mx-auto flex min-h-[60svh] ${SECTION_MAX} flex-col px-4 pb-10 pt-16 sm:px-8 sm:pb-16 sm:pt-24 md:min-h-[90svh] md:px-12 md:pb-20 md:pt-[96px]`}
-        initial="hidden"
+        initial={false}
         animate="visible"
         variants={staggerContainerVariants(0.08)}
       >
@@ -88,19 +84,23 @@ export function CaseStudyHero({
           </motion.p>
           <motion.h1
             id="case-study-title"
-            className="mt-5 max-w-[11ch] text-[40px] font-medium leading-[0.92] tracking-[-1.4px] text-white sm:text-[56px] sm:tracking-[-1.8px] md:text-[82px] md:tracking-[-2.4px]"
+            className="mt-5 max-w-[16ch] text-[40px] font-medium leading-[0.92] tracking-[-1.4px] text-white sm:text-[56px] sm:tracking-[-1.8px] md:text-[82px] md:tracking-[-2.4px]"
             variants={fadeUpVariants(reducedMotion, 16)}
           >
             {title}
           </motion.h1>
-          {subtitle ? (
-            <motion.p
-              className="mt-6 text-[13px] font-semibold uppercase tracking-[1.6px] text-white/82 sm:text-[13px] md:text-[14px]"
-              variants={fadeUpVariants(reducedMotion, 16)}
-            >
-              {subtitle}
-            </motion.p>
-          ) : null}
+          <motion.p
+            className="mt-5 max-w-[40rem] text-[15px] leading-[1.45] text-white/82 sm:text-[17px] md:text-[20px] md:leading-[1.4]"
+            variants={fadeUpVariants(reducedMotion, 16)}
+          >
+            {specialization}
+          </motion.p>
+          <motion.p
+            className="mt-4 text-[12px] font-semibold uppercase tracking-[1.8px] text-white/78 sm:text-[13px]"
+            variants={fadeUpVariants(reducedMotion, 16)}
+          >
+            Role <span className="font-semibold">·</span> {project.role}
+          </motion.p>
           <motion.p
             className="mt-5 max-w-full whitespace-pre-line text-[16px] leading-[1.55] text-white/92 sm:text-[19px] sm:leading-[1.5] md:text-[25px] md:leading-[1.38]"
             variants={fadeUpVariants(reducedMotion, 16)}

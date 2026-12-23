@@ -49,3 +49,20 @@ h3 + p,
 p.whitespace-pre-line {
   text-wrap: balance;
 }
+
+@media print {
+  header,
+  footer,
+  nav,
+  [aria-label="Back to top"] {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+  }
+
+  a[href]::after {
+    content: none !important;
+  }
+}

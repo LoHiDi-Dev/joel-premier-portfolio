@@ -159,7 +159,6 @@ export function Header({ heroOverlay = false }: HeaderProps) {
       >
         <Link
           href="/"
-          aria-label="Joel Premier - Home"
           onClick={(e) => {
             if (pathname === "/") {
               e.preventDefault();
@@ -205,7 +204,7 @@ export function Header({ heroOverlay = false }: HeaderProps) {
                 : "border-[#171717] bg-white text-[#171717] hover:bg-[#171717] hover:text-white focus:bg-[#171717] focus:text-white"
             }`}
           >
-            Resume
+            Résumé
           </Link>
         </div>
 
@@ -289,7 +288,7 @@ export function Header({ heroOverlay = false }: HeaderProps) {
                 onClick={closeMenu}
                 className="mt-2 flex h-12 items-center justify-center rounded-full bg-black px-6 text-base font-medium text-white transition-colors hover:bg-neutral-800 focus:bg-neutral-800 focus:outline-none"
               >
-                Resume
+                Résumé
               </Link>
             </motion.div>
           </motion.div>

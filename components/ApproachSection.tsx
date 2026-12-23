@@ -23,9 +23,7 @@ export function ApproachSection() {
           <SectionHeading
             headingId="approach-heading"
             title="Designing for Clarity"
-            description={
-              "Using product strategy, accessibility, and systems\u00A0thinking\nto simplify complex digital experiences."
-            }
+            description="Combining product strategy, systems thinking, and technical fluency to simplify complex digital experiences."
             centered
           />
         </div>

@@ -71,48 +71,18 @@ const JILLAMY_ASSETS = {
 export function getJillamyCaseStudyConfig(): CaseStudyPageConfig {
   const evidenceChapters: EvidenceChapter[] = [
     {
-      label: "ACCESS & IDENTITY",
-      title: "Starting with who is working–and where.",
+      label: "ACCESS, IDENTITY & WORKFORCE MANAGEMENT",
+      title: "Establishing who is working, where, and with what access.",
       paragraphs: [
-        "Access to an operational system begins with context.",
-        "The JIM sign-in experience combines work location, identity, credentials, and shared-device behavior to establish the user's operating context before work begins.",
-        "Rather than treating authentication as a generic login step, the experience accounts for warehouse environments where users may work across locations or access JIM from shared devices.",
+        "Warehouse work begins with context: location, identity, and the responsibilities attached to each role.",
+        "I designed sign-in, user management, and permissions as one access model so associates, supervisors, and managers could enter the same product without seeing the same tools. Role and employment type determine interface visibility, while activity history keeps operational actions attributable.",
       ],
       visuals: [
-        mkScreenshot({
-          src: JILLAMY_ASSETS.signIn,
-          alt: "JIM Operations sign-in screen with work location selection, User ID, PIN, and shared-device option.",
-          caption:
-            "Location, identity, credentials, and shared-device behavior establish operational context at sign-in.",
-          label: "Sign-in & location context",
-          treatment: "support",
-          aspectClass: "aspect-[4/3]",
-        }),
-      ],
-    },
-    {
-      label: "ROLES & PERMISSIONS",
-      title: "Managing people without opening up everything.",
-      paragraphs: [
-        "Different responsibilities require different levels of access.",
-        "I structured user management around roles and permissions so managers could control who could enter specific parts of JIM without creating entirely separate products for each type of user.",
-        "This allowed one operational system to support different responsibilities while keeping access intentional and manageable.",
-      ],
-      visuals: [
-        mkScreenshot({
-          src: JILLAMY_ASSETS.usersHub,
-          alt: "JIM Operations Users tab showing the User Management entry point within the Manager Hub.",
-          caption:
-            "Managers can create and maintain users within the same operational environment.",
-          label: "User Management",
-          treatment: "support",
-          aspectClass: "aspect-[4/3]",
-        }),
         mkScreenshot({
           src: JILLAMY_ASSETS.addUser,
           alt: "JIM Operations Add User screen with role, employment type, and generated User ID and PIN fields.",
           caption:
-            "Role-based permissions control which areas and actions are available to each user.",
+            "Role and employment type determine access level, dashboard visibility, and generated credentials.",
           label: "Add User",
           treatment: "support",
           aspectClass: "aspect-[4/3]",
@@ -120,18 +90,18 @@ export function getJillamyCaseStudyConfig(): CaseStudyPageConfig {
       ],
     },
     {
-      label: "INVENTORY",
-      title: "Making inventory state visible and actionable.",
+      label: "INVENTORY & RECEIVING",
+      title: "Making inventory state and inbound verification visible.",
       paragraphs: [
-        "Inventory needed to communicate more than a quantity.",
-        "I designed the experience to bring SKU identity, location, count, status, notes, and activity into one operational view so users could understand the current state and act without moving between disconnected screens.",
+        "Inventory needed to communicate more than a quantity. SKU identity, location, count, status, notes, and activity had to sit in one operational view.",
+        "Receiving followed the same principle: expected quantities, scanning, and verification created a clear path from arrival to confirmed inventory, so accuracy was designed into the workflow rather than checked after the fact.",
       ],
       visuals: [
         mkScreenshot({
           src: JILLAMY_ASSETS.inventory,
           alt: "JIM Operations Inventory Count screen showing SKU details, bin location, quantity, notes, and activity history.",
           caption:
-            "SKU details bring quantity, location, status, and activity together in one operational view.",
+            "SKU details bring quantity, location, status, notes, and activity together in one operational view.",
           label: "Inventory Count",
           treatment: "support",
           aspectClass: "aspect-[4/3]",
@@ -139,49 +109,11 @@ export function getJillamyCaseStudyConfig(): CaseStudyPageConfig {
       ],
     },
     {
-      label: "RECEIVING",
-      title: "Turning incoming inventory into a structured verification workflow.",
+      label: "PICKING, SHIPPING & TASK COMPLETION",
+      title: "Connecting assigned work to sequence, status, and completion.",
       paragraphs: [
-        "Receiving introduces new inventory into the system, so accuracy and progression needed to be clear from the beginning.",
-        "I structured the workflow around expected quantities, box counts, scanning, and verification so associates could move from arrival to confirmed inventory through a predictable sequence.",
-      ],
-      visuals: [
-        mkScreenshot({
-          src: JILLAMY_ASSETS.incoming,
-          alt: "JIM Operations Start Incoming screen with generated batch ID, expected quantities, and scan verification panel.",
-          caption:
-            "Expected quantities, scanning, and verification create a clear path from arrival to confirmed inventory.",
-          label: "Start Incoming",
-          treatment: "support",
-          aspectClass: "aspect-[4/3]",
-        }),
-      ],
-    },
-    {
-      label: "PICKING",
-      title: "Connecting inventory to people and work.",
-      paragraphs: [
-        "Picking turns available inventory into assigned operational work.",
-        "I designed the workflow to make the relationship between the item, required quantity, assigned user, and task status clear so associates could understand what needed to be picked and managers could maintain visibility into progress.",
-      ],
-      visuals: [
-        mkScreenshot({
-          src: JILLAMY_ASSETS.picking,
-          alt: "JIM Operations Create Pick Batch screen with batch details, SKU context, quantity, and assigned picker.",
-          caption:
-            "Picking connects inventory requirements with assignment, quantity, and task progression.",
-          label: "Create Pick Batch",
-          treatment: "support",
-          aspectClass: "aspect-[4/3]",
-        }),
-      ],
-    },
-    {
-      label: "SHIPPING",
-      title: "Making sequence and dependency visible.",
-      paragraphs: [
-        "Shipping depends on several actions happening in the correct order.",
-        "I structured the experience as a progressive workflow so users could see what was complete, what was currently actionable, and what remained locked until the required step was finished.",
+        "Picking turns available inventory into assigned work. Shipping depends on several actions happening in the correct order.",
+        "I designed these workflows so users could see what was assigned, what was currently actionable, and what remained locked until the required step was finished. Activity tracking closes the loop by preserving who completed the work and when.",
       ],
       visuals: [
         mkScreenshot({
@@ -195,46 +127,19 @@ export function getJillamyCaseStudyConfig(): CaseStudyPageConfig {
         }),
       ],
     },
-    {
-      label: "OPERATIONAL ACCOUNTABILITY",
-      title: "Closing the loop on operational work.",
-      paragraphs: [
-        "Completing a task is only part of the operational story.",
-        "JIM preserves activity across inventory, receiving, picking, shipping, returns, and user actions so managers can understand what happened, who performed the action, and when it occurred.",
-      ],
-      visuals: [
-        mkScreenshot({
-          src: JILLAMY_ASSETS.reviewActivity,
-          alt: "JIM Operations Review Activity screen with filters for user, date range, and SKU across operational modules.",
-          caption:
-            "Operational activity provides a shared record across warehouse workflows.",
-          label: "Review Activity",
-          treatment: "support",
-          aspectClass: "aspect-[4/3]",
-        }),
-        mkScreenshot({
-          src: JILLAMY_ASSETS.tracking,
-          alt: "JIM Operations Tracking and Tracing screen showing daily summary states and auditability notes for warehouse progress.",
-          caption:
-            "Detailed history preserves user, action, status, and timing context for review.",
-          label: "Tracking & Tracing",
-          treatment: "support",
-          aspectClass: "aspect-[4/3]",
-        }),
-      ],
-    },
   ];
 
   return {
     heroEyebrow: "CASE STUDY",
     heroTitle: "Jillamy",
     heroSupportingLine:
-      "Designing and building a unified platform for complex warehouse operations.",
+      "Designing an enterprise warehouse management platform that simplifies complex operational workflows and supports workforce accountability.",
     heroMetaRow: [
-      { label: "ROLE", value: "Senior Product Designer" },
+      { label: "ROLE", value: "Senior Product Designer (Contract)" },
+      { label: "PERIOD", value: "Nov 2025 – Dec 2026" },
       {
         label: "SCOPE",
-        value: "Product Architecture, UX/UI,\nB2B Operations & Full-Stack Implementation",
+        value: "Product architecture, UX/UI,\nand engineering collaboration",
       },
       {
         label: "FOCUS",
@@ -246,10 +151,8 @@ export function getJillamyCaseStudyConfig(): CaseStudyPageConfig {
       title: "Designing the product and the system behind it.",
       editorialMeasure: true,
       paragraphs: [
-        "JIM Operations is a B2B warehouse platform I designed from the ground up, connecting people, inventory, and workflows across day-to-day fulfillment.",
-        "I owned the experience from product structure and workflow architecture through interface design and full-stack implementation–designing how roles, permissions, inventory states, and operational workflows work together as one connected system.",
-        "My focus was to make complex warehouse operations easier to understand and execute, while giving different users the right level of access, context, and accountability across inventory counting, receiving, picking, shipping, returns, and activity tracking.",
-        "The result was a unified operational experience where multiple roles and workflows could work within the same product without sacrificing clarity, consistency, or traceability.",
+        "As Senior Product Designer (Contract) at Jillamy from November 2025 to December 2026, I designed JIM (Jillamy Inventory Management), an enterprise warehouse platform covering receiving, inventory, picking, packing, shipping, and workforce operations.",
+        "I owned end-to-end product design, from workflow architecture through interface design, and partnered with engineering on implementation, usability testing, and iteration. Role-based permissions, interface visibility, and activity history were treated as product architecture.",
       ],
     },
     challenge: {
@@ -258,16 +161,15 @@ export function getJillamyCaseStudyConfig(): CaseStudyPageConfig {
       editorialMeasure: true,
       paragraphs: [
         "Warehouse operations involve different people performing different responsibilities across shared inventory, locations, devices, and workflows.",
-        "A manager may need visibility across operations and user access. An associate may need to complete a focused warehouse task. Other workflows require scanning, quantity verification, assignment, sequential completion, or historical accountability.",
-        "The design challenge was to make these experiences feel like parts of one product without forcing every user or workflow into the same interface.",
-        "The system needed to balance role and access differences, warehouse-location context, fast task execution, shared-device usage, inventory visibility, sequential workflow dependencies, exception and status awareness, and operational traceability.",
+        "The design challenge was to make those experiences feel like parts of one product without forcing every user into the same interface, while preserving inventory visibility, sequential dependencies, and operational accountability.",
       ],
     },
     approach: {
       eyebrow: "APPROACH",
       title: "Designing the operating model before the individual screens.",
       paragraphs: [
-        "Before designing individual workflows, I structured JIM as one connected system–considering how users, access, warehouse tasks, and operational activity needed to work together.",
+        "Before designing individual workflows, I structured JIM as one connected system covering access, warehouse tasks, and operational activity.",
+        "I partnered with engineering through implementation, usability testing, and iteration so permissions, inventory records, and workflow states stayed consistent with the underlying system.",
       ],
       bullets: [
         "Defined a shared model for access, operations, and accountability across inventory, receiving, picking, shipping, returns, and user management.",
@@ -294,23 +196,13 @@ export function getJillamyCaseStudyConfig(): CaseStudyPageConfig {
       ],
     },
     evidenceSection: {
-      eyebrow: "PRODUCT EXPERIENCE",
-      title: "One system. Multiple roles.\nMultiple operational workflows.",
+      eyebrow: "DESIGN EVOLUTION",
+      title: "Three operational chapters that show how the system holds together.",
       paragraphs: [
-        "JIM connects different people and responsibilities within the same operational environment.",
-        "Rather than forcing every user into the same experience, I designed the product around role, access, task context, and the information required to move work forward.",
+        "Rather than documenting every module, these chapters show the access model, inventory accuracy, and task completion patterns that shaped JIM.",
       ],
     },
     evidenceChapters,
-    designToProduction: {
-      eyebrow: "DESIGN TO PRODUCTION",
-      title: "Taking the system beyond the prototype.",
-      paragraphs: [
-        "I carried JIM from experience architecture and interface design through full-stack implementation, turning the product vision into a functioning application.",
-        "Building the product meant designing with the underlying system in mind–how users and roles are represented, how permissions shape the experience, how operational records persist, and how workflow states move from one action to the next.",
-        "Working across design and implementation became another layer of product validation, exposing edge cases, state dependencies, and interaction details that static screens alone could not reveal.",
-      ],
-    },
     designAreas: {
       eyebrow: "KEY DESIGN DECISIONS",
       title: "The decisions that made a complex operational system feel coherent.",
@@ -319,22 +211,22 @@ export function getJillamyCaseStudyConfig(): CaseStudyPageConfig {
         {
           title: "Role-Based Without Becoming Fragmented",
           description:
-            "Different users require different levels of access and responsibility without feeling like they are using separate products. Shared navigation, interaction patterns, status language, and visual structure keep JIM consistent while roles and permissions determine what each user can access.",
+            "Shared navigation, status language, and visual structure keep JIM consistent while roles and permissions determine what each user can access.",
         },
         {
           title: "Operational Context Before Action",
           description:
-            "Key actions are paired with the information needed to make them confidently–SKU details before quantity decisions, inventory location before picking, expected counts before verification, and user identity before operational activity.",
+            "Key actions are paired with the information needed to make them confidently, including SKU details, location, expected counts, and user identity.",
         },
         {
           title: "Explicit States and Dependencies",
           description:
-            "Warehouse work often depends on sequence. Locked steps, disabled actions, completion states, generated identifiers, and visible status make it clear what is available now, what has already happened, and what needs to happen next.",
+            "Locked steps, completion states, generated identifiers, and visible status make sequence and next actions clear during fulfillment.",
         },
         {
           title: "Accountability as a Product Pattern",
           description:
-            "Identity, timestamps, batch IDs, assignments, status, and activity history are integrated throughout the experience. Traceability becomes part of the everyday workflow rather than a separate reporting layer.",
+            "Identity, timestamps, assignments, and activity history make traceability part of the everyday workflow rather than a separate reporting layer.",
         },
       ],
     },
@@ -343,10 +235,8 @@ export function getJillamyCaseStudyConfig(): CaseStudyPageConfig {
       title: "Designing the system behind the screens.",
       editorialMeasure: true,
       paragraphs: [
-        "JIM reinforced that the interface is only the visible layer of a product.",
-        "Designing for warehouse operations meant thinking beyond individual screens to the relationships between people, permissions, inventory, workflow states, and accountability.",
-        "The goal was not to make every workflow identical, but to create enough shared structure that different tasks could still feel like parts of one coherent product.",
-        "That systems-level thinking shaped JIM from the beginning: simplify what users see without removing the context they need to understand what is happening and what to do next.",
+        "JIM reinforced that the interface is only the visible layer of a product. Designing for warehouse operations meant thinking beyond individual screens to people, permissions, inventory, workflow states, and accountability.",
+        "Engineering collaboration, usability testing, and user feedback kept those decisions grounded in a working operational product. The goal was shared structure: simplify what users see without removing the context they need to act.",
       ],
     },
   };
@@ -356,26 +246,26 @@ export function getAmericanAirlinesCaseStudyConfig(): CaseStudyPageConfig {
   return {
     heroMetaRow: [
       { label: "ROLE", value: "Senior Information Architect" },
+      { label: "PERIOD", value: "Apr 2014 – Dec 2018" },
       {
         label: "SCOPE",
-        value: "Travel Support, Mobile Utility, Account Flows & Payment",
+        value: "aa.com, mobile apps, kiosks, booking, and payment",
       },
       {
         label: "FOCUS",
-        value: "Information architecture, task flow, and clarity",
+        value: "Information architecture, transactional flows, and clarity",
       },
     ],
     heroEyebrow: "CASE STUDY",
     heroSupportingLine:
-      "Designing clearer travel journeys across service information, account flows, and payment.",
+      "Designing intuitive information architectures and transactional experiences across a complex digital travel ecosystem.",
     overview: {
       eyebrow: "OVERVIEW",
       title: "Designing structure across\na complex airline ecosystem.",
       editorialMeasure: true,
       paragraphs: [
-        "At American Airlines, I worked on selected digital experiences where the core challenge was not simply designing screens, but organizing complex information and making high-stakes travel tasks easier to navigate.",
-        "The work spanned airport-service content, Airside Mobile Passport, account ownership and localization flows, and review-and-pay experiences. Across each of these touchpoints, the goal was the same: improve clarity, reduce friction, and help travelers understand what they needed to do next.",
-        "Rather than treating each page as an isolated artifact, the work required systems thinking – structuring content, grouping actions more clearly, and creating stronger pathways across web and mobile experiences.",
+        "As Senior Information Architect at American Airlines Group Inc., I led information architecture and interaction design across aa.com, mobile applications, and airport kiosks, supporting booking, payment, check-in, and travel management.",
+        "I defined navigation structures, content hierarchies, user flows, and interaction patterns for complex transactional experiences, including the 2017 Basic Economy experience, baggage tracking, customer notifications, Review & Pay, and Finish Booking.",
       ],
     },
     challenge: {
@@ -383,24 +273,22 @@ export function getAmericanAirlinesCaseStudyConfig(): CaseStudyPageConfig {
       title: "Making high-stakes travel tasks easier to understand.",
       editorialMeasure: true,
       paragraphs: [
-        "Travel experiences carry pressure that many digital products do not. Users may be dealing with time constraints, airport processes, language issues, account details, or final payment decisions – often all within the same journey.",
-        "That meant the experience could not rely on users piecing things together on their own. Key flows needed clearer hierarchy, more useful grouping of information, and stronger guidance at moments where confusion could quickly erode confidence.",
-        "The challenge was not visual simplification alone. It was information architecture: helping travelers orient, decide, and proceed through complex tasks with greater confidence.",
+        "Travelers often had to compare fares, complete payment, and manage a trip under time pressure, across devices, and with incomplete context.",
+        "The challenge was information architecture: helping people orient, decide, and proceed through booking and post-booking tasks with clearer hierarchy and fewer ambiguous next steps.",
       ],
     },
     approach: {
       eyebrow: "APPROACH",
       title: "Using information architecture to bring order to the journey.",
       paragraphs: [
-        "My role focused on making complex experiences easier to use by improving how information was structured and how tasks unfolded across the journey.",
-        "That included clarifying content hierarchy on service and support pages, improving entry points into airport-related tools, strengthening the relationship between informational content and mobile utility, organizing account and localization flows more clearly, and making payment steps easier to parse, trust, and complete.",
-        "Across these efforts, the work balanced traveler needs with technical constraints, international considerations, and operational realities inside a large-scale airline platform.",
+        "I treated fare selection, booking, payment, and travel management as connected transactional journeys rather than isolated pages.",
+        "The work focused on content hierarchy, task sequencing, and explicit guidance at decision points, while remaining grounded in the technical and operational constraints of a large airline platform.",
       ],
       image: {
         src: AA_ASSETS.airsideWebExistingVsNew,
         alt: "Low-fidelity wireframes comparing existing and proposed web structure for Airside Mobile Passport within the Mobile and app section.",
         caption:
-          "Web IA explorations focused on clearer hierarchy, tab organization, and pathways into airport-support tools.",
+          "Documented IA explorations compared existing page structure with clearer hierarchy and pathways into travel-support tools.",
         label: "Web structure exploration",
         aspectClass: "aspect-[1024/460]",
         captionNowrap: false,
@@ -410,99 +298,28 @@ export function getAmericanAirlinesCaseStudyConfig(): CaseStudyPageConfig {
     },
     evidenceSection: {
       eyebrow: "DESIGN EVOLUTION",
-      title: "Key moments where structure and task flow improved the experience.",
+      title: "Three transactional chapters across fare selection, booking, and travel management.",
+      paragraphs: [
+        "Where original production screenshots are unavailable, the narrative stays text-led rather than using fabricated interfaces.",
+      ],
     },
     evidenceChapters: [
       {
-        label: "AIRSIDE MOBILE PASSPORT",
-        title: "Connecting travel support across web and mobile.",
+        label: "BASIC ECONOMY & FARE SELECTION",
+        title: "Making fare differences and restrictions comparable before commitment.",
         paragraphs: [
-          "The Airside Mobile Passport work focused on making an airport-support feature easier to find, easier to understand, and better aligned with mobile behavior.",
-          "The experience needed clearer entry points from the broader American Airlines ecosystem, a more legible page structure, and a stronger connection between informational content and in-app utility. The wireframes explored a cleaner architecture for the page, more deliberate tab organization, and clearer pathways into the tool itself.",
-          "This was not about adding more interface. It was about giving the feature a structure users could understand more quickly.",
+          "As information architect for the 2017 Basic Economy experience, I focused on simplifying fare selection, travel restrictions, and customer decision-making.",
+          "Travelers needed to understand what each fare included, what it restricted, and how those tradeoffs affected the rest of the trip before they continued into booking.",
+          "Original Basic Economy production screenshots are not available in this portfolio, so this chapter remains text-led.",
         ],
-        visuals: [
-          mkScreenshot({
-            src: AA_ASSETS.airsideWebExistingVsNew,
-            alt: "Wireframe comparison of existing tabbed Mobile and app page structure versus a proposed layout with clearer content hierarchy.",
-            caption:
-              "Explorations compared the existing tabbed structure with approaches that clarified hierarchy and entry into the passport tool.",
-            label: "Web structure comparison",
-            aspectClass: "aspect-[1024/460]",
-            badgeLabel: "WEB IA",
-            treatment: "support",
-          }),
-          mkScreenshot({
-            src: AA_ASSETS.airsideWebDetail,
-            alt: "Detailed wireframe of the Airside Mobile Passport page showing breadcrumbs, hero, sub-navigation tabs, and instructional content blocks.",
-            caption:
-              "A tighter page model emphasized topic clarity, supporting copy, and explicit paths into the mobile utility.",
-            label: "Page architecture detail",
-            aspectClass: "aspect-[1024/640]",
-            badgeLabel: "STRUCTURE",
-            treatment: "support",
-          }),
-        ],
+        visuals: [],
       },
       {
-        label: "MOBILE UTILITY & APP EXPERIENCE",
-        title: "Prioritizing fast access in time-sensitive moments.",
-        paragraphs: [
-          "The mobile concepts explored a more utility-first structure for travelers who needed quick access to flight tools, updates, and passport-related support in constrained airport contexts.",
-          "Rather than treating mobile as a smaller version of desktop, the work focused on what information should surface first, how related actions should be grouped, and how users could move more efficiently through the experience on the go.",
-          "The design direction emphasized faster orientation, simpler navigation, and stronger grouping of task-relevant tools.",
-        ],
-        visuals: [
-          mkScreenshot({
-            src: AA_ASSETS.airsideMobileConcepts,
-            alt: "Three low-fidelity mobile wireframes showing flight context, Mobile Passport Control entry points, and grouped travel utilities.",
-            caption:
-              "Concepts tested contextual entry, utility-first navigation, and where passport support should live alongside other travel tools.",
-            label: "Mobile utility concepts",
-            aspectClass: "aspect-[1024/498]",
-            badgeLabel: "MOBILE",
-            treatment: "support",
-          }),
-          mkScreenshot({
-            src: AA_ASSETS.airsideAppConcept,
-            alt: "Wireframes comparing a tabbed Mobile and app page with a body placeholder to a dedicated Airside Mobile Passport page with hero, supporting copy, and app store download links.",
-            caption:
-              "Web explorations contrasted a generic tabbed destination with a focused passport page that clarified the story and path into the app.",
-            label: "Web-to-app passport page",
-            aspectClass: "aspect-[1024/460]",
-            badgeLabel: "WEB / APP",
-            treatment: "support",
-          }),
-        ],
-      },
-      {
-        label: "ACCOUNT OWNERSHIP & LOCALIZATION",
-        title: "Designing clarity beyond the happy path.",
-        paragraphs: [
-          "Account-related experiences required careful attention to form structure, guidance, and interruption states – especially when ownership questions, language mismatch, or localization issues could disrupt the user’s path.",
-          "The work focused on making forms easier to understand, clarifying the sequence of required information, and providing more explicit guidance when users encountered conditions the standard flow could not easily resolve.",
-          "This was a good example of information architecture creating value in edge cases, not just ideal scenarios.",
-        ],
-        visuals: [
-          mkScreenshot({
-            src: AA_ASSETS.accountOwnershipLocalization,
-            alt: "Side-by-side comparison of AAdvantage enrollment in English and Japanese with a modal explaining the form must be completed in English.",
-            caption:
-              "Localization constraints required clear interruption patterns so travelers understood how to proceed when language and system rules conflicted.",
-            label: "Account & localization",
-            aspectClass: "aspect-[1024/398]",
-            badgeLabel: "EDGE CASE",
-            treatment: "support",
-          }),
-        ],
-      },
-      {
-        label: "REVIEW & PAY",
+        label: "BOOKING & PAYMENT",
         title: "Making payment flows easier to parse and trust.",
         paragraphs: [
-          "The Review & Pay work focused on the final stage of decision-making, where information structure directly affected confidence.",
-          "These wireframes improved the visibility and grouping of payment options, clarified loading and redirect behavior, and made the handoff to alternative or international payment experiences easier to understand. The goal was to reduce ambiguity at the moment of commitment.",
-          "In payment flows, clarity is not just usability. It is reassurance.",
+          "Review & Pay and Finish Booking sat at the point of commitment, where information structure directly affected confidence.",
+          "These wireframes grouped payment options, clarified loading and redirect behavior, and made alternative or international payment paths easier to understand before travelers completed the booking.",
         ],
         visuals: [
           mkScreenshot({
@@ -518,19 +335,18 @@ export function getAmericanAirlinesCaseStudyConfig(): CaseStudyPageConfig {
         ],
       },
       {
-        label: "SERVICE INFORMATION",
-        title: "Turning informational pages into usable travel support.",
+        label: "TRAVEL MANAGEMENT & POST-BOOKING EXPERIENCES",
+        title: "Turning travel support into structured, actionable information.",
         paragraphs: [
-          "Pages such as Admirals Club needed to do more than present content. They needed to help travelers quickly understand benefits, eligibility, and the actions available to them.",
-          "The design direction emphasized clearer hierarchy, stronger sectioning, and more scannable grouping so that informational pages functioned more like service tools than static reference content.",
-          "This reflected the broader IA principle behind the work: support content should help users move forward, not just read.",
+          "After booking, travelers still needed to manage trips, understand services, and recover from interruptions such as localization or account constraints.",
+          "Service pages such as Admirals Club were structured so benefits, eligibility, and available actions could be scanned quickly. The same principle supported check-in, baggage tracking, and customer notifications: travelers needed a clear path from information to the next task.",
         ],
         visuals: [
           mkScreenshot({
             src: AA_ASSETS.admiralsClub,
             alt: "American Airlines Admirals Club service page with tabbed sub-navigation for amenities, membership, locations, and access, and scannable amenity sections.",
             caption:
-              "Live service pages illustrated how structured hierarchy and grouped actions could make support content easier to scan and act on.",
+              "Structured hierarchy and grouped actions helped post-booking support content function as a usable service tool.",
             label: "Service information structure",
             aspectClass: "aspect-[1024/527]",
             badgeLabel: "SERVICE PAGE",
@@ -541,28 +357,28 @@ export function getAmericanAirlinesCaseStudyConfig(): CaseStudyPageConfig {
     ],
     designAreas: {
       eyebrow: "KEY DESIGN DECISIONS",
-      title: "Key moments where hierarchy, utility, and guidance had to align.",
+      title: "The decisions that made fare, booking, and travel management easier to follow.",
       numbered: true,
       items: [
         {
-          title: "Travel support pages needed to behave like tools",
+          title: "Fare tradeoffs needed to be comparable",
           description:
-            "Informational content was structured to help users take action, not simply consume content.",
+            "Basic Economy required travelers to understand restrictions and inclusions before continuing, so fare choice had to be structured as a decision rather than a label.",
         },
         {
-          title: "Mobile utility required a different hierarchy",
+          title: "Payment needed reassurance at commitment",
           description:
-            "Airport and on-the-go experiences demanded faster access patterns and clearer prioritization.",
+            "Review & Pay had to show what was happening, what came next, and whether an alternate payment path was still on track.",
         },
         {
-          title: "Edge cases needed explicit guidance",
+          title: "Post-booking content needed to support action",
           description:
-            "Account ownership and localization issues required more support than standard happy-path flows.",
+            "Travel-management pages were organized so travelers could scan services, eligibility, and next steps without treating support content as static reference.",
         },
         {
-          title: "Payment flows needed reassurance at the point of commitment",
+          title: "Structure had to hold across channels",
           description:
-            "Users needed to understand what was happening, what came next, and whether they were still on the right path.",
+            "aa.com, mobile, and kiosk experiences needed consistent wayfinding so booking and trip-management tasks remained understandable across contexts.",
         },
       ],
     },
@@ -571,9 +387,8 @@ export function getAmericanAirlinesCaseStudyConfig(): CaseStudyPageConfig {
       title: "Designing clarity through structure, not just interface.",
       editorialMeasure: true,
       paragraphs: [
-        "This work reinforced an important principle: in complex digital ecosystems, strong UX often comes less from visual reinvention and more from how clearly information, actions, and next steps are organized.",
-        "At American Airlines, the value of the work came from helping complex travel experiences feel more navigable, more usable, and more trustworthy across support, account, and payment moments.",
-        "It was a strong example of information architecture applied to real product problems – reducing ambiguity, improving task flow, and creating clearer paths through a high-stakes journey.",
+        "At American Airlines, the most useful improvements came from how clearly information, actions, and next steps were organized across a high-stakes travel journey.",
+        "That information-architecture foundation later informed UX strategy and senior product design work in healthcare, commerce, and enterprise operations. No unpublished conversion or revenue metrics are claimed.",
       ],
     },
   };
@@ -582,11 +397,11 @@ export function getAmericanAirlinesCaseStudyConfig(): CaseStudyPageConfig {
 export function getUltaCaseStudyConfig(): CaseStudyPageConfig {
   const evidenceChapters: EvidenceChapter[] = [
     {
-      label: "HOMEPAGE",
+      label: "HOMEPAGE & MERCHANDISING",
       title: "Creating a clearer homepage entry into shopping.",
       paragraphs: [
-        "The homepage shifted from a crowded promotional surface to a clearer entry into shopping.",
-        "Stronger merchandising hierarchy made it easier to scan, orient, and move into the journey.",
+        "The homepage shifted from a crowded promotional surface to a clearer merchandising hierarchy.",
+        "Stronger organization made it easier to scan offers, orient quickly, and move into the shopping journey.",
       ],
       visuals: [
         mkScreenshot({
@@ -610,11 +425,11 @@ export function getUltaCaseStudyConfig(): CaseStudyPageConfig {
       ],
     },
     {
-      label: "NAVIGATION",
-      title: "Creating clearer paths into shopping.",
+      label: "NAVIGATION & PRODUCT DISCOVERY",
+      title: "Creating clearer paths from intent into the assortment.",
       paragraphs: [
-        "Navigation was simplified to reduce decision friction at the top of the journey.",
-        "Clearer category entry points made it easier to move from intent into exploration.",
+        "Navigation and category entry were simplified so customers could move from browse intent into the right part of the catalog with less friction.",
+        "Clearer pathways, search, filtering, and subcategory structure supported product discovery without requiring customers to decode a dense browse model.",
       ],
       visuals: [
         mkScreenshot({
@@ -638,39 +453,11 @@ export function getUltaCaseStudyConfig(): CaseStudyPageConfig {
       ],
     },
     {
-      label: "CATEGORY DISCOVERY",
-      title: "Making category entry easier to scan and act on.",
+      label: "ACCOUNT, PERSONALIZATION & LOYALTY",
+      title: "Clarifying sign-in, personalization, and loyalty entry.",
       paragraphs: [
-        "Category entry was streamlined so subcategories were easier to scan and compare.",
-        "A clearer structure helped customers move into the right part of the assortment faster.",
-      ],
-      visuals: [
-        mkScreenshot({
-          src: ULTA_ASSETS.shopPageBefore,
-          alt: "Ulta Beauty category page before redesign showing a hero-led presentation with discovery competing with broader framing.",
-          caption:
-            "Discovery depended more on broader framing and less on direct entry points.",
-          label: "Before – Discovery competed with presentation",
-          badgeLabel: "BEFORE",
-          treatment: "before",
-        }),
-        mkScreenshot({
-          src: ULTA_ASSETS.shopPageAfter,
-          alt: "Ulta Beauty category page after redesign showing more direct subcategory entry and clearer discovery pathways.",
-          caption:
-            "A more scannable structure helped customers reach the right subcategory faster.",
-          label: "After – More direct category entry",
-          badgeLabel: "AFTER",
-          treatment: "after",
-        }),
-      ],
-    },
-    {
-      label: "ACCOUNT & LOYALTY",
-      title: "Clarifying sign-in and loyalty entry.",
-      paragraphs: [
-        "Account entry was clarified to feel more trustworthy and easier to act on.",
-        "Sign-in, account creation, and loyalty value were organized so the next step felt immediately clear.",
+        "Account access was clarified so sign-in, account creation, and loyalty value felt more focused and easier to act on.",
+        "The same journey also had to support personalized shopping, recommendations, and purchasing decisions, including cart and checkout, without overwhelming customers with competing messages.",
       ],
       visuals: [
         mkScreenshot({
@@ -698,25 +485,25 @@ export function getUltaCaseStudyConfig(): CaseStudyPageConfig {
   return {
     heroMetaRow: [
       { label: "ROLE", value: "Senior Product Designer" },
+      { label: "PERIOD", value: "Nov 2022 – Sept 2025" },
       {
         label: "SCOPE",
-        value: "Browse, Navigation,\nCategory Entry, Account & Loyalty",
+        value: "Browse-to-buy, personalization,\nloyalty, cart, and checkout",
       },
       {
         label: "FOCUS",
-        value: "Clarity, continuity,\nand conversion support",
+        value: "Digital commerce strategy,\npersonalization, and loyalty",
       },
     ],
     heroSupportingLine:
-      "Designing a clearer browse-to-buy journey across\ndiscovery, navigation, and loyalty.",
+      "Designing connected digital commerce experiences that help customers discover, evaluate and purchase products while supporting personalization and loyalty.",
     overview: {
       eyebrow: "OVERVIEW",
       title: "Designing a more coherent browse-to-buy journey for Ulta Beauty.",
       editorialMeasure: true,
       paragraphs: [
-        "At Ulta, I designed across connected moments in the commerce experience – treating homepage, browse, category entry, and account access as parts of one journey rather than separate screens.",
-        "My focus was to bring stronger hierarchy to merchandising, clearer paths into shopping, and smoother transitions between discovery and loyalty so customers could move through the experience with more confidence.",
-        "The result was a clearer path into shopping, with less friction across discovery, browse, category entry, and account access.",
+        "As Senior Product Designer at Ulta Beauty, Inc. from November 2022 to September 2025, I led product design across desktop, responsive web, and mobile commerce, spanning discovery, personalized shopping, loyalty, cart, and checkout.",
+        "I used FullStory, customer research, behavioral analytics, and A/B testing insights to inform product decisions, and partnered with product, engineering, analytics, and merchandising while contributing to scalable Figma design systems. This case study does not claim unpublished conversion, revenue, or retention improvements.",
       ],
     },
     challenge: {
@@ -724,8 +511,8 @@ export function getUltaCaseStudyConfig(): CaseStudyPageConfig {
       title: "Balancing merchandising complexity with customer clarity.",
       editorialMeasure: true,
       paragraphs: [
-        "Ulta needed to support high-volume promotions, broad product discovery, and loyalty value without creating too much decision friction at key points in the journey.",
-        "The challenge was not simply to modernize the interface, but to create stronger continuity across homepage, navigation, category entry, and account access so customers could keep moving with less friction and more confidence.",
+        "Ulta needed to support high-volume promotions, broad product discovery, personalization, and loyalty value without creating too much decision friction.",
+        "The challenge was continuity across discovery, evaluation, cart, and checkout, so customers could keep moving while merchandising and commercial objectives remained visible.",
       ],
     },
     approach: {
@@ -738,11 +525,11 @@ export function getUltaCaseStudyConfig(): CaseStudyPageConfig {
         "Audited key entry points and shopping moments to identify friction in hierarchy, navigation, and merchandising",
       ],
       image: {
-        src: ULTA_ASSETS.navigationAfter,
-        alt: "Ulta Beauty shop navigation showing connected pathways across browse and account entry.",
+        src: ULTA_ASSETS.shopPageAfter,
+        alt: "Ulta Beauty category page showing more direct subcategory entry and clearer discovery pathways.",
         caption:
-          "Browse and account entry patterns were refined to feel more continuous across the journey.",
-        label: "Connected pathways",
+          "Category entry was refined so discovery, browse, and purchase paths felt more continuous across the journey.",
+        label: "Category discovery",
         aspectClass: "aspect-[1024/498]",
         captionNowrap: true,
       },
@@ -751,6 +538,9 @@ export function getUltaCaseStudyConfig(): CaseStudyPageConfig {
     evidenceSection: {
       eyebrow: "DESIGN EVOLUTION",
       title: "Key moments that improved clarity across the shopping journey.",
+      paragraphs: [
+        "These chapters show merchandising, discovery, and loyalty decisions that shaped the browse-to-buy experience.",
+      ],
     },
     designAreas: {
       eyebrow: "KEY DESIGN DECISIONS",
@@ -762,19 +552,19 @@ export function getUltaCaseStudyConfig(): CaseStudyPageConfig {
             "Reduced visual competition across promotional content so customers could scan priorities faster and enter shopping with more clarity.",
         },
         {
-          title: "Navigation & Browse Pathways",
+          title: "Navigation & Product Discovery",
           description:
-            "Simplified category access and browse structure so users could move from intent to exploration with less friction.",
+            "Simplified category access, browse structure, and subcategory entry so customers could move from intent into the assortment with less friction.",
         },
         {
-          title: "Category Discovery",
+          title: "Account, Personalization & Loyalty",
           description:
-            "Made subcategory entry points easier to scan and compare, helping customers orient quickly and move into the right part of the assortment.",
+            "Clarified sign-in, loyalty value, and personalized shopping cues so account and purchasing decisions felt more focused and easier to act on.",
         },
         {
-          title: "Account & Loyalty Entry",
+          title: "Continuity Across Browse-to-Buy",
           description:
-            "Clarified sign-in, account creation, and loyalty value so account access felt more focused, trustworthy, and easier to act on.",
+            "Treated discovery, evaluation, cart, and checkout as one journey, using research and testing insights to keep commercial content and customer decisions aligned.",
         },
       ],
       numbered: true,
@@ -784,8 +574,8 @@ export function getUltaCaseStudyConfig(): CaseStudyPageConfig {
       title: "Designing across the journey, not just the screens.",
       editorialMeasure: true,
       paragraphs: [
-        "This work reinforced the value of thinking in systems. The strongest decisions came from treating homepage, navigation, category discovery, and account access as connected parts of one commerce experience rather than isolated touchpoints.",
-        "It also underscored how easily merchandising can compete with clarity in high-volume retail environments. Better outcomes came from creating stronger hierarchy, clearer paths into action, and a more continuous sense of movement across the journey.",
+        "The strongest decisions came from treating homepage, navigation, product discovery, personalization, and loyalty as connected parts of one commerce experience.",
+        "Validation drew on FullStory, customer research, behavioral analytics, and A/B testing insights. No conversion, revenue, engagement, or retention percentages are claimed.",
       ],
     },
   };
@@ -795,27 +585,26 @@ export function getAetnaCaseStudyConfig(): CaseStudyPageConfig {
   return {
     heroTitle: "Aetna",
     heroMetaRow: [
-      { label: "ROLE", value: "Senior Product Designer" },
+      { label: "ROLE", value: "Senior UX Strategist" },
+      { label: "PERIOD", value: "Mar 2019 – Jul 2021" },
       {
         label: "SCOPE",
-        value: "Plan Search, Comparison,\nEnrollment & Review",
+        value: "Medicare Shop, Buy & Enroll,\ncomparison, and plan detail",
       },
       {
         label: "FOCUS",
-        value: "Clarity, trust,\nand accessibility",
+        value: "Accessibility, inclusive design,\nand consumer decision-making",
       },
     ],
-    heroSubtitle: "Medicare Plan Comparison & Enrollment",
     heroSupportingLine:
-      "Simplifying a regulated healthcare journey through greater clarity,\ntrust, and accessibility.",
+      "Simplifying complex Medicare decisions through accessible, inclusive and consumer-centered digital experiences.",
     overview: {
       eyebrow: "OVERVIEW",
       title: "Designing clearer Medicare plan shopping\nand enrollment.",
       editorialMeasure: true,
       paragraphs: [
-        "Medicare plan selection required people to weigh premiums, deductibles, coverage, pharmacy fit, provider fit, and extra benefits in a regulated healthcare context where clarity and trust mattered.",
-        "I simplified how plan information was structured across plan search, plan comparison, and plan review so members could understand tradeoffs faster and move toward enrollment with more confidence, including users with varying levels of digital comfort.",
-        "The work spanned Medicare shopping entry, plan-detail clarity, comparison support, and enrollment readiness across responsive experiences.",
+        "As Senior UX Strategist at Aetna Inc. from March 2019 to July 2021, I led UX strategy and experience design for Medicare Shop, Buy & Enroll journeys, helping eligible consumers discover, understand, compare, and enroll in Medicare plans.",
+        "I designed plan listing, comparison, and detail experiences, and applied behavioral insights, inclusive design principles, and WCAG accessibility standards for older adults. This case study does not claim formal accessibility certification.",
       ],
     },
     challenge: {
@@ -824,9 +613,8 @@ export function getAetnaCaseStudyConfig(): CaseStudyPageConfig {
       editorialMeasure: true,
       wideBodyMeasure: true,
       paragraphs: [
-        "The challenge was not simply presenting more information. It was helping people navigate dense plan details, understand tradeoffs, and move toward enrollment without losing confidence or context.",
-        "Because Medicare users often include older adults with varying levels of digital comfort, the experience also needed to support clear hierarchy, readable content, and trustworthy guidance at every step.",
-        "That meant balancing regulated content, accessibility, trust, and progressive disclosure across plan search, plan details, provider and pharmacy information, and pre-enrollment review.",
+        "The challenge was helping people navigate dense plan details, understand tradeoffs, and move toward enrollment without losing confidence or context.",
+        "Because Medicare users often include older adults with varying levels of digital comfort, the experience needed clear hierarchy, readable content, accessibility, and trustworthy guidance across search, comparison, and review.",
       ],
     },
     approach: {
@@ -851,42 +639,17 @@ export function getAetnaCaseStudyConfig(): CaseStudyPageConfig {
     evidenceSection: {
       eyebrow: "DESIGN EVOLUTION",
       title: "Key moments that improved clarity across Medicare plan shopping.",
+      paragraphs: [
+        "These chapters show how plan information, comparison, and enrollment review were structured for consumer decision-making.",
+      ],
     },
     evidenceChapters: [
       {
-        label: "ENTRY PATHWAYS",
-        title: "Clarifying homepage pathways into Medicare plan search.",
+        label: "PLAN DISCOVERY & INFORMATION HIERARCHY",
+        title: "Structuring plan information so consumers could scan what mattered first.",
         paragraphs: [
-          "Earlier homepage pathways split Medicare actions across multiple navigation models, making plan search feel less direct.",
-          "The redesign clarified where key Medicare actions lived and created a more direct path into shopping.",
-        ],
-        visuals: [
-          mkScreenshot({
-            src: AETNA_ASSETS.entryBefore,
-            alt: "Earlier Aetna Medicare navigation showing multiple fragmented entry points into plan shopping.",
-            caption:
-              "Earlier homepage pathways split Medicare actions across multiple entry points.",
-            label: "Entry into shopping before redesign",
-            badgeLabel: "BEFORE",
-            treatment: "before",
-          }),
-          mkScreenshot({
-            src: AETNA_ASSETS.entryAfter,
-            alt: "Updated Aetna Medicare navigation showing clearer entry into plan shopping.",
-            caption:
-              "Homepage pathways were restructured to create a clearer, more direct entry into plan search.",
-            label: "Entry into shopping after redesign",
-            badgeLabel: "AFTER",
-            treatment: "after",
-          }),
-        ],
-      },
-      {
-        label: "PLAN DETAIL STRUCTURE",
-        title: "Structuring plan details for clearer comparison.",
-        paragraphs: [
-          "Plan details needed to support quick scanning across premium, deductible, provider, pharmacy, benefits, and drug coverage.",
-          "The redesign brought these elements into a clearer hierarchy and more predictable scan pattern.",
+          "Medicare shopping began with discovery, then quickly became a hierarchy problem: premium, deductible, coverage, provider, pharmacy, and drug information had to be understandable without overwhelming older adults.",
+          "I structured plan details into a clearer scan order so consumers could evaluate coverage with less cognitive load while regulated plan information remained available.",
         ],
         visuals: [
           mkScreenshot({
@@ -898,6 +661,16 @@ export function getAetnaCaseStudyConfig(): CaseStudyPageConfig {
             badgeLabel: "MOBILE",
             treatment: "support",
           }),
+        ],
+      },
+      {
+        label: "MEDICARE PLAN COMPARISON",
+        title: "Supporting comparison without losing decision context.",
+        paragraphs: [
+          "Plan selection was rarely linear. Consumers needed to compare coverage, cost, and benefits while keeping selected plans in view.",
+          "Reusable plan cards and a persistent compare pattern made side-by-side evaluation easier to revisit as members moved through the journey.",
+        ],
+        visuals: [
           mkScreenshot({
             src: AETNA_ASSETS.planComparisonDesktop,
             alt: "Cropped design-system view of reusable Medicare plan-card variants for desktop comparison.",
@@ -910,30 +683,11 @@ export function getAetnaCaseStudyConfig(): CaseStudyPageConfig {
         ],
       },
       {
-        label: "COMPARISON SUPPORT",
-        title: "Supporting comparison without losing context.",
-        paragraphs: [
-          "Plan selection was rarely linear, so comparison support needed to remain available as members moved through the journey.",
-          "A reusable compare component preserved decision context and made side-by-side evaluation easier to revisit.",
-        ],
-        visuals: [
-          mkScreenshot({
-            src: AETNA_ASSETS.stickyCompare,
-            alt: "Aetna sticky compare component showing reusable plan comparison support across Medicare shopping flows.",
-            caption:
-              "A reusable compare component helped preserve decision context across plan selection steps.",
-            label: "Sticky compare pattern",
-            badgeLabel: "COMPARE PATTERN",
-            treatment: "support",
-          }),
-        ],
-      },
-      {
         label: "REVIEW BEFORE ENROLLMENT",
         title: "Carrying trust and clarity into review before enrollment.",
         paragraphs: [
           "Plan selection was only part of the journey.",
-          "Review screens helped members confirm requirements, understand plan details, and move toward enrollment with more confidence.",
+          "Review screens helped members confirm requirements, understand plan details, and move toward enrollment with more confidence in a regulated healthcare context.",
         ],
         visuals: [
           mkScreenshot({
@@ -953,24 +707,24 @@ export function getAetnaCaseStudyConfig(): CaseStudyPageConfig {
       title: "Key moments where hierarchy, trust, and task flow had to align.",
       items: [
         {
-          title: "Clearer Medicare entry points",
+          title: "Plan discovery and information hierarchy",
           description:
-            "Simplified Medicare wayfinding so members could move into plan shopping through more direct and understandable paths.",
+            "Structured premiums, deductibles, benefits, provider, pharmacy, and Rx details into a more predictable scan order for consumer decision-making.",
         },
         {
-          title: "Reusable plan-card hierarchy",
+          title: "Medicare plan comparison",
           description:
-            "Structured premiums, deductibles, benefits, provider, pharmacy, and Rx details into a more predictable scan order across states and devices.",
+            "Designed reusable comparison patterns so members could evaluate multiple plans without losing decision context.",
         },
         {
-          title: "Comparison support across steps",
-          description:
-            "Designed reusable comparison patterns so members could preserve decision context while evaluating multiple plan options.",
-        },
-        {
-          title: "Trust before enrollment",
+          title: "Review before enrollment",
           description:
             "Extended clarity into review screens so members could confirm requirements and plan details before enrollment.",
+        },
+        {
+          title: "Accessibility and inclusive design",
+          description:
+            "Applied inclusive design and WCAG-oriented patterns to support older adults and varying levels of digital comfort. No formal certification is claimed.",
         },
       ],
       numbered: true,
@@ -981,8 +735,8 @@ export function getAetnaCaseStudyConfig(): CaseStudyPageConfig {
       editorialMeasure: true,
       wideBodyMeasure: true,
       paragraphs: [
-        "This work reinforced that healthcare plan shopping demands more than simplifying screens.\nIt requires helping people, including older members with varying levels of digital comfort, understand complex tradeoffs through clearer hierarchy, stronger structure, and more trustworthy interactions.",
-        "The strongest outcomes came from treating search, comparison, and enrollment as one connected journey, while also strengthening the system behind the experience through more reusable and scalable design patterns.",
+        "Healthcare plan shopping requires helping people, including older members with varying levels of digital comfort, understand complex tradeoffs through clearer hierarchy, stronger structure, and more trustworthy interactions.",
+        "The strongest work treated search, comparison, and enrollment as one connected journey. Accessibility was applied as a design standard; this portfolio does not claim a formal WCAG certification.",
       ],
     },
   };
@@ -997,26 +751,26 @@ export function getTractorSupplyCaseStudyConfig(): CaseStudyPageConfig {
     layoutVariant: "audit-led",
     heroMetaRow: [
       { label: "ROLE", value: "User Experience Designer" },
+      { label: "PERIOD", value: "Aug 2021 – Oct 2022" },
       {
         label: "SCOPE",
-        value: "PLP, PDP,\nand Mobile Shopping",
+        value: "UX audit, PLP/PDP,\nsearch, and design systems",
       },
       {
         label: "FOCUS",
-        value: "Browse clarity,\npurchase decisions, design systems",
+        value: "Audit-driven optimization\nand design system migration",
       },
     ],
     heroEyebrow: "CASE STUDY",
     heroSupportingLine:
-      "Clarifying browse-to-buy decisions across\nproduct listing, product detail, and mobile shopping.",
+      "Translating UX audit findings into actionable digital commerce improvements and scalable design system foundations.",
     overview: {
       eyebrow: "OVERVIEW",
       title: "Designing clearer product discovery\nand purchase decisions for TSC.",
       editorialMeasure: true,
       paragraphs: [
-        "At Tractor Supply, I focused on the core commerce moments where purchase confidence mattered most – product lists, product pages, and mobile shopping experiences.",
-        "Baymard's benchmark helped surface where browse-to-buy friction was most visible, from product discovery to purchase decisions. I used those findings as a starting point to translate the highest-friction issues into focused PLP and PDP redesigns across web and mobile.",
-        "The result was a more structured path from discovery to purchase, with stronger hierarchy, clearer product evaluation, and better support for purchase decisions across devices.",
+        "As User Experience Designer at Tractor Supply Company from August 2021 to October 2022, I translated Nielsen Norman Group UX audit findings into a prioritized e-commerce optimization roadmap.",
+        "The work addressed product discovery, navigation, and purchasing journeys, including redesigned product listing pages, product detail pages, search, and filtering. I also led the Adobe XD-to-Figma design system migration, establishing reusable components and scalable interaction patterns.",
       ],
     },
     challenge: {
@@ -1031,9 +785,9 @@ export function getTractorSupplyCaseStudyConfig(): CaseStudyPageConfig {
     },
     approach: {
       eyebrow: "APPROACH",
-      title: "Using benchmark insight to shape the redesign.",
+      title: "Using UX audit findings to shape the redesign.",
       paragraphs: [
-        "Baymard's benchmark surfaced where Tractor Supply's browse-to-buy experience was creating the most friction. I used those findings to focus the redesign on product lists, product pages, and mobile shopping.",
+        "Nielsen Norman Group UX audit findings surfaced where Tractor Supply's browse-to-buy experience was creating the most friction. I used those findings to focus the redesign on product lists, product pages, search, filtering, and mobile shopping.",
       ],
       bullets: [
         "Turned the most critical issues into clearer hierarchy, easier comparison, and stronger purchase flows.",
@@ -1082,7 +836,7 @@ export function getTractorSupplyCaseStudyConfig(): CaseStudyPageConfig {
     },
     evidenceChapters: [
       {
-        label: "WEB Product Listing Page",
+        label: "PRODUCT LISTING PAGE",
         title: "Creating a clearer path through product discovery.",
         paragraphs: [
           "The product list needed to support faster scanning, easier comparison, and more confident filtering across a dense retail catalog.",
@@ -1110,7 +864,7 @@ export function getTractorSupplyCaseStudyConfig(): CaseStudyPageConfig {
         ],
       },
       {
-        label: "WEB Product Detail Page",
+        label: "PRODUCT DETAIL PAGE",
         title: "Restructuring the product page around purchase decisions.",
         paragraphs: [
           "The product detail page needed to help shoppers evaluate options and move toward purchase without unnecessary friction.",
@@ -1138,10 +892,10 @@ export function getTractorSupplyCaseStudyConfig(): CaseStudyPageConfig {
         ],
       },
       {
-        label: "MOBILE Product Detail Page",
+        label: "MOBILE SHOPPING EXPERIENCE",
         title: "Strengthening purchase clarity on mobile.",
         paragraphs: [
-          "The mobile product page needed to support quick product understanding and purchase decisions within a tighter, more constrained viewport.",
+          "The mobile shopping experience needed to support quick product understanding and purchase decisions within a tighter viewport.",
           "The redesign surfaced key choices earlier, improved information grouping, and clarified the add-to-cart flow on mobile.",
         ],
         visuals: [
@@ -1173,7 +927,7 @@ export function getTractorSupplyCaseStudyConfig(): CaseStudyPageConfig {
         {
           title: "UX Audit as Design Input",
           description:
-            "Used Baymard's benchmark to identify where browse-to-buy friction was most visible across product lists, product pages, and mobile experiences.",
+            "Used Nielsen Norman Group UX audit findings to identify where browse-to-buy friction was most visible across product lists, product pages, and mobile experiences.",
         },
         {
           title: "Focused Redesign Response",
@@ -1201,30 +955,44 @@ export function getTractorSupplyCaseStudyConfig(): CaseStudyPageConfig {
       paragraphs: [
         "This project reinforced that effective commerce design is not just about showcasing products.\nIt is about helping shoppers understand options, compare with confidence, and move toward purchase through clearer structure, stronger hierarchy, and more usable decision flows.",
         "The strongest outcomes came from treating PLP, PDP, and mobile shopping as one connected journey – using audit insight to focus the redesign, then validating whether the new patterns made purchase decisions clearer and easier to act on.",
+        "The Adobe XD-to-Figma migration was a strategic contribution: it created reusable components and interaction patterns the team could apply beyond a single redesign.",
       ],
     },
   };
 }
 
+function withAuthoritativeIdentity(config: CaseStudyPageConfig, project: CaseStudy): CaseStudyPageConfig {
+  return {
+    ...config,
+    heroTitle: project.title,
+    heroMetaRow: config.heroMetaRow?.map((item) =>
+      item.label === "ROLE" ? { ...item, value: project.role } : item,
+    ),
+    metaCards: config.metaCards?.map((item) =>
+      item.label === "ROLE" ? { ...item, value: project.role } : item,
+    ),
+  };
+}
+
 export function getCaseStudyPageConfig(project: CaseStudy): CaseStudyPageConfig {
   if (project.slug === "jillamy") {
-    return getJillamyCaseStudyConfig();
+    return withAuthoritativeIdentity(getJillamyCaseStudyConfig(), project);
   }
 
   if (project.slug === "ulta-beauty") {
-    return getUltaCaseStudyConfig();
+    return withAuthoritativeIdentity(getUltaCaseStudyConfig(), project);
   }
 
   if (project.slug === "aetna") {
-    return getAetnaCaseStudyConfig();
+    return withAuthoritativeIdentity(getAetnaCaseStudyConfig(), project);
   }
 
   if (project.slug === "tractor-supply-co") {
-    return getTractorSupplyCaseStudyConfig();
+    return withAuthoritativeIdentity(getTractorSupplyCaseStudyConfig(), project);
   }
 
   if (project.slug === "american-airlines") {
-    return getAmericanAirlinesCaseStudyConfig();
+    return withAuthoritativeIdentity(getAmericanAirlinesCaseStudyConfig(), project);
   }
 
   const context = project.context;

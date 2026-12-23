@@ -1,0 +1,214 @@
+import { expect, test } from "@playwright/test";
+
+const pages = ["/", "/about", "/work", "/resume", "/contact"];
+const studies = [
+  "/work/jillamy",
+  "/work/ulta-beauty",
+  "/work/tractor-supply-co",
+  "/work/aetna",
+  "/work/american-airlines",
+];
+
+test("homepage presents the original hero and résumé path", async ({ page }) => {
+  await page.goto("/");
+  const hero = page.locator("#hero");
+  await expect(hero.getByText("Senior Product Designer · Dallas, TX")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Designing complex products people can actually use" })).toBeVisible();
+  await expect(
+    hero.getByText(
+      "I bring 12+ years of experience designing intuitive digital products that simplify complexity, support better decisions, and deliver meaningful experiences.",
+    ),
+  ).toBeVisible();
+  await expect(hero.getByRole("link", { name: "Explore My Work" })).toHaveAttribute("href", "/work");
+  await expect(hero.getByRole("link", { name: "View Résumé" })).toHaveAttribute("href", "/resume");
+  await expect(hero.getByRole("link", { name: "Get in Touch" })).toHaveCount(0);
+  await expect(hero.getByRole("link", { name: "Download Résumé" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Featured Work" })).toBeVisible();
+  await expect(
+    page.getByText(
+      "A selection of work exploring how product strategy, thoughtful design, and technology come together to solve complex challenges.",
+    ),
+  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Jillamy" }).first()).toBeVisible();
+  await expect(
+    page.getByText("Enterprise SaaS · Warehouse Management · Mobile Product Design").first(),
+  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Ulta Beauty" }).first()).toBeVisible();
+  await expect(
+    page.getByText("E-commerce Strategy · Digital Commerce · Personalization & Loyalty").first(),
+  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "More Selected Work" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Aetna" })).toBeVisible();
+  await expect(page.getByText("Healthcare · Accessibility")).toBeVisible();
+  await expect(page.getByText("Simplifying Medicare plan comparison and enrollment.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Tractor Supply Company" })).toBeVisible();
+  await expect(page.getByText("E-commerce · Design Systems")).toBeVisible();
+  await expect(
+    page.getByText("Improving product discovery and scaling digital commerce experiences."),
+  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "American Airlines" })).toBeVisible();
+  await expect(page.getByText("Information Architecture · Travel")).toBeVisible();
+  await expect(
+    page.getByText("Simplifying booking, fare selection and travel management."),
+  ).toBeVisible();
+  await expect(page.getByText("Role · Senior UX Strategist")).toHaveCount(0);
+  await expect(page.getByText("JIM Operations")).toHaveCount(0);
+  await expect(page.getByText("Medicare Plan Comparison & Enrollment")).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "View All Work" })).toHaveAttribute("href", "/work");
+  await expect(page.getByRole("heading", { name: "Designing for Clarity" })).toBeVisible();
+  await expect(
+    page.getByText(
+      "Combining product strategy, systems thinking, and technical fluency to simplify complex digital experiences.",
+    ),
+  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "End-to-End Product Design" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Technical Fluency" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Cross-Functional Leadership" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Professional Experience" })).toHaveCount(0);
+  await expect(page.getByText("Core areas of expertise")).toHaveCount(0);
+  await expect(
+    page.getByRole("heading", { name: "Strategy, commerce, enterprise systems, and technical fluency." }),
+  ).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Let's design better digital experiences" })).toBeVisible();
+  await expect(
+    page.getByText(
+      "Open to senior product design opportunities and meaningful collaborations that bring clarity to complex digital products.",
+    ),
+  ).toBeVisible();
+  await expect(page.locator("#about").getByRole("link", { name: "Get in Touch" })).toHaveAttribute("href", "/contact");
+  await expect(page.locator("#about").getByRole("link", { name: "Download Résumé" })).toHaveAttribute(
+    "href",
+    "/Joel_Premier_Senior_Product_Designer.pdf",
+  );
+  await expect(page.getByText("Selected work presented for portfolio purposes.")).toBeVisible();
+  await expect(page.getByText("Designed & developed with ❤️ in Dallas, Texas 🇺🇸.")).toBeVisible();
+});
+
+for (const path of [...pages, ...studies]) {
+  test(`loads ${path}`, async ({ page }) => {
+    const response = await page.goto(path, { waitUntil: "domcontentloaded" });
+    expect(response?.ok()).toBeTruthy();
+  });
+}
+
+const PROJECT_IDENTITY = [
+  {
+    slug: "/work/jillamy",
+    company: "Jillamy",
+    specialization: "Enterprise SaaS · Warehouse Management · Mobile Product Design",
+    role: "Senior Product Designer (Contract)",
+  },
+  {
+    slug: "/work/ulta-beauty",
+    company: "Ulta Beauty",
+    specialization: "E-commerce Strategy · Digital Commerce · Personalization & Loyalty",
+    role: "Senior Product Designer",
+  },
+  {
+    slug: "/work/tractor-supply-co",
+    company: "Tractor Supply Company",
+    specialization: "E-commerce Optimization · Product Discovery · Design Systems",
+    role: "User Experience Designer",
+  },
+  {
+    slug: "/work/aetna",
+    company: "Aetna",
+    specialization: "Healthcare Product Design · Accessibility · Consumer Decision-Making",
+    role: "Senior UX Strategist",
+  },
+  {
+    slug: "/work/american-airlines",
+    company: "American Airlines",
+    specialization: "Information Architecture · Digital Product Design · Transactional Experiences",
+    role: "Senior Information Architect",
+  },
+] as const;
+
+test("work page uses the approved company names and specializations", async ({ page }) => {
+  await page.goto("/work");
+  for (const project of PROJECT_IDENTITY) {
+    await expect(page.getByRole("heading", { name: project.company, exact: true }).first()).toBeVisible();
+    await expect(page.getByText(project.specialization).first()).toBeVisible();
+    await expect(page.getByText(project.role).first()).toBeVisible();
+  }
+  await expect(page.getByText("Medicare Plan Comparison & Enrollment")).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Download Résumé" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Get in Touch" })).toHaveCount(0);
+});
+
+for (const project of PROJECT_IDENTITY) {
+  test(`case study endcap for ${project.company} omits Download Résumé and Get in Touch`, async ({ page }) => {
+    await page.goto(project.slug);
+    await expect(page.getByRole("link", { name: "View Next Case Study" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Download Résumé" })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Get in Touch" })).toHaveCount(0);
+  });
+}
+
+for (const project of PROJECT_IDENTITY) {
+  test(`case study header for ${project.company} uses specialization rather than a product name`, async ({ page }) => {
+    await page.goto(project.slug);
+    await expect(page.getByRole("heading", { name: project.company, exact: true })).toBeVisible();
+    await expect(page.getByText(project.specialization).first()).toBeVisible();
+    await expect(page.getByText(project.role).first()).toBeVisible();
+    await expect(page.getByText("Medicare Plan Comparison & Enrollment")).toHaveCount(0);
+  });
+}
+
+test("online résumé matches authoritative employment facts", async ({ page }) => {
+  await page.goto("/resume");
+  const download = page.getByRole("link", { name: "Download Résumé" }).first();
+  await expect(download).toHaveAttribute("href", "/Joel_Premier_Senior_Product_Designer.pdf");
+  await expect(page.getByRole("heading", { name: /12\+ years across enterprise/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Jillamy, Inc." })).toBeVisible();
+  await expect(page.getByText("Senior Product Designer (Contract)", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("Nov 2025 – Dec 2026").first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Aetna Inc." })).toBeVisible();
+  await expect(page.getByText("Senior UX Strategist", { exact: true }).first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: "American Airlines Group Inc." })).toBeVisible();
+  await expect(page.getByText("Senior Information Architect", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("17%")).toHaveCount(0);
+  await expect(page.getByText(/\bPresent\b/)).toHaveCount(0);
+});
+
+test("legacy résumé URL redirects to the canonical PDF", async ({ request }) => {
+  const response = await request.get("/Joel_Premier_Senior_Product_Designer_Resume.pdf", {
+    maxRedirects: 0,
+  });
+  expect([301, 308]).toContain(response.status());
+  expect(response.headers().location).toContain("/Joel_Premier_Senior_Product_Designer.pdf");
+});
+
+test("unknown routes return 404", async ({ page }) => {
+  const response = await page.goto("/this-route-does-not-exist");
+  expect(response?.status()).toBe(404);
+});
+
+test("privacy page is removed", async ({ page }) => {
+  const response = await page.goto("/privacy");
+  expect(response?.status()).toBe(404);
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: "Privacy" })).toHaveCount(0);
+});
+
+test("admin analytics requires authentication", async ({ page }) => {
+  await page.goto("/admin/analytics");
+  await expect(page).toHaveURL(/\/admin\/login/);
+});
+
+test("campaign query does not break the public homepage", async ({ page }) => {
+  const response = await page.goto("/?ref=abcd1234ef");
+  expect(response?.ok()).toBeTruthy();
+  await expect(page.getByRole("heading", { name: /Designing complex/i })).toBeVisible();
+});
+
+for (const width of [320, 375, 390, 768, 1024, 1280, 1440, 1920]) {
+  test(`homepage has no horizontal overflow at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+    );
+    expect(overflow).toBeFalsy();
+  });
+}

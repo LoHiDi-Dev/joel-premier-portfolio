@@ -1,45 +1,61 @@
 # Joel Premier Portfolio
 
-A clean, premium portfolio website for Joel Stefano Premier, Senior Product Designer. Built with Next.js, TypeScript, and Tailwind CSS.
+Professional portfolio for Joel Stefano Premier, Senior Product Designer. Built with Next.js, TypeScript, and Tailwind CSS.
 
-## Tech Stack
+Production: https://joel-premier-portfolio.vercel.app/
 
-- **Next.js 16** (App Router)
-- **React 19**
-- **TypeScript**
-- **Tailwind CSS 4**
-- **ESLint** + **Prettier**
+## Stack
 
-## Getting Started
+- Next.js 16 App Router
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- Vercel Web Analytics and Speed Insights
+- Optional Prisma + PostgreSQL for Portfolio Intelligence
+
+## Setup
 
 ```bash
 npm install
+cp .env.example .env.local
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open http://localhost:3000.
+
+The public site runs without analytics database credentials. The private dashboard requires the variables in `.env.example`.
 
 ## Scripts
 
-- `npm run dev` - Start development server
-- `npm run build` - Production build
-- `npm run start` - Start production server
-- `npm run lint` - Run ESLint
-- `npm run format` - Format with Prettier
+- `npm run dev` – development server
+- `npm run build` – generate Prisma client and create a production build
+- `npm run start` – start the production server
+- `npm run lint` – ESLint
+- `npm run typecheck` – TypeScript
+- `npm test` – content and résumé regression tests
+- `npm run test:e2e` – Playwright coverage
 
-## Project Structure
+## Architecture
 
-- `app/` - Next.js App Router pages
-- `components/` - Reusable UI components
-- `lib/` - Data and utilities
+- `lib/professional.ts` – authoritative identity, résumé path, and employment data
+- `app/` – public pages, admin routes, and APIs
+- `components/` – public UI and admin dashboard
+- `docs/portfolio-2.0/` – audit, analytics, privacy, QA, and deployment notes
 
-## Case Study Routes
+## Case studies
 
+- `/work/jillamy`
 - `/work/ulta-beauty`
-- `/work/aetna`
 - `/work/tractor-supply-co`
+- `/work/aetna`
 - `/work/american-airlines`
+
+## Résumé
+
+Canonical PDF: `/Joel_Premier_Senior_Product_Designer.pdf`
+
+Legacy URLs redirect to that file.
 
 ## Deployment
 
-Vercel-ready. Deploy with `vercel` or connect the GitHub repo to Vercel.
+Use the existing Vercel project. Do not create a new project or custom domain. See `docs/portfolio-2.0/deployment-runbook.md`.

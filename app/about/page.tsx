@@ -4,7 +4,8 @@ import { AboutPageContent } from "@/components/AboutPageContent";
 export const metadata = {
   title: "About",
   description:
-    "Senior Product Designer focused on complex digital products, systems thinking, accessibility, and outcomes that matter.",
+    "Joel Premier is a Dallas-based Senior Product Designer with 12+ years of experience across information architecture, UX strategy, digital commerce, healthcare, and enterprise SaaS.",
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {

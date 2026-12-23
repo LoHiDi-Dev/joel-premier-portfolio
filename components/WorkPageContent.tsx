@@ -40,7 +40,7 @@ export function WorkPageContent() {
         >
           <motion.div
             className="max-w-[860px]"
-            initial="hidden"
+            initial={false}
             animate="visible"
             variants={staggerContainerVariants(0.08)}
           >
@@ -57,15 +57,14 @@ export function WorkPageContent() {
             >
               Enterprise product design across B2B operations, e-commerce,
               healthcare, and travel – building accessible, scalable experiences
-              that deliver measurable impact.
+              for complex products.
             </motion.p>
           </motion.div>
 
           <motion.div
             className="mt-12 border-t border-[#e5e5e5] pt-8 sm:mt-16 sm:pt-10 md:mt-20 md:pt-12"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
+            initial={false}
+            animate="visible"
             variants={staggerContainerVariants(0.08)}
           >
             <motion.div

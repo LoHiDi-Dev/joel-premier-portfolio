@@ -33,9 +33,8 @@ export function WorkCaseStudyCard({
           ? "grid grid-cols-1 gap-5 sm:gap-7 md:grid-cols-12 md:items-center md:gap-x-10 md:gap-y-6"
           : "flex h-full flex-col gap-4 sm:gap-6"
       }
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.15 }}
+      initial={false}
+      animate="visible"
       variants={fadeUpVariants(reducedMotion, 10)}
     >
       <motion.div
@@ -92,7 +91,7 @@ export function WorkCaseStudyCard({
       >
         <div className="flex flex-col">
           <motion.div
-            className="mb-5 flex flex-wrap items-baseline gap-x-3 gap-y-1"
+            className="mb-5 flex flex-col gap-2"
             variants={fadeUpVariants(reducedMotion, 10)}
           >
             <motion.h3
@@ -104,15 +103,13 @@ export function WorkCaseStudyCard({
             >
               {project.title}
             </motion.h3>
-            {!project.hideCategory && (
-              <span
-                className={`text-[14px] text-[#525252] ${
-                  isFeature ? "sm:text-[15px] md:text-[18px]" : "sm:text-[14px] md:text-[16px]"
-                }`}
-              >
-                {project.category}
-              </span>
-            )}
+            <p
+              className={`text-[14px] leading-[1.45] text-[#525252] ${
+                isFeature ? "sm:text-[15px] md:text-[18px] md:leading-[1.4]" : "sm:text-[14px] md:text-[16px]"
+              }`}
+            >
+              {project.specialization}
+            </p>
           </motion.div>
 
           <motion.p

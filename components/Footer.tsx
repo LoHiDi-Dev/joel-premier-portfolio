@@ -8,7 +8,7 @@ const NAV_LINKS = [
   { href: "/work", label: "Work" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
-  { href: "/resume", label: "Resume" },
+  { href: "/resume", label: "Résumé" },
 ] as const;
 
 const navLinkClass =
@@ -16,8 +16,8 @@ const navLinkClass =
 
 const FOOTER_COPY = {
   name: "Joel Premier",
-  description: `Senior Product Designer bringing structure, clarity,
-and thoughtful execution to digital product teams.`,
+  description: `Senior Product Designer · Dallas, TX
+Enterprise SaaS, digital commerce, healthcare, and travel.`,
   legal1: "Selected work presented for portfolio purposes.",
   legal2: "Designed & developed with ❤️ in Dallas, Texas 🇺🇸.",
 } as const;
@@ -49,6 +49,10 @@ export function Footer() {
   const classes = variantClasses[variant];
   const pathname = usePathname();
 
+  if (pathname.startsWith("/admin")) {
+    return null;
+  }
+
   return (
     <footer className={classes.footer} role="contentinfo">
       <div className="mx-auto max-w-[1280px]">
@@ -62,7 +66,6 @@ export function Footer() {
                 e.preventDefault();
                 window.location.href = "/";
               }}
-              aria-label="Joel Premier - Home"
               className="inline-flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-[#171717] focus-visible:ring-offset-2"
             >
               <Logo variant="white" />

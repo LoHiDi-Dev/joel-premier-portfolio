@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Inter } from "next/font/google";
 import { Footer } from "@/components/Footer";
+import { AnalyticsProvider } from "@/components/AnalyticsProvider";
+import { JsonLd } from "@/components/JsonLd";
+import { IDENTITY, SITE_URL } from "@/lib/professional";
 import "./globals.css";
 
 const inter = Inter({
@@ -9,18 +13,36 @@ const inter = Inter({
   display: "swap",
 });
 
+const title = "Joel Premier | Senior Product Designer | UX Strategy & Digital Products";
+const description =
+  "Joel Premier is a Dallas-based Senior Product Designer with 12+ years of experience across enterprise SaaS, e-commerce, healthcare and travel. Explore selected work, professional experience and product design expertise.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Joel Premier | Senior Product Designer | Open to New Opportunities",
+    default: title,
     template: "%s | Joel Premier",
   },
-  description:
-    "Senior Product Designer focused on complex digital products, systems thinking, and accessibility. Designing accessible, systems-driven digital experiences.",
+  description,
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
-    title: "Joel Premier | Senior Product Designer | Open to New Opportunities",
-    description:
-      "Senior Product Designer focused on complex digital products, systems thinking, and accessibility.",
+    title,
+    description,
     type: "website",
+    url: SITE_URL,
+    siteName: `${IDENTITY.brandName} Portfolio`,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
   },
 };
 
@@ -34,8 +56,12 @@ export default function RootLayout({
       <body
         className={`${inter.variable} flex min-h-screen flex-col overflow-x-hidden font-sans antialiased`}
       >
+        <JsonLd />
         <div className="min-h-screen flex-1">{children}</div>
         <Footer />
+        <Suspense fallback={null}>
+          <AnalyticsProvider />
+        </Suspense>
       </body>
     </html>
   );

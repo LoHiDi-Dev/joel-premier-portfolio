@@ -69,22 +69,15 @@ export function ProjectFeatureCard({ project }: ProjectFeatureCardProps) {
         variants={staggerContainerVariants(0.06)}
       >
         <motion.div
-          className="mb-5 flex flex-wrap items-baseline gap-x-3 gap-y-1"
+          className="mb-5 flex flex-col gap-2"
           variants={fadeUpVariants(reducedMotion, 10)}
         >
           <h3 className="text-[28px] font-medium leading-[1.02] tracking-[-0.8px] text-[#171717] sm:text-[34px] md:text-[44px] md:tracking-[-1.1px]">
             {project.title}
           </h3>
-          {!project.hideCategory && (
-            <>
-              <span className="shrink-0 text-[13px] text-[#525252] sm:text-[15px] md:text-[18px]" aria-hidden="true">
-                -
-              </span>
-              <span className="text-[13px] text-[#525252] sm:text-[15px] md:text-[18px]">
-                {project.category}
-              </span>
-            </>
-          )}
+          <p className="max-w-[48rem] text-[14px] leading-[1.45] text-[#525252] sm:text-[15px] md:text-[18px] md:leading-[1.4]">
+            {project.specialization}
+          </p>
         </motion.div>
 
         <motion.p
@@ -95,7 +88,7 @@ export function ProjectFeatureCard({ project }: ProjectFeatureCardProps) {
         </motion.p>
 
         <motion.p
-          className={`max-w-[32rem] whitespace-pre-line text-[14px] leading-[1.65] text-[#3d3d3d] sm:text-[15px] sm:leading-[1.62] md:max-w-[40rem] md:text-[18px] md:leading-[1.62] ${project.outcome ? "mb-4" : "mb-6"}`}
+          className={`max-w-[32rem] whitespace-pre-line text-[14px] leading-[1.65] text-[#3d3d3d] sm:text-[15px] sm:leading-[1.62] md:max-w-[48rem] md:text-[18px] md:leading-[1.62] ${project.outcome ? "mb-4" : "mb-6"}`}
           variants={fadeUpVariants(reducedMotion, 10)}
         >
           {project.description}

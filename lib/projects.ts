@@ -1,3 +1,5 @@
+import { EXPERIENCE } from "@/lib/professional";
+
 export interface CaseStudySection {
   paragraphs?: string[];
   bullets?: string[];
@@ -6,11 +8,14 @@ export interface CaseStudySection {
 export interface CaseStudy {
   slug: string;
   title: string;
-  category: string;
-  hideCategory?: boolean;
+  specialization: string;
+  /** Concise homepage supporting-card specialization. Detailed `specialization` remains authoritative elsewhere. */
+  homepageSpecialization?: string;
   status?: "published" | "coming-soon";
   role: string;
   description: string;
+  /** Concise homepage supporting-card description. Detailed `description` remains authoritative elsewhere. */
+  homepageDescription?: string;
   summary: string;
   outcome?: string;
   image: string;
@@ -41,17 +46,26 @@ const IMAGES = {
   americanAirlinesCaseStudyHero: "/heroes/american-airlines-flagship-suite-seats-scaled.jpg",
 };
 
+function projectIdentity(slug: string) {
+  const entry = EXPERIENCE.find((item) => item.caseStudySlug === slug);
+  if (!entry) {
+    throw new Error(`Missing résumé identity for project ${slug}`);
+  }
+  return {
+    title: entry.shortName,
+    specialization: entry.industry,
+    role: entry.title,
+  };
+}
+
 export const PRIMARY_CASE_STUDIES: CaseStudy[] = [
   {
     slug: "jillamy",
-    title: "Jillamy",
-    category: "JIM Operations",
-    hideCategory: true,
-    role: "Senior Product Designer",
+    ...projectIdentity("jillamy"),
     description:
-      "Designing a unified B2B operations platform connecting warehouse teams, inventory, fulfillment, and accountability.",
+      "Designing an enterprise warehouse management platform that simplifies complex operational workflows and supports workforce accountability.",
     summary:
-      "Designing a unified B2B operations platform connecting warehouse teams, inventory, fulfillment, and accountability.",
+      "Owned end-to-end product design for JIM across receiving, inventory, picking, packing, shipping, and workforce operations.",
     outcome:
       "A connected operational system spanning users, inventory, receiving, picking, shipping, returns, and activity history.",
     image: IMAGES.jillamy,
@@ -64,8 +78,8 @@ export const PRIMARY_CASE_STUDIES: CaseStudy[] = [
     emphasis: "primary",
     context: {
       paragraphs: [
-        "JIM Operations is a B2B warehouse operations platform connecting the people, inventory, and workflows behind day-to-day fulfillment.",
-        "I owned the experience from product structure and workflow architecture through interface design and full-stack implementation.",
+        "JIM is Jillamy Inventory Management, an enterprise warehouse platform connecting people, inventory, and workflows across receiving, picking, packing, shipping, and workforce operations.",
+        "I owned end-to-end product design and partnered with engineering from discovery through implementation, usability testing, and iteration.",
       ],
     },
     challenge: {
@@ -76,19 +90,19 @@ export const PRIMARY_CASE_STUDIES: CaseStudy[] = [
     },
     myRole: {
       paragraphs: [
-        "As Senior Product Designer, I designed the complete product experience and implemented the working full-stack application.",
+        "As Senior Product Designer (Contract), I owned the product experience and collaborated with engineering throughout discovery, prototyping, implementation, and validation.",
       ],
       bullets: [
         "Product design and UX architecture across access, operations, and accountability.",
         "Role-based workflows for inventory, receiving, picking, shipping, and returns.",
-        "Full-stack implementation of the functioning operational product.",
+        "Engineering collaboration across requirements, implementation, usability testing, and iterative improvements.",
       ],
     },
     approach: {
       bullets: [
         "Structured the product around access, operations, and accountability before designing individual screens.",
         "Designed shared patterns that could scale across distinct warehouse workflows.",
-        "Carried design decisions into a functioning full-stack application for live validation.",
+        "Validated design decisions with engineering through implementation, usability testing, and user feedback.",
       ],
     },
     keyDesignDecisions: {
@@ -112,14 +126,11 @@ export const PRIMARY_CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "ulta-beauty",
-    title: "Ulta Beauty",
-    category: "E-Commerce & Shopping Optimization",
-    hideCategory: true,
-    role: "Senior Product Designer",
+    ...projectIdentity("ulta-beauty"),
     description:
-      "Designed a more coherent browse-to-buy journey across discovery, navigation, category entry, and loyalty.",
+      "Designing connected digital commerce experiences that help customers discover, evaluate and purchase products while supporting personalization and loyalty.",
     summary:
-      "Designed key moments across Ulta's browse-to-buy journey, balancing merchandising, loyalty, and purchase confidence across responsive commerce surfaces.",
+      "Led product design across Ulta Beauty’s browse-to-buy journey, including discovery, personalization, loyalty, cart, and checkout.",
     outcome:
       "Improved continuity across key shopping flows, helping customers move with less friction and more confidence.",
     image: IMAGES.ultaBeauty,
@@ -177,12 +188,11 @@ export const PRIMARY_CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "aetna",
-    title: "Aetna",
-    category: "Medicare Plan Comparison & Enrollment",
-    hideCategory: true,
-    role: "Senior Product Designer",
+    ...projectIdentity("aetna"),
+    homepageSpecialization: "Healthcare · Accessibility",
+    homepageDescription: "Simplifying Medicare plan comparison and enrollment.",
     description:
-      "Designed clearer Medicare plan shopping and enrollment experiences across search, comparison, and plan review.",
+      "Simplifying complex Medicare decisions through accessible, inclusive and consumer-centered digital experiences.",
     summary:
       "Simplifying a regulated healthcare journey through greater clarity, trust, and accessibility.",
     outcome:
@@ -204,10 +214,10 @@ export const PRIMARY_CASE_STUDIES: CaseStudy[] = [
     },
     myRole: {
       paragraphs: [
-        "As Senior Product Designer, I led design across comparison and enrollment flows, shaping how information was organized, prioritized, and experienced across the journey.",
+        "As Senior UX Strategist, I led experience strategy and design across comparison and enrollment flows, shaping how information was organized, prioritized, and experienced across the journey.",
       ],
       bullets: [
-        "Owned UX design for plan comparison and enrollment moments.",
+        "Owned UX strategy for plan comparison and enrollment moments.",
         "Worked with product, engineering, and content partners in a regulated environment.",
         "Applied accessibility and systems thinking to improve comprehension and decision support.",
       ],
@@ -242,14 +252,14 @@ export const PRIMARY_CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "tractor-supply-co",
-    title: "Tractor Supply",
-    category: "E-Commerce UX Audit & Design Systems",
-    hideCategory: true,
-    role: "User Experience Designer",
+    ...projectIdentity("tractor-supply-co"),
+    homepageSpecialization: "E-commerce · Design Systems",
+    homepageDescription:
+      "Improving product discovery and scaling digital commerce experiences.",
     description:
-      "Led audit-informed UX improvements across web and mobile, while helping evolve Adobe XD templates into a unified Figma design system.",
+      "Translating UX audit findings into actionable digital commerce improvements and scalable design system foundations.",
     summary:
-      "Clarifying core shopping flows across product discovery, evaluation, and purchase.",
+      "Converted Nielsen Norman Group UX audit findings into a commerce optimization roadmap and led the Adobe XD-to-Figma design system migration.",
     outcome:
       "Helped modernize core patterns and improve consistency across commerce touchpoints.",
     image: IMAGES.tractorSupply,
@@ -305,17 +315,17 @@ export const PRIMARY_CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "american-airlines",
-    title: "American\u00A0Airlines",
-    category: "Information Architecture & Travel Systems",
-    hideCategory: true,
-    status: "coming-soon",
-    role: "Senior Information Architect",
+    ...projectIdentity("american-airlines"),
+    status: "published",
+    homepageSpecialization: "Information Architecture · Travel",
+    homepageDescription:
+      "Simplifying booking, fare selection and travel management.",
     description:
-      "Defined clearer travel journeys across airport services, account flows, and payment experiences for web, mobile, and kiosk touchpoints.",
+      "Designing intuitive information architectures and transactional experiences across a complex digital travel ecosystem.",
     summary:
-      "Structuring complex travel experiences across information architecture, mobile utility, and decision-heavy flows.",
+      "Led information architecture across aa.com, mobile applications, and airport kiosks, including the 2017 Basic Economy experience.",
     outcome:
-      "Improved clarity and task flow across support content, mobile utility, account edge cases, and review-and-pay moments.",
+      "Clarified fare selection, booking, payment, and travel-management tasks across a complex airline ecosystem.",
     image: IMAGES.americanAirlines,
     imageAlt:
       "American Airlines tail fin with the airline logo against a clear blue sky",
@@ -414,31 +424,31 @@ export const APPROACH_ITEMS = [
   {
     title: "Product Strategy",
     description:
-      "Aligning user needs, business goals, and product priorities to support clearer decisions.",
+      "Aligning user needs, business objectives, and product opportunities.",
   },
   {
     title: "Design Systems",
     description:
-      "Building scalable foundations that improve consistency, speed, and reuse across teams.",
+      "Building scalable foundations that strengthen consistency and accelerate delivery.",
   },
   {
     title: "Accessibility",
     description:
-      "Designing inclusive experiences that strengthen clarity, usability, and compliance.",
+      "Creating inclusive, intuitive experiences that work for everyone.",
   },
   {
-    title: "Responsive Design",
+    title: "End-to-End Product Design",
     description:
-      "Creating cohesive experiences across desktop, tablet, and mobile.",
+      "Shaping digital experiences from discovery through implementation.",
   },
   {
-    title: "Journey Mapping",
+    title: "Technical Fluency",
     description:
-      "Structuring complex flows into clearer end-to-end experiences.",
+      "Bridging design and technology to deliver scalable digital products.",
   },
   {
-    title: "Cross-Functional Delivery",
+    title: "Cross-Functional Leadership",
     description:
-      "Partnering with product, engineering, and content to deliver with clarity and momentum.",
+      "Partnering across product, engineering, and business teams to drive meaningful outcomes.",
   },
 ];

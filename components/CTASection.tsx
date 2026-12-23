@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { fadeUpVariants, staggerContainerVariants } from "@/lib/motion";
+import { ResumeDownloadLink } from "@/components/ResumeDownloadLink";
+import { CTA } from "@/lib/professional";
 
 export function CTASection() {
   const reducedMotion = Boolean(useReducedMotion());
@@ -35,7 +37,7 @@ export function CTASection() {
           className="mx-auto mt-4 max-w-[720px] whitespace-pre-line text-[14px] leading-[1.6] text-[#c2c2c2] sm:mt-6 sm:text-base sm:leading-[1.55] md:max-w-[820px] md:text-xl md:leading-[1.5] [text-wrap:balance]"
           variants={fadeUpVariants(reducedMotion)}
         >
-          {"Open to senior product design roles and select consulting\u00A0engagements\nwhere thoughtful design brings more clarity, consistency,\u00A0and\u00A0confidence to complex products and services."}
+          Open to senior product design opportunities and meaningful collaborations that bring clarity to complex digital products.
         </motion.p>
 
         <motion.div
@@ -47,7 +49,7 @@ export function CTASection() {
               href="/contact"
               className="group flex h-11 items-center justify-center gap-1 rounded-full bg-white px-4 text-[11px] font-medium text-[#171717] transition-opacity duration-200 hover:opacity-90 focus:opacity-90 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#171717] sm:h-10 sm:px-6 sm:text-xs md:h-14 md:px-8 md:text-base"
             >
-              Get in Touch
+              {CTA.getInTouch}
               <span
                 aria-hidden="true"
                 className="transition-transform duration-200 group-hover:translate-x-0.5 group-focus:translate-x-0.5"
@@ -57,18 +59,18 @@ export function CTASection() {
             </Link>
           </motion.div>
           <motion.div variants={fadeUpVariants(reducedMotion)}>
-            <Link
-              href="/resume"
+            <ResumeDownloadLink
+              placement="home-cta"
               className="group flex h-11 items-center justify-center gap-1 rounded-full border border-white bg-transparent px-4 text-[11px] font-medium text-white transition-colors duration-200 hover:bg-white/10 focus:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#171717] sm:h-10 sm:gap-2 sm:px-6 sm:text-xs md:h-14 md:px-8 md:text-base"
             >
-              View Resume
+              {CTA.downloadResume}
               <span
                 aria-hidden="true"
                 className="transition-transform duration-200 group-hover:translate-x-0.5 group-focus:translate-x-0.5"
               >
                 →
               </span>
-            </Link>
+            </ResumeDownloadLink>
           </motion.div>
         </motion.div>
       </motion.div>

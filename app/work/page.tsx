@@ -4,7 +4,8 @@ import { WorkPageContent } from "@/components/WorkPageContent";
 export const metadata = {
   title: "Work",
   description:
-    "Enterprise product design across e-commerce, healthcare, and travel – building accessible, scalable experiences that deliver measurable impact.",
+    "Selected product design case studies by Joel Premier across Jillamy, Ulta Beauty, Tractor Supply Company, Aetna, and American Airlines.",
+  alternates: { canonical: "/work" },
 };
 
 export default function WorkPage() {

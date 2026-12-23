@@ -29,7 +29,7 @@ export function CaseStudyHero({
     >
       <motion.div
         className="absolute inset-0"
-        initial="hidden"
+        initial={false}
         animate="visible"
         variants={fadeUpVariants(reducedMotion, 16)}
       >
@@ -60,7 +60,7 @@ export function CaseStudyHero({
             ? "md:pt-[96px]"
             : "sm:pt-14 md:pt-16"
         }`}
-        initial="hidden"
+        initial={false}
         animate="visible"
         variants={staggerContainerVariants(0.08)}
       >
@@ -83,13 +83,25 @@ export function CaseStudyHero({
           </motion.p>
           <motion.h1
             id="case-study-title"
-            className="mt-5 max-w-[11ch] text-[40px] font-medium leading-[0.92] tracking-[-1.4px] text-white sm:text-[56px] sm:tracking-[-1.8px] md:text-[82px] md:tracking-[-2.4px]"
+            className="mt-5 max-w-[16ch] text-[40px] font-medium leading-[0.92] tracking-[-1.4px] text-white sm:text-[56px] sm:tracking-[-1.8px] md:text-[82px] md:tracking-[-2.4px]"
             variants={fadeUpVariants(reducedMotion, 16)}
           >
             {project.title}
           </motion.h1>
           <motion.p
-            className="mt-6 max-w-[34rem] text-[16px] leading-[1.54] text-white/92 sm:text-[19px] sm:leading-[1.5] md:text-[25px] md:leading-[1.38]"
+            className="mt-5 max-w-[40rem] text-[15px] leading-[1.45] text-white/82 sm:text-[17px] md:text-[20px] md:leading-[1.4]"
+            variants={fadeUpVariants(reducedMotion, 16)}
+          >
+            {project.specialization}
+          </motion.p>
+          <motion.p
+            className="mt-4 text-[12px] font-semibold uppercase tracking-[1.8px] text-white/78 sm:text-[13px]"
+            variants={fadeUpVariants(reducedMotion, 16)}
+          >
+            Role <span className="font-semibold">·</span> {project.role}
+          </motion.p>
+          <motion.p
+            className="mt-5 max-w-[34rem] text-[16px] leading-[1.54] text-white/92 sm:text-[19px] sm:leading-[1.5] md:text-[25px] md:leading-[1.38]"
             variants={fadeUpVariants(reducedMotion, 16)}
           >
             {project.summary}

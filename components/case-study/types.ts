@@ -103,7 +103,7 @@ export interface CaseStudyPageConfig {
     items: CardGridItem[];
     numbered?: boolean;
   };
-  outcomes?: EditorialSectionContent;
+  outcomes?: EditorialSectionContent & { editorialMeasure?: boolean };
   outcomeCards?: {
     eyebrow: string;
     title: string;
