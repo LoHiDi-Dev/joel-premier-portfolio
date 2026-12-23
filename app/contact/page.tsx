@@ -6,6 +6,9 @@ export const metadata = {
   description:
     "Contact Joel Premier, Senior Product Designer in Dallas, Texas, about senior product design, staff, lead, and UX strategy roles.",
   alternates: { canonical: "/contact" },
+  openGraph: {
+    url: "/contact",
+  },
 };
 
 export default function ContactPage() {

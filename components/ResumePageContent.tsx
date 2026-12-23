@@ -55,11 +55,6 @@ export function ResumePageContent() {
                 {IDENTITY.phone}
               </a>
             </li>
-            <li>
-              <a className="underline underline-offset-2" href={IDENTITY.portfolio}>
-                {IDENTITY.portfolio}
-              </a>
-            </li>
           </ul>
           <div className="mt-6 flex flex-wrap gap-2 sm:gap-4">
             <ResumeDownloadLink
