@@ -65,7 +65,7 @@ export const PRIMARY_CASE_STUDIES: CaseStudy[] = [
     context: {
       paragraphs: [
         "JIM Operations is a B2B warehouse operations platform connecting the people, inventory, and workflows behind day-to-day fulfillment.",
-        "I owned the experience from product structure and workflow architecture through interface design and full-stack implementation.",
+        "I owned the experience from product structure and workflow architecture through interface design, partnering with engineering on implementation.",
       ],
     },
     challenge: {
@@ -76,19 +76,19 @@ export const PRIMARY_CASE_STUDIES: CaseStudy[] = [
     },
     myRole: {
       paragraphs: [
-        "As Senior Product Designer, I designed the complete product experience and implemented the working full-stack application.",
+        "As Senior Product Designer, I designed the complete product experience and partnered with engineering on implementation, testing and user feedback.",
       ],
       bullets: [
         "Product design and UX architecture across access, operations, and accountability.",
         "Role-based workflows for inventory, receiving, picking, shipping, and returns.",
-        "Full-stack implementation of the functioning operational product.",
+        "Engineering collaboration, implementation reviews and user feedback.",
       ],
     },
     approach: {
       bullets: [
         "Structured the product around access, operations, and accountability before designing individual screens.",
         "Designed shared patterns that could scale across distinct warehouse workflows.",
-        "Carried design decisions into a functioning full-stack application for live validation.",
+        "Partnered with engineering to carry design decisions into the application for validation.",
       ],
     },
     keyDesignDecisions: {
@@ -180,7 +180,7 @@ export const PRIMARY_CASE_STUDIES: CaseStudy[] = [
     title: "Aetna",
     category: "Medicare Plan Comparison & Enrollment",
     hideCategory: true,
-    role: "Senior Product Designer",
+    role: "Senior UX Strategist",
     description:
       "Designed clearer Medicare plan shopping and enrollment experiences across search, comparison, and plan review.",
     summary:
@@ -204,7 +204,7 @@ export const PRIMARY_CASE_STUDIES: CaseStudy[] = [
     },
     myRole: {
       paragraphs: [
-        "As Senior Product Designer, I led design across comparison and enrollment flows, shaping how information was organized, prioritized, and experienced across the journey.",
+        "As Senior UX Strategist, I led design across comparison and enrollment flows, shaping how information was organized, prioritized, and experienced across the journey.",
       ],
       bullets: [
         "Owned UX design for plan comparison and enrollment moments.",
