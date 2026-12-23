@@ -171,8 +171,8 @@ export function Hero() {
         </h1>
 
         <p className="mx-auto mt-2 max-w-[780px] text-center text-[14px] leading-[1.55] text-[#525252] sm:mt-3 sm:text-base sm:leading-[1.6] md:mt-4 md:text-2xl md:leading-[1.5]">
-          I design system-aware digital experiences that reduce friction,
-          support better decisions, and move work forward.
+          Senior Product Designer with 12+ years of experience across enterprise SaaS,
+          e-commerce, healthcare and travel — connecting user needs, business strategy and technology.
         </p>
 
         <div className="mt-4 flex flex-wrap items-center justify-center gap-2 sm:mt-5 sm:gap-4 md:mt-6">
