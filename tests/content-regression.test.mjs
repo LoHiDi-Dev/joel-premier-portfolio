@@ -105,6 +105,20 @@ test("all five professional case studies remain published", () => {
   assert.equal(projects.includes('status: "coming-soon"'), false);
 });
 
+test("admin pages stay dynamic so runtime secrets can enable login", () => {
+  for (const file of [
+    "app/admin/login/page.tsx",
+    "app/admin/analytics/page.tsx",
+    "app/admin/campaigns/page.tsx",
+  ]) {
+    const source = readFileSync(join(ROOT, file), "utf8");
+    assert.match(source, /export const dynamic = "force-dynamic"/);
+  }
+  const session = readFileSync(join(ROOT, "lib/auth/session.ts"), "utf8");
+  const readFn = session.slice(session.indexOf("export async function readAdminSession"));
+  assert.ok(readFn.indexOf("await cookies()") < readFn.indexOf("if (!isAuthConfigured())"));
+});
+
 test("CSV helper strips formula injection prefixes", async () => {
   const { toCsv } = await import("../lib/analytics/csv.ts").catch(() => ({ toCsv: null }));
   if (!toCsv) {

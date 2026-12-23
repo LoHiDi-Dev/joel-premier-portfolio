@@ -3,6 +3,8 @@ import { redirect } from "next/navigation";
 import { isAuthConfigured, readAdminSession } from "@/lib/auth/session";
 import { AdminLoginForm } from "@/components/admin/AdminLoginForm";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "Portfolio Intelligence",
   robots: { index: false, follow: false },

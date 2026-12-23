@@ -6,6 +6,9 @@ export const metadata = {
   description:
     "Selected product design case studies by Joel Premier across Jillamy, Ulta Beauty, Tractor Supply Company, Aetna, and American Airlines.",
   alternates: { canonical: "/work" },
+  openGraph: {
+    url: "/work",
+  },
 };
 
 export default function WorkPage() {

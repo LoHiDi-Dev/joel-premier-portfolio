@@ -9,6 +9,9 @@ export const metadata = {
   title: "Résumé",
   description: PROFESSIONAL_SUMMARY,
   alternates: { canonical: "/resume" },
+  openGraph: {
+    url: "/resume",
+  },
 };
 
 export default function ResumePage() {

@@ -35,6 +35,7 @@ export function BackToTopButton({
           type="button"
           onClick={onClick}
           aria-label="Back to top"
+          tabIndex={visible ? 0 : -1}
           className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-white bg-[#171717] text-white shadow-[0_10px_28px_rgba(0,0,0,0.35)] transition-colors duration-200 hover:bg-black focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#171717] sm:h-12 sm:w-12"
         >
           <ArrowUp

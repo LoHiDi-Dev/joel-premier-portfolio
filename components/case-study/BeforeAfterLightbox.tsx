@@ -25,9 +25,18 @@ export function BeforeAfterLightbox({
   const stateLabel = current.badgeLabel ?? current.label;
 
   useEffect(() => {
-    if (open) {
-      queueMicrotask(() => closeBtnRef.current?.focus());
-    }
+    if (!open) return;
+
+    const previouslyFocused =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    queueMicrotask(() => closeBtnRef.current?.focus());
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      previouslyFocused?.focus();
+    };
   }, [open]);
 
   const goPrev = useCallback(

@@ -9,9 +9,13 @@ import { fadeUpVariants, staggerContainerVariants } from "@/lib/motion";
 
 interface ProjectFeatureCardProps {
   project: Project;
+  priority?: boolean;
 }
 
-export function ProjectFeatureCard({ project }: ProjectFeatureCardProps) {
+export function ProjectFeatureCard({
+  project,
+  priority = false,
+}: ProjectFeatureCardProps) {
   const reducedMotion = Boolean(useReducedMotion());
   const imageRef = useRef<HTMLDivElement | null>(null);
   const isComingSoon = project.status === "coming-soon";
@@ -44,6 +48,7 @@ export function ProjectFeatureCard({ project }: ProjectFeatureCardProps) {
           src={project.image}
           alt={project.imageAlt}
           fill
+          priority={priority}
           className="object-cover opacity-90"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 90vw, 1280px"
         />

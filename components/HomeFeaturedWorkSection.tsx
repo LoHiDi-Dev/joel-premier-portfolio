@@ -31,8 +31,12 @@ export function HomeFeaturedWorkSection() {
         </motion.div>
 
         <div className="flex flex-col gap-10 sm:gap-16 md:gap-20">
-          {FEATURED_PROJECTS.slice(0, 2).map((project) => (
-            <ProjectFeatureCard key={project.slug} project={project} />
+          {FEATURED_PROJECTS.slice(0, 2).map((project, index) => (
+            <ProjectFeatureCard
+              key={project.slug}
+              project={project}
+              priority={index === 0}
+            />
           ))}
         </div>
       </div>

@@ -5,6 +5,8 @@ import { readAdminSession } from "@/lib/auth/session";
 import { getPrisma, isDatabaseConfigured } from "@/lib/db/prisma";
 import { SITE_URL } from "@/lib/professional";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "Campaigns",
   robots: { index: false, follow: false },

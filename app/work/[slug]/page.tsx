@@ -6,6 +6,7 @@ import {
   getProjectBySlug,
 } from "@/lib/projects";
 import { getCaseStudyPageConfig } from "@/lib/case-study-configs";
+import { SITE_URL } from "@/lib/professional";
 
 export function generateStaticParams() {
   return ALL_CASE_STUDIES.map((project) => ({ slug: project.slug }));
@@ -19,9 +20,16 @@ export async function generateMetadata({ params }: CaseStudyPageProps) {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
   if (!project) return { title: "Project Not Found" };
+  const canonical = `/work/${project.slug}`;
   return {
     title: `${project.title}`,
     description: project.description,
+    alternates: { canonical },
+    openGraph: {
+      title: `${project.title} | Joel Premier`,
+      description: project.description,
+      url: `${SITE_URL}${canonical}`,
+    },
   };
 }
 

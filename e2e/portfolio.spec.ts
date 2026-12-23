@@ -152,6 +152,10 @@ for (const project of PROJECT_IDENTITY) {
     await expect(page.getByText(project.specialization).first()).toBeVisible();
     await expect(page.getByText(project.role).first()).toBeVisible();
     await expect(page.getByText("Medicare Plan Comparison & Enrollment")).toHaveCount(0);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      `https://joel-premier-portfolio.vercel.app${project.slug}`,
+    );
   });
 }
 
@@ -169,6 +173,7 @@ test("online résumé matches authoritative employment facts", async ({ page }) 
   await expect(page.getByText("Senior Information Architect", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("17%")).toHaveCount(0);
   await expect(page.getByText(/\bPresent\b/)).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "https://joel-premier-portfolio.vercel.app" })).toHaveCount(0);
 });
 
 test("legacy résumé URL redirects to the canonical PDF", async ({ request }) => {
