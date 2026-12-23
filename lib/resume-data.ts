@@ -7,7 +7,7 @@ export const IDENTITY = {
   name: "Joel Stefano Premier",
   role: "Senior Product Designer",
   positioning:
-    "Senior Product Designer | SaaS, B2B/B2C, Mobile Products, AI & Design Systems",
+    "Senior Product Designer | UX Strategy, Digital Products, Enterprise SaaS & E-commerce",
   location: "Dallas, TX",
   phone: "+1 (214) 243-4649",
   email: "jojo.s.1er@gmail.com",
@@ -15,10 +15,10 @@ export const IDENTITY = {
 } as const;
 
 export const PROFESSIONAL_SUMMARY_HEADLINE =
-  "Senior Product Designer\nSaaS, B2B/B2C, Mobile Products,\nAI & Design Systems";
+  "Senior Product Designer\nUX Strategy, Digital Products,\nEnterprise SaaS & E-commerce";
 
 export const PROFESSIONAL_SUMMARY_PARAGRAPHS = [
-  "Senior Product Designer with 10+ years of experience designing mobile, responsive web, SaaS, B2B, and B2C products across commerce, healthcare, travel, and operational platforms. Strong in discovery, information architecture, interaction design, design systems, accessibility, and analytics, with a practical record of turning ambiguous journeys into clear, shippable product experiences in close partnership with product and engineering. Integrates AI-assisted design, rapid prototyping, and design-to-code workflows to accelerate exploration, validation, and engineering collaboration.",
+  "Senior Product Designer with 12+ years of experience designing complex digital products across enterprise SaaS, e-commerce, healthcare and travel. Expertise in end-to-end product design, UX strategy, B2B/B2C platforms, mobile experiences, accessibility and scalable design systems. Combines strategic thinking, behavioral insights, visual design and technical fluency to translate complex business challenges into intuitive, accessible and scalable digital solutions, from product discovery through engineering implementation and validation.",
 ] as const;
 
 export const CORE_COMPETENCIES = [
@@ -127,7 +127,7 @@ export const EXPERIENCE = [
   {
     company: "Jillamy, Inc.",
     title: "Senior Product Designer (Contract)",
-    dates: "Nov 2025 – Present",
+    dates: "Nov 2025 – Dec 2026",
     location: "Mesquite, TX",
     bullets: [
       "Lead product design for JIM (Jillamy Inventory Management), a B2B warehouse operations platform supporting receiving, inventory control, picking, packing, shipping, workforce coordination, and exception handling across multiple sites.",
@@ -143,7 +143,7 @@ export const EXPERIENCE = [
     location: "Remote",
     bullets: [
       "Led product design across Ulta Beauty’s desktop, responsive web, and mobile shopping experiences, with emphasis on search, recommendations, loyalty/account, cart, checkout, and conversion-focused customer journeys.",
-      "Used FullStory behavioral data, A/B testing, customer research, and merchandising insights to identify friction, optimize shopping flows, and contribute to a 17% conversion lift across redesigned experiences.",
+      "Used FullStory behavioral data, A/B testing, customer research, and merchandising insights to identify friction, optimize shopping flows, and inform design decisions across redesigned experiences.",
       "Improved search, filtering, sorting, recommendations, add-to-cart, cart management, checkout, error states, and empty states to help customers move more efficiently from intent to purchase.",
       "Designed scalable Figma patterns for responsive and mobile commerce experiences, reducing one-off solutions and strengthening consistency across product, design, and engineering.",
       "Partnered with product, engineering, analytics, content, and merchandising teams to balance customer needs, commercial priorities, and measurable product outcomes.",
