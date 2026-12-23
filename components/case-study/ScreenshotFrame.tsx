@@ -12,6 +12,7 @@ interface ScreenshotFrameProps extends ScreenshotConfig {
   onLightboxOpen?: () => void;
   aspectClass?: string;
   treatment?: "neutral" | "before" | "after" | "support";
+  sizes?: string;
 }
 
 export function ScreenshotFrame({
@@ -27,6 +28,7 @@ export function ScreenshotFrame({
   imageClassName,
   imageStyle,
   onLightboxOpen,
+  sizes = "(max-width: 768px) 100vw, 48vw",
 }: ScreenshotFrameProps) {
   void _label;
   const reducedMotion = Boolean(useReducedMotion());
@@ -65,7 +67,7 @@ export function ScreenshotFrame({
             : "object-contain p-1.5 sm:p-2.5")
         }
         style={imageStyle}
-        sizes="(max-width: 768px) 100vw, 48vw"
+        sizes={sizes}
       />
       {isLightboxable && (
         <div

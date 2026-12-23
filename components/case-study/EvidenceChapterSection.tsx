@@ -19,9 +19,20 @@ export function EvidenceChapterSection({
   reducedMotion,
   onOpenLightbox,
 }: EvidenceChapterSectionProps) {
+  const visualCount = chapter.visuals.length;
+  const isSingleVisual = visualCount === 1;
+  const isMultiVisual = visualCount > 1;
+  const isTextOnly = visualCount === 0;
+
   return (
     <motion.article
-      className="grid gap-6 border-t border-[#ebebeb] pt-8 md:grid-cols-[minmax(0,0.28fr)_minmax(0,0.72fr)] md:gap-16 md:pt-12"
+      className={
+        isSingleVisual
+          ? "grid gap-8 border-t border-[#ebebeb] pt-8 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:items-start md:gap-10 md:pt-12 lg:gap-12"
+          : isTextOnly
+            ? "border-t border-[#ebebeb] pt-8 md:pt-12"
+            : "grid gap-6 border-t border-[#ebebeb] pt-8 md:grid-cols-[minmax(0,0.28fr)_minmax(0,0.72fr)] md:gap-16 md:pt-12"
+      }
       variants={staggerContainerVariants(0.06)}
     >
       <motion.div variants={fadeUpVariants(reducedMotion, 10)}>
@@ -29,7 +40,11 @@ export function EvidenceChapterSection({
         <h3 className="mt-5 text-[24px] font-medium leading-[1.08] tracking-[-0.55px] text-[#171717] sm:text-[28px] md:text-[32px] md:tracking-[-0.8px]">
           {chapter.title}
         </h3>
-        <div className="mt-5 max-w-[30rem] space-y-4">
+        <div
+          className={`mt-5 space-y-4 ${
+            isSingleVisual || isTextOnly ? "max-w-[46rem]" : "max-w-[30rem]"
+          }`}
+        >
           {chapter.paragraphs.map((paragraph) => (
             <p key={paragraph} className={BODY_CLASS}>
               {paragraph}
@@ -37,19 +52,26 @@ export function EvidenceChapterSection({
           ))}
         </div>
       </motion.div>
-      <motion.div
-        className={`grid gap-6 md:gap-8 ${chapter.visuals.length > 1 ? "md:grid-cols-2" : "md:max-w-[calc((100%-2rem)/2)] md:ml-auto"}`}
-        variants={staggerContainerVariants(0.06)}
-      >
-        {chapter.visuals.map((visual, imageIndex) => (
-          <ScreenshotFrame
-            key={`${chapter.label}-${visual.src}-${imageIndex}`}
-            {...visual}
-            aspectClass={visual.aspectClass ?? EVIDENCE_ASPECT}
-            onLightboxOpen={() => onOpenLightbox(chapterIndex, imageIndex)}
-          />
-        ))}
-      </motion.div>
+      {!isTextOnly && (
+        <motion.div
+          className={isMultiVisual ? "grid gap-6 md:grid-cols-2 md:gap-8" : "min-w-0"}
+          variants={staggerContainerVariants(0.06)}
+        >
+          {chapter.visuals.map((visual, imageIndex) => (
+            <ScreenshotFrame
+              key={`${chapter.label}-${visual.src}-${imageIndex}`}
+              {...visual}
+              aspectClass={visual.aspectClass ?? EVIDENCE_ASPECT}
+              sizes={
+                isSingleVisual
+                  ? "(max-width: 767px) 100vw, 40vw"
+                  : "(max-width: 768px) 100vw, 48vw"
+              }
+              onLightboxOpen={() => onOpenLightbox(chapterIndex, imageIndex)}
+            />
+          ))}
+        </motion.div>
+      )}
     </motion.article>
   );
 }
