@@ -88,7 +88,7 @@ Commit trailers left in history, not rewritten:
 
 Human author/committer on those commits is `LoHiDi-Dev`. Public application HTML, tracked source, and the résumé PDF contain no agent promotional copy.
 
-The new commits `24460ff` and `86f54db` were created without an agent co-author trailer. History was not rewritten.
+The new commits `24460ff`, `86f54db`, and later QA-report commits were created without an agent co-author trailer. History was not rewritten.
 
 ### Résumé PDF
 
