@@ -54,8 +54,10 @@ export async function createAdminSession(email: string): Promise<string> {
 }
 
 export async function readAdminSession(): Promise<{ email: string } | null> {
-  if (!isAuthConfigured()) return null;
+  // Always read cookies so admin pages cannot be statically prerendered as
+  // "not configured" during a build that has no runtime secrets.
   const store = await cookies();
+  if (!isAuthConfigured()) return null;
   const token = store.get(ADMIN_SESSION_COOKIE)?.value;
   if (!token) return null;
   try {

@@ -5,6 +5,8 @@ import { rangeFromPreset, getDashboardSnapshot, type DateRangePreset } from "@/l
 import { isDatabaseConfigured } from "@/lib/db/prisma";
 import { isAuthConfigured, readAdminSession } from "@/lib/auth/session";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "Portfolio Intelligence",
   robots: { index: false, follow: false },
