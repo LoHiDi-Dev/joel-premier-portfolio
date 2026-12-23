@@ -1,7 +1,7 @@
 /** Resume page content. Source of truth: public/Joel_Premier_Senior_Product_Designer_Resume.pdf */
 
 export const RESUME_PDF_URL = "/Joel_Premier_Senior_Product_Designer_Resume.pdf";
-export const RESUME_DOWNLOAD_NAME = "Joel_Premier_Resume.pdf";
+export const RESUME_DOWNLOAD_NAME = "Joel_Premier_Senior_Product_Designer.pdf";
 
 export const IDENTITY = {
   name: "Joel Stefano Premier",
@@ -23,104 +23,66 @@ export const PROFESSIONAL_SUMMARY_PARAGRAPHS = [
 
 export const CORE_COMPETENCIES = [
   {
-    label: "Product Design",
-    items: [
+    "label": "Product Design & UX Strategy",
+    "items": [
       "End-to-end product design",
       "product discovery",
       "UX strategy",
-      "interaction design",
       "information architecture",
+      "interaction design",
       "journey mapping",
-      "wireframing",
       "prototyping",
-      "usability testing",
-      "cross-functional collaboration",
-    ],
+      "usability testing"
+    ]
   },
   {
-    label: "Mobile, SaaS & Enterprise",
-    items: [
-      "Mobile-first",
-      "responsive product design",
-      "SaaS platforms",
-      "enterprise workflows",
-      "role-based experiences",
-      "dashboards",
-      "operational tools",
-      "data-dense interfaces",
-      "regulated workflows",
-      "complex multi-step workflows",
-    ],
-  },
-  {
-    label: "Product Growth & Transactional UX",
-    items: [
-      "Onboarding",
-      "activation",
-      "search and discovery",
-      "account management",
+    "label": "Digital Commerce & Growth",
+    "items": [
+      "E-commerce strategy",
+      "product discovery",
+      "PLP/PDP",
+      "search",
       "personalization",
       "recommendations",
-      "transactional flows",
-      "payments",
-      "checkout",
       "loyalty",
-      "funnel optimization",
-      "experimentation",
-      "A/B testing",
-      "behavioral analytics",
-    ],
+      "checkout",
+      "conversion optimization",
+      "experimentation"
+    ]
   },
   {
-    label: "Design Systems & Accessibility",
-    items: [
-      "Component libraries",
+    "label": "Enterprise SaaS, Mobile & Accessibility",
+    "items": [
+      "B2B/B2C platforms",
+      "complex workflows",
+      "role-based access (RBAC)",
+      "dashboards",
+      "responsive and mobile-first design",
+      "design systems",
+      "component libraries",
       "design tokens",
-      "interaction standards",
-      "pattern documentation",
-      "WCAG 2.1/2.2",
-    ],
+      "WCAG"
+    ]
   },
   {
-    label: "Research & Analytics",
-    items: [
-      "User interviews",
-      "usability testing",
-      "research synthesis",
-      "qualitative & quantitative insights",
-      "FullStory",
-      "Hotjar",
-      "Mixpanel",
-      "Qualtrics",
-    ],
-  },
-  {
-    label: "AI-Assisted Product Design",
-    items: [
-      "AI-assisted ideation and prototyping",
-      "AI-enabled product workflows",
-      "human-AI interaction patterns",
-      "trust & transparency",
-      "rapid experimentation",
-      "design-to-code collaboration",
-    ],
-  },
-  {
-    label: "Tools & Technical Fluency",
-    items: [
+    "label": "AI, Design Tools & Technical Fluency",
+    "items": [
       "Figma",
       "FigJam",
       "Miro",
       "Jira",
       "Confluence",
       "Notion",
+      "AI-assisted product design",
+      "AI-powered prototyping",
+      "AI-assisted software development",
+      "design-to-code workflows",
       "HTML/CSS",
       "React",
       "TypeScript",
-      "Tailwind CSS",
-      "front-end implementation concepts",
-    ],
-  },
+      "Tailwind CSS"
+    ]
+  }
 ] as const;
 
 export const EXPERIENCE = [
@@ -191,10 +153,10 @@ export const EXPERIENCE = [
 
 /** Tools tabs reuse finalized competency content rather than maintaining separate claims. */
 export const TOOLS_AND_TECHNOLOGY = [
-  { label: "Design", items: CORE_COMPETENCIES[0].items, muted: false },
-  { label: "Research & Analytics", items: CORE_COMPETENCIES[4].items, muted: false },
-  { label: "AI-Assisted Product Design", items: CORE_COMPETENCIES[5].items, muted: false },
-  { label: "Tools & Technical Fluency", items: CORE_COMPETENCIES[6].items, muted: false },
+  { label: "Design", items: ["Figma", "FigJam", "Miro"], muted: false },
+  { label: "Research & Analytics", items: ["FullStory", "customer research", "behavioral analytics", "A/B testing"], muted: false },
+  { label: "AI-Assisted Product Design", items: ["AI-assisted product design", "AI-powered prototyping", "AI-assisted software development", "design-to-code workflows"], muted: false },
+  { label: "Tools & Technical Fluency", items: ["Jira", "Confluence", "Notion", "HTML/CSS", "React", "TypeScript", "Tailwind CSS"], muted: false },
 ] as const;
 
 export const EDUCATION = [
