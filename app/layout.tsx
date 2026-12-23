@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Inter } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import "./globals.css";
@@ -37,6 +38,9 @@ export default function RootLayout({
       >
         <div className="min-h-screen flex-1">{children}</div>
         <Footer />
+        {process.env.NODE_ENV === "production" && (
+          <Script src="/_vercel/insights/script.js" strategy="afterInteractive" defer />
+        )}
       </body>
     </html>
   );
