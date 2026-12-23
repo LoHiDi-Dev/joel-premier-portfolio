@@ -47,7 +47,7 @@ export const PRIMARY_CASE_STUDIES: CaseStudy[] = [
     title: "Jillamy",
     category: "JIM Operations",
     hideCategory: true,
-    role: "Senior Product Designer",
+    role: "Senior Product Designer (Contract)",
     description:
       "Designing a unified B2B operations platform connecting warehouse teams, inventory, fulfillment, and accountability.",
     summary:
@@ -64,7 +64,7 @@ export const PRIMARY_CASE_STUDIES: CaseStudy[] = [
     emphasis: "primary",
     context: {
       paragraphs: [
-        "JIM Operations is a B2B warehouse operations platform connecting the people, inventory, and workflows behind day-to-day fulfillment.",
+        "JIM (Jillamy Inventory Management) is a B2B warehouse operations platform connecting the people, inventory, and workflows behind day-to-day fulfillment.",
         "I owned the experience from product structure and workflow architecture through interface design, partnering with engineering on implementation.",
       ],
     },
@@ -80,7 +80,7 @@ export const PRIMARY_CASE_STUDIES: CaseStudy[] = [
       ],
       bullets: [
         "Product design and UX architecture across access, operations, and accountability.",
-        "Role-based workflows for inventory, receiving, picking, shipping, and returns.",
+        "Role-based desktop and mobile workflows for receiving, inventory, picking, packing, shipping and workforce operations.",
         "Engineering collaboration, implementation reviews and user feedback.",
       ],
     },
@@ -93,10 +93,10 @@ export const PRIMARY_CASE_STUDIES: CaseStudy[] = [
     },
     keyDesignDecisions: {
       bullets: [
-        "Role-based access without fragmenting the product into unrelated tools.",
+        "Role-based access control (RBAC), authorization levels, permissions and interface visibility tailored to associates, supervisors, administrators and operations managers.",
         "Operational context before action across inventory and fulfillment workflows.",
         "Explicit states and sequential dependencies for controlled execution.",
-        "Accountability as a product pattern through identity, status, and activity history.",
+        "Accountability through audit trails, task ownership, user actions and task completion status.",
       ],
     },
     outcomes: {
@@ -142,14 +142,14 @@ export const PRIMARY_CASE_STUDIES: CaseStudy[] = [
         "As Senior Product Designer, I owned end-to-end design across key commerce moments and worked closely with product, engineering, content, and merchandising partners to align customer needs with business priorities.",
       ],
       bullets: [
-        "Led experience design across discovery, product detail, cart, checkout, and recommendation moments.",
+        "Led experience design across navigation, search, filtering, sorting, product listing pages (PLP), product detail pages (PDP), recommendations, loyalty, cart and checkout.",
         "Helped translate commerce goals into clearer interaction patterns and more consistent responsive behavior.",
         "Worked cross-functionally to keep the journey coherent from entry point through purchase.",
       ],
     },
     approach: {
       bullets: [
-        "Audited the browse-to-buy journey to identify where choice overload, competing messages, or weak hierarchy created friction.",
+        "Used FullStory, customer research, behavioral analytics and A/B testing insights to identify friction and inform design decisions across the browse-to-buy journey.",
         "Mapped how information, actions, and loyalty incentives should appear across discovery, evaluation, and checkout.",
         "Refined reusable patterns so key moments felt more consistent across desktop and mobile.",
         "Partnered with engineering and product to balance speed of delivery with interaction quality and implementation realism.",
@@ -208,8 +208,8 @@ export const PRIMARY_CASE_STUDIES: CaseStudy[] = [
       ],
       bullets: [
         "Owned UX design for plan comparison and enrollment moments.",
-        "Worked with product, engineering, and content partners in a regulated environment.",
-        "Applied accessibility and systems thinking to improve comprehension and decision support.",
+        "Partnered with product, engineering, research, content and compliance teams in a regulated environment.",
+        "Applied behavioral insights, inclusive design and WCAG accessibility standards to support older adults and consumer decision-making.",
       ],
     },
     approach: {
@@ -269,12 +269,12 @@ export const PRIMARY_CASE_STUDIES: CaseStudy[] = [
     },
     myRole: {
       paragraphs: [
-        "As User Experience Designer, I applied audit findings to commerce flows and supported the transition of shared design components into a more scalable Figma-based system.",
+        "As User Experience Designer, I translated Nielsen Norman Group UX audit findings into a prioritized commerce roadmap and led the Adobe XD-to-Figma design system migration.",
       ],
       bullets: [
-        "Assessed experience gaps across web and mobile shopping moments.",
+        "Redesigned PLP, PDP, search and filtering across responsive commerce experiences.",
         "Helped prioritize practical usability improvements based on audit signals.",
-        "Supported design system component migration from Adobe XD to Figma.",
+        "Led design system migration from Adobe XD to Figma, establishing reusable components and scalable interaction patterns.",
       ],
     },
     approach: {
@@ -341,8 +341,8 @@ export const PRIMARY_CASE_STUDIES: CaseStudy[] = [
         "As Senior Information Architect, I focused on how complex travel tasks were organized across channels and how the structure could better support orientation and task completion.",
       ],
       bullets: [
-        "Defined information architecture for booking and post-booking experiences.",
-        "Worked across web, mobile, and kiosk considerations.",
+        "Defined information architecture for booking, payment, check-in and travel management, including the 2017 Basic Economy fare-selection experience.",
+        "Designed across aa.com, mobile applications and airport kiosks, including baggage tracking, customer notifications, Review & Pay and Finish Booking.",
         "Partnered with cross-functional teams to clarify pathways, labels, and decision points within the travel journey.",
       ],
     },
