@@ -1,5 +1,7 @@
 # Analytics event dictionary
 
+These events are sent through native Vercel Web Analytics `track()` calls.
+
 | Event | Meaning | Does not mean |
 |---|---|---|
 | `portfolio_view` | Homepage was viewed | A unique person was identified |
@@ -12,6 +14,6 @@
 | `email_click` | An email link was used | Email was delivered |
 | `phone_click` | A telephone link was used | A call connected |
 | `linkedin_click` | Reserved if a verified profile is added | – |
-| `campaign_landing` | A sanitized `?ref=` campaign URL was used | The visitor's employer is known |
+| `campaign_landing` | A URL with sanitized UTM parameters was used | The visitor's employer is known |
 
-Allowed properties: `pageId`, `caseStudySlug`, `placement`, `campaignId`, `trafficSource`, `deviceCategory`.
+Allowed properties: `pageId`, `caseStudySlug`, `placement`, `utmSource`, `utmMedium`, `utmCampaign`, `utmContent`, `utmTerm`, `deviceCategory`.

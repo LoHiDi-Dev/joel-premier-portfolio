@@ -196,13 +196,17 @@ test("privacy page is removed", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Privacy" })).toHaveCount(0);
 });
 
-test("admin analytics requires authentication", async ({ page }) => {
-  await page.goto("/admin/analytics");
-  await expect(page).toHaveURL(/\/admin\/login/);
+test("retired admin and custom analytics routes are gone", async ({ page }) => {
+  for (const route of ["/admin/analytics", "/admin/login", "/admin/campaigns", "/api/analytics/events"]) {
+    const response = await page.goto(route);
+    expect(response?.status()).toBe(404);
+  }
 });
 
-test("campaign query does not break the public homepage", async ({ page }) => {
-  const response = await page.goto("/?ref=abcd1234ef");
+test("UTM campaign query does not break the public homepage", async ({ page }) => {
+  const response = await page.goto(
+    "/?utm_source=application&utm_medium=portfolio&utm_campaign=qa-native",
+  );
   expect(response?.ok()).toBeTruthy();
   await expect(page.getByRole("heading", { name: /Designing complex/i })).toBeVisible();
 });
