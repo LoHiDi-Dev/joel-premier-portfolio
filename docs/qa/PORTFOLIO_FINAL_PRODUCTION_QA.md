@@ -88,7 +88,7 @@ Commit trailers left in history, not rewritten:
 
 Human author/committer on those commits is `LoHiDi-Dev`. Public application HTML, tracked source, and the résumé PDF contain no agent promotional copy.
 
-The new commit `24460ff` was created without an agent co-author trailer. History was not rewritten.
+The new commits `24460ff` and `86f54db` were created without an agent co-author trailer. History was not rewritten.
 
 ### Résumé PDF
 
@@ -239,7 +239,7 @@ Corrected on the QA branch. Still live on production.
 | Pull request | https://github.com/LoHiDi-Dev/joel-premier-portfolio/pull/2 |
 | Merge status | Not merged |
 | Vercel preview | https://joel-premier-portfolio-git-fix-port-d8ce67-lohidi-devs-projects.vercel.app |
-| Preview deployment | Success for `ffdebdb`; `24460ff` pending push. Application not reachable without Vercel login |
+| Preview deployment | Success for `ffdebdb`; later branch commits pending push. Application not reachable without Vercel login |
 | Production deployment status | Unchanged |
 
 ### Manual Vercel configuration
