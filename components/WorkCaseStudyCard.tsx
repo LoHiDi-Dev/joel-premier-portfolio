@@ -116,7 +116,7 @@ export function WorkCaseStudyCard({
           </motion.div>
 
           <motion.p
-            className="mb-2 text-[13px] font-medium leading-[1.45] text-[#525252] sm:mb-3 sm:text-sm md:text-base"
+            className="mb-2 text-[13px] font-medium leading-[1.45] text-[#3d3d3d] sm:mb-3 sm:text-sm md:text-base"
             variants={fadeUpVariants(reducedMotion, 10)}
           >
             {role}
