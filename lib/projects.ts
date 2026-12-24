@@ -18,6 +18,8 @@ export interface CaseStudy {
   description: string;
   /** Concise homepage card description. Detailed `description` remains authoritative elsewhere. */
   homepageDescription?: string;
+  /** Work page project description. Falls back to `homepageDescription` or `description`. */
+  workDescription?: string;
   summary: string;
   outcome?: string;
   image: string;
@@ -66,6 +68,8 @@ export const PRIMARY_CASE_STUDIES: CaseStudy[] = [
     ...projectIdentity("jillamy"),
     homepageRole: "Senior Product Designer",
     homepageDescription:
+      "Streamlining warehouse operations through connected workflows, real-time inventory management, and workforce accountability.",
+    workDescription:
       "Streamlining warehouse operations through connected workflows, real-time inventory management, and workforce accountability.",
     description:
       "Designing an enterprise warehouse management platform that simplifies complex operational workflows and supports workforce accountability.",
@@ -134,6 +138,8 @@ export const PRIMARY_CASE_STUDIES: CaseStudy[] = [
     ...projectIdentity("ulta-beauty"),
     homepageDescription:
       "Enhancing the shopping experience through product discovery, personalization, and streamlined purchasing journeys.",
+    workDescription:
+      "Enhancing the shopping experience through product discovery, personalization, and streamlined purchasing journeys.",
     description:
       "Designing connected digital commerce experiences that help customers discover, evaluate and purchase products while supporting personalization and loyalty.",
     summary:
@@ -198,6 +204,8 @@ export const PRIMARY_CASE_STUDIES: CaseStudy[] = [
     ...projectIdentity("aetna"),
     homepageSpecialization: "Healthcare · Accessibility",
     homepageDescription: "Simplifying Medicare plan comparison and enrollment.",
+    workDescription:
+      "Simplifying Medicare plan comparison and enrollment through accessible, consumer-centered digital experiences.",
     description:
       "Simplifying complex Medicare decisions through accessible, inclusive and consumer-centered digital experiences.",
     summary:
@@ -263,6 +271,8 @@ export const PRIMARY_CASE_STUDIES: CaseStudy[] = [
     homepageSpecialization: "E-commerce · Design Systems",
     homepageDescription:
       "Improving product discovery and scaling digital commerce experiences.",
+    workDescription:
+      "Improving product discovery and scaling digital commerce experiences through UX research and reusable design systems.",
     description:
       "Translating UX audit findings into actionable digital commerce improvements and scalable design system foundations.",
     summary:
@@ -327,6 +337,8 @@ export const PRIMARY_CASE_STUDIES: CaseStudy[] = [
     homepageSpecialization: "Information Architecture · Travel",
     homepageDescription:
       "Simplifying booking, fare selection and travel management.",
+    workDescription:
+      "Simplifying booking, fare selection, and travel management through intuitive information architecture and transactional experiences.",
     description:
       "Designing intuitive information architectures and transactional experiences across a complex digital travel ecosystem.",
     summary:

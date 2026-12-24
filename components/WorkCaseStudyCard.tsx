@@ -22,6 +22,9 @@ export function WorkCaseStudyCard({
   const isFeature = variant === "feature";
   const reducedMotion = Boolean(useReducedMotion());
   const isComingSoon = project.status === "coming-soon";
+  const role = project.homepageRole ?? project.role;
+  const description =
+    project.workDescription ?? project.homepageDescription ?? project.description;
 
   return (
     <motion.article
@@ -30,7 +33,7 @@ export function WorkCaseStudyCard({
       }
       className={
         isFeature
-          ? "grid grid-cols-1 gap-5 sm:gap-7 md:grid-cols-12 md:items-center md:gap-x-10 md:gap-y-6"
+          ? "grid grid-cols-1 gap-5 sm:gap-7 lg:grid-cols-12 lg:items-center lg:gap-x-10 lg:gap-y-6"
           : "flex h-full flex-col gap-4 sm:gap-6"
       }
       initial={false}
@@ -40,7 +43,7 @@ export function WorkCaseStudyCard({
       <motion.div
         className={`relative overflow-hidden rounded-[20px] border border-[#e5e5e5] bg-gradient-to-br from-[#f5f5f5] to-[#fafafa] shadow-[0_8px_24px_rgba(23,23,23,0.04)] ${
           isFeature
-            ? `aspect-[16/11] w-full md:col-span-7 ${reverse ? "md:order-1" : "md:order-2"}`
+            ? `aspect-[16/11] w-full lg:col-span-7 ${reverse ? "lg:order-1" : "lg:order-2"}`
             : "aspect-[16/11] w-full"
         }`}
         variants={fadeUpVariants(reducedMotion, 10)}
@@ -59,16 +62,16 @@ export function WorkCaseStudyCard({
             alt={project.imageAlt}
             fill
             priority={priority}
-            className="object-cover opacity-[0.88] brightness-[1.02] contrast-[0.9] saturate-[0.78]"
+            className="object-cover opacity-90"
             sizes={
               isFeature
-                ? "(max-width: 768px) 100vw, 58vw"
+                ? "(max-width: 1024px) 100vw, 58vw"
                 : "(max-width: 768px) 100vw, 50vw"
             }
           />
         </motion.div>
         <div
-          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(23,23,23,0.14)_0%,rgba(247,246,244,0.22)_100%)]"
+          className="absolute inset-0 bg-gradient-to-b from-black/10 to-transparent"
           aria-hidden="true"
         />
 
@@ -84,21 +87,21 @@ export function WorkCaseStudyCard({
       <motion.div
         className={`flex flex-1 flex-col ${
           isFeature
-            ? `md:col-span-5 ${reverse ? "md:order-2" : "md:order-1"}`
+            ? `lg:col-span-5 ${reverse ? "lg:order-2" : "lg:order-1"}`
             : ""
         }`}
         variants={staggerContainerVariants(0.06)}
       >
         <div className="flex flex-col">
           <motion.div
-            className="mb-5 flex flex-col gap-2"
+            className="mb-4 flex flex-col gap-2 sm:mb-5"
             variants={fadeUpVariants(reducedMotion, 10)}
           >
             <motion.h3
               className={`font-medium tracking-[-0.35px] text-[#171717] ${
                 isFeature
-                  ? "text-[28px] leading-[1.02] sm:text-[34px] md:text-[44px] md:tracking-[-0.9px]"
-                  : "text-[24px] leading-[1.06] sm:text-[28px] md:text-[32px] md:tracking-[-0.7px]"
+                  ? "text-[28px] leading-[1.08] sm:text-[34px] md:text-[44px] md:leading-[1.06] md:tracking-[-0.9px]"
+                  : "text-[24px] leading-[1.08] sm:text-[28px] md:text-[32px] md:tracking-[-0.7px]"
               }`}
             >
               {project.title}
@@ -113,21 +116,21 @@ export function WorkCaseStudyCard({
           </motion.div>
 
           <motion.p
-            className="mb-5 text-[12px] font-medium uppercase tracking-[1.8px] text-[#525252] sm:text-[12px] md:text-[13px]"
+            className="mb-2 text-[13px] font-medium leading-[1.45] text-[#525252] sm:mb-3 sm:text-sm md:text-base"
             variants={fadeUpVariants(reducedMotion, 10)}
           >
-            Role <span className="font-semibold">·</span> {project.role}
+            {role}
           </motion.p>
 
           <motion.p
-            className={`whitespace-pre-line text-[14px] leading-[1.65] text-[#3d3d3d] ${
+            className={`whitespace-pre-line text-[14px] leading-[1.6] text-[#3d3d3d] ${
               isFeature
-                ? "mb-7 max-w-[32rem] sm:text-[15px] sm:leading-[1.62] md:max-w-[36rem] md:text-[18px] md:leading-[1.62]"
-                : "mb-6 max-w-[32rem] sm:text-[14px] sm:leading-[1.6] md:max-w-[36rem] md:text-[16px] md:leading-[1.58]"
+                ? "mb-5 sm:mb-6 sm:text-[15px] sm:leading-[1.58] md:text-[18px] md:leading-[1.55]"
+                : "mb-6 sm:text-[14px] sm:leading-[1.6] md:text-[16px] md:leading-[1.58]"
             }`}
             variants={fadeUpVariants(reducedMotion, 10)}
           >
-            {project.description}
+            {description}
           </motion.p>
         </div>
 
@@ -135,11 +138,7 @@ export function WorkCaseStudyCard({
           <motion.div variants={fadeUpVariants(reducedMotion, 10)}>
             <Link
               href={`/work/${project.slug}`}
-              className={`group inline-flex items-center justify-center gap-1 rounded-full border border-[#171717] bg-white font-medium text-[#171717] transition-colors duration-200 hover:bg-[#171717] hover:text-white focus:bg-[#171717] focus:text-white focus:outline-none focus:ring-2 focus:ring-[#171717] focus:ring-offset-2 ${
-                isFeature
-                  ? "h-11 px-4 text-xs sm:h-10 sm:gap-2 sm:px-6 sm:text-[13px] md:h-12 md:px-7 md:text-sm"
-                  : "h-11 px-4 text-xs sm:h-10 sm:gap-2 sm:px-6 sm:text-[13px] md:h-14 md:px-8 md:text-base"
-              }`}
+              className="group inline-flex h-11 items-center justify-center gap-1 rounded-full border border-[#171717] bg-white px-4 text-xs font-medium text-[#171717] transition-colors duration-200 hover:bg-[#171717] hover:text-white focus:bg-[#171717] focus:text-white focus:outline-none focus:ring-2 focus:ring-[#171717] focus:ring-offset-2 sm:h-10 sm:gap-2 sm:px-6 sm:text-[13px] md:h-14 md:px-8 md:text-base"
             >
               View Case Study
               <span

@@ -155,14 +155,82 @@ const PROJECT_IDENTITY = [
 
 test("work page uses the approved company names and specializations", async ({ page }) => {
   await page.goto("/work");
-  for (const project of PROJECT_IDENTITY) {
+  await expect(page.getByRole("heading", { name: "Work", exact: true })).toBeVisible();
+  await expect(
+    page.getByText(
+      "Selected product design work across enterprise SaaS, e-commerce, healthcare, and travel.",
+    ),
+  ).toBeVisible();
+  await expect(page.getByText("Selected Case Studies")).toHaveCount(0);
+  await expect(page.getByText("Role ·")).toHaveCount(0);
+  await expect(page.getByText("Senior Product Designer (Contract)")).toHaveCount(0);
+
+  const workProjects = [
+    {
+      company: "Jillamy",
+      specialization: "Enterprise SaaS · Warehouse Management · Mobile Product Design",
+      role: "Senior Product Designer",
+      description:
+        "Streamlining warehouse operations through connected workflows, real-time inventory management, and workforce accountability.",
+      href: "/work/jillamy",
+    },
+    {
+      company: "Ulta Beauty",
+      specialization: "E-commerce Strategy · Digital Commerce · Personalization & Loyalty",
+      role: "Senior Product Designer",
+      description:
+        "Enhancing the shopping experience through product discovery, personalization, and streamlined purchasing journeys.",
+      href: "/work/ulta-beauty",
+    },
+    {
+      company: "Aetna",
+      specialization: "Healthcare Product Design · Accessibility · Consumer Decision-Making",
+      role: "Senior UX Strategist",
+      description:
+        "Simplifying Medicare plan comparison and enrollment through accessible, consumer-centered digital experiences.",
+      href: "/work/aetna",
+    },
+    {
+      company: "Tractor Supply Company",
+      specialization: "E-commerce Optimization · Product Discovery · Design Systems",
+      role: "User Experience Designer",
+      description:
+        "Improving product discovery and scaling digital commerce experiences through UX research and reusable design systems.",
+      href: "/work/tractor-supply-co",
+    },
+    {
+      company: "American Airlines",
+      specialization: "Information Architecture · Digital Product Design · Transactional Experiences",
+      role: "Senior Information Architect",
+      description:
+        "Simplifying booking, fare selection, and travel management through intuitive information architecture and transactional experiences.",
+      href: "/work/american-airlines",
+    },
+  ] as const;
+
+  for (const project of workProjects) {
     await expect(page.getByRole("heading", { name: project.company, exact: true }).first()).toBeVisible();
     await expect(page.getByText(project.specialization).first()).toBeVisible();
     await expect(page.getByText(project.role).first()).toBeVisible();
+    await expect(page.getByText(project.description)).toBeVisible();
+  }
+  const caseStudyLinks = page.getByRole("link", { name: "View Case Study" });
+  await expect(caseStudyLinks).toHaveCount(5);
+  for (const [index, project] of workProjects.entries()) {
+    await expect(caseStudyLinks.nth(index)).toHaveAttribute("href", project.href);
   }
   await expect(page.getByText("Medicare Plan Comparison & Enrollment")).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "Download Résumé" })).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "Get in Touch" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Let's design better digital experiences" })).toBeVisible();
+  await expect(
+    page.getByText(
+      "Open to senior product design opportunities and collaborations that turn complex challenges into better products.",
+    ),
+  ).toBeVisible();
+  await expect(page.locator("#about").getByRole("link", { name: "Get in Touch" })).toHaveAttribute("href", "/contact");
+  await expect(page.locator("#about").getByRole("link", { name: "Download Résumé" })).toHaveAttribute(
+    "href",
+    "/Joel_Premier_Senior_Product_Designer.pdf",
+  );
 });
 
 for (const project of PROJECT_IDENTITY) {
@@ -244,6 +312,17 @@ for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920]) {
   test(`homepage has no horizontal overflow at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+    );
+    expect(overflow).toBeFalsy();
+  });
+}
+
+for (const width of [320, 375, 430, 768, 1024, 1440, 1920]) {
+  test(`work page has no horizontal overflow at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/work");
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
     );
