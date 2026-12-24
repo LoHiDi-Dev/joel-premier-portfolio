@@ -60,15 +60,18 @@ test("homepage presents the original hero and résumé path", async ({ page }) =
   ).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "More Selected Work" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Aetna" })).toBeVisible();
-  await expect(page.getByText("Healthcare · Accessibility")).toBeVisible();
+  await expect(page.getByText("Healthcare · Accessibility")).toHaveCount(0);
+  await expect(page.getByText("Senior UX Strategist")).toBeVisible();
   await expect(page.getByText("Simplifying Medicare plan comparison and enrollment.")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Tractor Supply Company" })).toBeVisible();
-  await expect(page.getByText("E-commerce · Design Systems")).toBeVisible();
+  await expect(page.getByText("E-commerce · Design Systems")).toHaveCount(0);
+  await expect(page.getByText("User Experience Designer")).toBeVisible();
   await expect(
     page.getByText("Improving product discovery and scaling digital commerce experiences."),
   ).toBeVisible();
   await expect(page.getByRole("heading", { name: "American Airlines" })).toBeVisible();
-  await expect(page.getByText("Information Architecture · Travel")).toBeVisible();
+  await expect(page.getByText("Information Architecture · Travel")).toHaveCount(0);
+  await expect(page.getByText("Senior Information Architect")).toBeVisible();
   await expect(
     page.getByText("Simplifying booking, fare selection and travel management."),
   ).toBeVisible();
