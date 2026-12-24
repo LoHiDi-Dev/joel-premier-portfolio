@@ -186,12 +186,17 @@ test("about page tells the professional story without reproducing the résumé",
   await expect(page.getByText("Nov 2025 – Dec 2026")).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "How I Work" })).toBeVisible();
   await expect(
-    page.getByText("The principles that guide my approach to product design."),
+    page.getByText(
+      "Guided by curiosity, informed by research, and grounded in the needs of people and businesses.",
+    ),
   ).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Clarity over complexity" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Systems before screens" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Design through collaboration" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Designed for real people" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Understand Before Designing" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Clarity Over Complexity" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Systems Before Screens" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Design Through Collaboration" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Validate and Iterate" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Design for Real People" })).toBeVisible();
+  await expect(page.getByText("The principles that guide my approach to product design.")).toHaveCount(0);
   await expect(page.getByText("Clarity over noise")).toHaveCount(0);
   await expect(page.getByText("The work behind the thinking")).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Let's design better digital experiences" })).toBeVisible();

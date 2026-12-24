@@ -9,27 +9,37 @@ import {
   LABEL_CLASS,
   SECTION_HEADING_CLASS,
 } from "@/components/case-study/constants";
+import { ApproachSection } from "@/components/ApproachSection";
 import { CTASection } from "@/components/CTASection";
-import { SectionHeading } from "@/components/SectionHeading";
 
-const PRINCIPLES = [
+const HOW_I_WORK_ITEMS = [
   {
-    title: "Clarity over complexity",
+    title: "Understand Before Designing",
     description:
-      "Making complex information, workflows, and decisions easier to understand and act on.",
+      "Asking the right questions to uncover user needs, business goals, and underlying challenges.",
   },
   {
-    title: "Systems before screens",
+    title: "Clarity Over Complexity",
     description:
-      "Building cohesive patterns and scalable foundations that extend beyond individual interfaces.",
+      "Simplifying information, workflows, and decisions without losing essential functionality.",
   },
   {
-    title: "Design through collaboration",
+    title: "Systems Before Screens",
     description:
-      "Working closely with product, engineering, and business teams to turn ideas into meaningful solutions.",
+      "Thinking beyond individual interfaces to create cohesive, scalable product experiences.",
   },
   {
-    title: "Designed for real people",
+    title: "Design Through Collaboration",
+    description:
+      "Working closely with product, engineering, and business teams throughout the design process.",
+  },
+  {
+    title: "Validate and Iterate",
+    description:
+      "Using research, feedback, and experimentation to challenge assumptions and refine solutions.",
+  },
+  {
+    title: "Design for Real People",
     description:
       "Prioritizing accessibility, usability, and the real-world context in which products are used.",
   },
@@ -145,52 +155,14 @@ export function AboutPageContent() {
         </motion.div>
       </section>
 
-      <section
-        className="px-3 pt-10 pb-14 sm:px-6 sm:pt-14 sm:pb-20 md:px-16 md:pt-16 md:pb-24"
-        aria-labelledby="about-how-i-work-heading"
-      >
-        <div className="mx-auto max-w-[1280px] pt-10 sm:pt-10 md:pt-12">
-          <motion.div
-            className="mb-6 text-center sm:mb-10 md:mb-16"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            variants={fadeUpVariants(reducedMotion, 16)}
-          >
-            <SectionHeading
-              headingId="about-how-i-work-heading"
-              title="How I Work"
-              description="The principles that guide my approach to product design."
-              centered
-            />
-          </motion.div>
-
-          <motion.div
-            className="grid gap-10 md:grid-cols-2 md:gap-x-8 md:gap-y-12"
-            role="list"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.15 }}
-            variants={staggerContainerVariants(0.06)}
-          >
-            {PRINCIPLES.map((item) => (
-              <motion.div
-                key={item.title}
-                className="mx-auto max-w-[18rem] text-center"
-                role="listitem"
-                variants={fadeUpVariants(reducedMotion, 10)}
-              >
-                <h3 className="text-[15px] font-medium leading-[1.18] tracking-[-0.2px] text-[#171717] sm:text-[18px] md:text-[20px]">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-[15px] leading-[1.62] text-[#525252] sm:text-[16px] md:text-[16px] md:leading-[1.6]">
-                  {item.description}
-                </p>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
+      <ApproachSection
+        sectionId="how-i-work"
+        headingId="about-how-i-work-heading"
+        title="How I Work"
+        description="Guided by curiosity, informed by research, and grounded in the needs of people and businesses."
+        items={HOW_I_WORK_ITEMS}
+        itemIdPrefix="about-principle"
+      />
 
       <CTASection />
     </>
