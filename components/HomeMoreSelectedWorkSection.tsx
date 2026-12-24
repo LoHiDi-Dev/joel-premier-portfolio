@@ -13,10 +13,10 @@ export function HomeMoreSelectedWorkSection() {
 
   return (
     <section
-      className="px-3 pt-4 pb-8 sm:px-6 sm:pt-8 sm:pb-12 md:px-16 md:pt-8 md:pb-16"
+      className="bg-[#f7f6f4] px-3 pt-8 pb-10 sm:px-6 sm:pt-10 sm:pb-12 md:px-16 md:pt-12 md:pb-16"
       aria-labelledby="more-selected-work-heading"
     >
-      <div className="mx-auto max-w-[1280px]">
+      <div className="mx-auto max-w-[1280px] border-t border-[#e8e8e8] pt-8 sm:pt-10 md:pt-12">
         <motion.div
           className="mb-6 sm:mb-10 md:mb-12"
           initial="hidden"
