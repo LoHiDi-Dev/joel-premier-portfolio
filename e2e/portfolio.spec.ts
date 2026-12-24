@@ -318,6 +318,57 @@ for (const project of PROJECT_IDENTITY) {
   });
 }
 
+test("contact page presents positioning, availability, and conversion actions", async ({ page }) => {
+  await page.goto("/contact");
+  await expect(page.getByRole("heading", { name: "Let's Connect" })).toBeVisible();
+  await expect(
+    page.getByText(
+      "I'm open to product design, UX strategy, and design leadership opportunities where strategic thinking, design expertise, and technical fluency can help shape better digital products.",
+    ),
+  ).toBeVisible();
+  await expect(page.getByText("GET IN TOUCH", { exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Call +1 (214) 243-4649" })).toHaveAttribute(
+    "href",
+    "tel:+12142434649",
+  );
+  await expect(page.getByRole("link", { name: "Email jojo.s.1er@gmail.com" })).toHaveAttribute(
+    "href",
+    "mailto:jojo.s.1er@gmail.com",
+  );
+  await expect(page.getByText("Dallas, Texas, United States")).toBeVisible();
+  await expect(page.getByText("Remote · Hybrid")).toBeVisible();
+  await expect(page.getByText("Full-time · Contract · International Consulting")).toBeVisible();
+  await expect(page.getByText("PORTFOLIO", { exact: true })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Open portfolio" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Where I Can Make an Impact" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Product Design & Design Leadership" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "UX Strategy & Product Strategy" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Enterprise SaaS & Digital Platforms" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Digital Commerce & Customer Experience" }),
+  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Design Systems & Accessibility" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Digital Innovation & Transformation" }),
+  ).toBeVisible();
+  await expect(page.getByText("BEST FIT", { exact: true })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Let's build something meaningful." })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Explore my work", exact: true })).toHaveAttribute(
+    "href",
+    "/work",
+  );
+  await expect(page.getByRole("link", { name: "Email Me" })).toHaveAttribute(
+    "href",
+    "mailto:jojo.s.1er@gmail.com",
+  );
+  await expect(page.getByRole("link", { name: "Download Résumé" })).toHaveAttribute(
+    "href",
+    "/Joel_Premier_Senior_Product_Designer.pdf",
+  );
+  await expect(page.getByRole("link", { name: "Explore My Work", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Get in Touch", exact: true })).toHaveCount(0);
+});
+
 test("online résumé matches authoritative employment facts", async ({ page }) => {
   await page.goto("/resume");
   const download = page.getByRole("link", { name: "Download Résumé" }).first();
@@ -396,6 +447,17 @@ for (const width of [320, 375, 430, 768, 1024, 1440, 1920]) {
   test(`about page has no horizontal overflow at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/about");
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+    );
+    expect(overflow).toBeFalsy();
+  });
+}
+
+for (const width of [320, 375, 430, 768, 1024, 1440, 1920]) {
+  test(`contact page has no horizontal overflow at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/contact");
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
     );

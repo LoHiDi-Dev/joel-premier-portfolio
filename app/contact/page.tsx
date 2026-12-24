@@ -4,7 +4,7 @@ import { ContactPageContent } from "@/components/ContactPageContent";
 export const metadata = {
   title: "Contact",
   description:
-    "Contact Joel Premier, Senior Product Designer in Dallas, Texas, about senior product design, staff, lead, and UX strategy roles.",
+    "Contact Joel Premier, Senior Product Designer in Dallas, Texas, about product design, UX strategy, design leadership, contract, and international consulting opportunities.",
   alternates: { canonical: "/contact" },
   openGraph: {
     url: "/contact",
