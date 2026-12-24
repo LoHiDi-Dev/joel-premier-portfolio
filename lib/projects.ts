@@ -133,7 +133,7 @@ export const PRIMARY_CASE_STUDIES: CaseStudy[] = [
     slug: "ulta-beauty",
     ...projectIdentity("ulta-beauty"),
     homepageDescription:
-      "Enhancing the shopping experience through intuitive product discovery, personalized recommendations, and seamless purchasing journeys.",
+      "Enhancing the shopping experience through product discovery, personalization, and streamlined purchasing journeys.",
     description:
       "Designing connected digital commerce experiences that help customers discover, evaluate and purchase products while supporting personalization and loyalty.",
     summary:

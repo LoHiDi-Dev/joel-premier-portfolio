@@ -88,14 +88,14 @@ export function ProjectFeatureCard({
         </motion.div>
 
         <motion.p
-          className="mb-3 text-[12px] font-medium uppercase tracking-[1.8px] text-[#525252] sm:mb-4 sm:text-[13px] md:text-[13px]"
+          className="mb-2 text-[13px] font-medium leading-[1.45] text-[#525252] sm:mb-3 sm:text-sm md:text-base"
           variants={fadeUpVariants(reducedMotion, 10)}
         >
           {role}
         </motion.p>
 
         <motion.p
-          className="mb-5 max-w-[32rem] whitespace-pre-line text-[14px] leading-[1.65] text-[#3d3d3d] sm:mb-6 sm:text-[15px] sm:leading-[1.62] md:max-w-[48rem] md:text-[18px] md:leading-[1.62]"
+          className="mb-5 max-w-[60rem] whitespace-pre-line text-[14px] leading-[1.6] text-[#3d3d3d] sm:mb-6 sm:text-[15px] sm:leading-[1.58] md:text-[18px] md:leading-[1.55]"
           variants={fadeUpVariants(reducedMotion, 10)}
         >
           {description}

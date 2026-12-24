@@ -50,7 +50,7 @@ test("homepage presents the original hero and résumé path", async ({ page }) =
   ).toBeVisible();
   await expect(
     page.getByText(
-      "Enhancing the shopping experience through intuitive product discovery, personalized recommendations, and seamless purchasing journeys.",
+      "Enhancing the shopping experience through product discovery, personalization, and streamlined purchasing journeys.",
     ),
   ).toBeVisible();
   await expect(
@@ -59,6 +59,11 @@ test("homepage presents the original hero and résumé path", async ({ page }) =
     ),
   ).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "More Selected Work" })).toBeVisible();
+  await expect(
+    page.getByText(
+      "A broader look at my work across healthcare, retail, and travel, addressing distinct user needs and business challenges.",
+    ),
+  ).toBeVisible();
   await expect(page.getByRole("heading", { name: "Aetna" })).toBeVisible();
   await expect(page.getByText("Healthcare · Accessibility")).toHaveCount(0);
   await expect(page.getByText("Senior UX Strategist")).toBeVisible();
@@ -96,7 +101,7 @@ test("homepage presents the original hero and résumé path", async ({ page }) =
   await expect(page.getByRole("heading", { name: "Let's design better digital experiences" })).toBeVisible();
   await expect(
     page.getByText(
-      "Open to senior product design opportunities and meaningful collaborations that bring clarity to complex digital products.",
+      "Open to senior product design opportunities and collaborations that turn complex challenges into better products.",
     ),
   ).toBeVisible();
   await expect(page.locator("#about").getByRole("link", { name: "Get in Touch" })).toHaveAttribute("href", "/contact");
@@ -235,7 +240,7 @@ test("UTM campaign query does not break the public homepage", async ({ page }) =
   await expect(page.getByRole("heading", { name: /Designing complex/i })).toBeVisible();
 });
 
-for (const width of [320, 375, 390, 768, 1024, 1280, 1440, 1920]) {
+for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920]) {
   test(`homepage has no horizontal overflow at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");

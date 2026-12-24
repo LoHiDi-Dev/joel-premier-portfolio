@@ -25,7 +25,8 @@ export function HomeMoreSelectedWorkSection() {
           <SectionHeading
             headingId="more-selected-work-heading"
             title="More Selected Work"
-            description="Exploring different industries, complex challenges, and opportunities to make digital experiences more intuitive, accessible, and meaningful."
+            description="A broader look at my work across healthcare, retail, and travel, addressing distinct user needs and business challenges."
+            editorialDescription
           />
         </motion.div>
 

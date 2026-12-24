@@ -17,7 +17,7 @@ export function HomeFeaturedWorkSection() {
     >
       <div className="mx-auto max-w-[1280px]">
         <motion.div
-          className="mb-6 sm:mb-10 md:mb-16"
+          className="mb-6 sm:mb-8 md:mb-12"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
@@ -27,7 +27,7 @@ export function HomeFeaturedWorkSection() {
             headingId="featured-work-heading"
             title="Featured Work"
             description="A selection of work exploring how product strategy, thoughtful design, and technology come together to solve complex challenges."
-            wideDescription
+            editorialDescription
           />
         </motion.div>
 

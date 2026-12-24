@@ -37,7 +37,7 @@ export function CTASection() {
           className="mx-auto mt-4 max-w-[720px] whitespace-pre-line text-[14px] leading-[1.6] text-[#c2c2c2] sm:mt-6 sm:text-base sm:leading-[1.55] md:max-w-[820px] md:text-xl md:leading-[1.5] [text-wrap:balance]"
           variants={fadeUpVariants(reducedMotion)}
         >
-          Open to senior product design opportunities and meaningful collaborations that bring clarity to complex digital products.
+          Open to senior product design opportunities and collaborations that turn complex challenges into better products.
         </motion.p>
 
         <motion.div
