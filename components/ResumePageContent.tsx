@@ -22,6 +22,9 @@ import { CTA_ARROW_CLASS, CTA_BUTTON_CLASS } from "@/lib/cta-styles";
 const GRAY_BLEED_CLASS =
   "relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen mt-12 border-t border-[#e5e5e5] bg-[#f7f6f4] px-3 pt-8 pb-10 sm:mt-16 sm:px-6 sm:pt-10 sm:pb-12 md:mt-20 md:px-16 md:pt-12 md:pb-14";
 
+const CONTACT_LINK_CLASS =
+  "underline underline-offset-2 transition-colors hover:text-[#171717] focus:text-[#171717] focus:outline-none focus:ring-2 focus:ring-[#171717] focus:ring-offset-2";
+
 export function ResumePageContent() {
   const reducedMotion = Boolean(useReducedMotion());
 
@@ -48,11 +51,11 @@ export function ResumePageContent() {
           <ul className="mt-5 space-y-1 text-[14px] leading-[1.6] text-[#3d3d3d] sm:text-[15px]">
             <li>{IDENTITY.location}</li>
             <li>
-              <a className="underline underline-offset-2" href={IDENTITY.emailHref}>
+              <a className={CONTACT_LINK_CLASS} href={IDENTITY.emailHref}>
                 {IDENTITY.email}
               </a>
               {" · "}
-              <a className="underline underline-offset-2" href={IDENTITY.phoneHref}>
+              <a className={CONTACT_LINK_CLASS} href={IDENTITY.phoneHref}>
                 {IDENTITY.phone}
               </a>
             </li>

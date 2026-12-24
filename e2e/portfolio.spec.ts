@@ -357,10 +357,19 @@ test("contact page presents positioning, availability, and conversion actions", 
     "href",
     "/work",
   );
+  await expect(page.getByRole("link", { name: "Call +1 (214) 243-4649" })).not.toHaveAttribute(
+    "target",
+    "_blank",
+  );
+  await expect(page.getByRole("link", { name: "Email jojo.s.1er@gmail.com" })).not.toHaveAttribute(
+    "target",
+    "_blank",
+  );
   await expect(page.getByRole("link", { name: "Email Me" })).toHaveAttribute(
     "href",
     "mailto:jojo.s.1er@gmail.com",
   );
+  await expect(page.getByRole("link", { name: "Email Me" })).not.toHaveAttribute("target", "_blank");
   await expect(page.getByRole("link", { name: "Download Résumé" })).toHaveAttribute(
     "href",
     "/Joel_Premier_Senior_Product_Designer.pdf",
@@ -384,6 +393,22 @@ test("online résumé matches authoritative employment facts", async ({ page }) 
   await expect(page.getByText("17%")).toHaveCount(0);
   await expect(page.getByText(/\bPresent\b/)).toHaveCount(0);
   await expect(page.getByRole("link", { name: "https://joel-premier-portfolio.vercel.app" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "jojo.s.1er@gmail.com" })).toHaveAttribute(
+    "href",
+    "mailto:jojo.s.1er@gmail.com",
+  );
+  await expect(page.getByRole("link", { name: "+1 (214) 243-4649" })).toHaveAttribute(
+    "href",
+    "tel:+12142434649",
+  );
+  await expect(page.getByRole("link", { name: "jojo.s.1er@gmail.com" })).not.toHaveAttribute(
+    "target",
+    "_blank",
+  );
+  await expect(page.getByRole("link", { name: "+1 (214) 243-4649" })).not.toHaveAttribute(
+    "target",
+    "_blank",
+  );
 });
 
 test("legacy résumé URL redirects to the canonical PDF", async ({ request }) => {
