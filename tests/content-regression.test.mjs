@@ -53,6 +53,22 @@ test("online résumé page omits numerical years-of-experience copy", () => {
   assert.equal(resumeContent.includes("rounded-full border"), false);
 });
 
+test("shared recruitment CTA configs stay page-specific and omit years of experience", () => {
+  const source = readFileSync(join(ROOT, "lib/recruitment-cta.ts"), "utf8");
+  const contact = readFileSync(join(ROOT, "app/contact/page.tsx"), "utf8");
+  const contactContent = readFileSync(join(ROOT, "components/ContactPageContent.tsx"), "utf8");
+  assert.match(source, /Let's design better digital experiences/);
+  assert.match(source, /Let's turn complex challenges into better products/);
+  assert.match(source, /Let's create something meaningful together/);
+  assert.match(source, /Let's start a conversation/);
+  assert.match(source, /Let's put experience into action/);
+  assert.equal(source.includes("12+"), false);
+  assert.equal(source.includes("years of experience"), false);
+  assert.match(contact, /CTASection page="contact"/);
+  assert.equal(contactContent.includes("Email Me"), false);
+  assert.equal(contactContent.includes("Download Résumé"), false);
+});
+
 test("professional identity is synchronized to the approved résumé", () => {
   const source = readFileSync(join(ROOT, "lib/professional.ts"), "utf8");
   assert.match(source, /12\+/);

@@ -1,5 +1,6 @@
 import { Header } from "@/components/Header";
 import { ContactPageContent } from "@/components/ContactPageContent";
+import { CTASection } from "@/components/CTASection";
 
 export const metadata = {
   title: "Contact",
@@ -17,6 +18,7 @@ export default function ContactPage() {
       <Header />
       <main>
         <ContactPageContent />
+        <CTASection page="contact" />
       </main>
     </>
   );

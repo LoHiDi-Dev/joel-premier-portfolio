@@ -101,7 +101,7 @@ test("homepage presents the original hero and résumé path", async ({ page }) =
   await expect(page.getByRole("heading", { name: "Let's design better digital experiences" })).toBeVisible();
   await expect(
     page.getByText(
-      "Open to senior product design opportunities and collaborations that turn complex challenges into better products.",
+      "Open to product design, UX strategy, and design leadership opportunities that turn complex challenges into better products.",
     ),
   ).toBeVisible();
   await expect(page.locator("#about").getByRole("link", { name: "Get in Touch" })).toHaveAttribute("href", "/contact");
@@ -109,6 +109,7 @@ test("homepage presents the original hero and résumé path", async ({ page }) =
     "href",
     "/Joel_Premier_Senior_Product_Designer.pdf",
   );
+  await expect(page.locator("#about")).toHaveCount(1);
   await expect(page.getByText("Selected work presented for portfolio purposes.")).toBeVisible();
   await expect(page.getByText("Designed & developed with ❤️ in Dallas, Texas 🇺🇸.")).toBeVisible();
 });
@@ -199,10 +200,10 @@ test("about page tells the professional story without reproducing the résumé",
   await expect(page.getByText("The principles that guide my approach to product design.")).toHaveCount(0);
   await expect(page.getByText("Clarity over noise")).toHaveCount(0);
   await expect(page.getByText("The work behind the thinking")).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: "Let's design better digital experiences" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Let's create something meaningful together" })).toBeVisible();
   await expect(
     page.getByText(
-      "Open to senior product design opportunities and collaborations that turn complex challenges into better products.",
+      "I'm open to opportunities and collaborations that bring together people, strategy, design, and technology.",
     ),
   ).toBeVisible();
   await expect(page.locator("#about").getByRole("link", { name: "Get in Touch" })).toHaveAttribute(
@@ -213,6 +214,7 @@ test("about page tells the professional story without reproducing the résumé",
     "href",
     "/Joel_Premier_Senior_Product_Designer.pdf",
   );
+  await expect(page.locator("#about")).toHaveCount(1);
 });
 
 test("work page uses the approved company names and specializations", async ({ page }) => {
@@ -282,10 +284,10 @@ test("work page uses the approved company names and specializations", async ({ p
     await expect(caseStudyLinks.nth(index)).toHaveAttribute("href", project.href);
   }
   await expect(page.getByText("Medicare Plan Comparison & Enrollment")).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: "Let's design better digital experiences" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Let's turn complex challenges into better products" })).toBeVisible();
   await expect(
     page.getByText(
-      "Open to senior product design opportunities and collaborations that turn complex challenges into better products.",
+      "Bring strategic thinking, thoughtful design, and technical expertise to your next product initiative.",
     ),
   ).toBeVisible();
   await expect(page.locator("#about").getByRole("link", { name: "Get in Touch" })).toHaveAttribute("href", "/contact");
@@ -293,6 +295,7 @@ test("work page uses the approved company names and specializations", async ({ p
     "href",
     "/Joel_Premier_Senior_Product_Designer.pdf",
   );
+  await expect(page.locator("#about")).toHaveCount(1);
 });
 
 for (const project of PROJECT_IDENTITY) {
@@ -357,6 +360,12 @@ test("contact page presents positioning, availability, and conversion actions", 
     "href",
     "/work",
   );
+  await expect(page.getByRole("heading", { name: "Let's start a conversation" })).toBeVisible();
+  await expect(
+    page.getByText(
+      "Whether you're hiring, building a new product, or exploring a consulting engagement, I'd love to hear from you.",
+    ),
+  ).toBeVisible();
   await expect(page.getByRole("link", { name: "Call +1 (214) 243-4649" })).not.toHaveAttribute(
     "target",
     "_blank",
@@ -365,15 +374,18 @@ test("contact page presents positioning, availability, and conversion actions", 
     "target",
     "_blank",
   );
-  await expect(page.getByRole("link", { name: "Email Me" })).toHaveAttribute(
+  await expect(page.locator("#about").getByRole("link", { name: "Email Me" })).toHaveAttribute(
     "href",
     "mailto:jojo.s.1er@gmail.com",
   );
+  await expect(page.getByRole("link", { name: "Email Me" })).toHaveCount(1);
   await expect(page.getByRole("link", { name: "Email Me" })).not.toHaveAttribute("target", "_blank");
-  await expect(page.getByRole("link", { name: "Download Résumé" })).toHaveAttribute(
+  await expect(page.locator("#about").getByRole("link", { name: "Download Résumé" })).toHaveAttribute(
     "href",
     "/Joel_Premier_Senior_Product_Designer.pdf",
   );
+  await expect(page.getByRole("link", { name: "Download Résumé" })).toHaveCount(1);
+  await expect(page.locator("#about")).toHaveCount(1);
   await expect(page.getByRole("link", { name: "Explore My Work", exact: true })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Get in Touch", exact: true })).toHaveCount(0);
 });
@@ -466,21 +478,23 @@ test("online résumé matches authoritative employment facts", async ({ page }) 
   await expect(page.getByRole("heading", { name: "B.A., Digital Arts" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "A.S., Web and Multimedia Technology" })).toBeVisible();
   await expect(page.getByText("New England Institute of Technology").first()).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Let's design better digital experiences" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Let's put experience into action" })).toBeVisible();
   await expect(
     page.getByText(
-      "Open to senior product design opportunities and collaborations that turn complex challenges into better products.",
+      "Explore how my background in product design, strategy, and technology can contribute to your team's next chapter.",
     ),
   ).toBeVisible();
   await expect(page.locator("#about").getByRole("link", { name: "Get in Touch" })).toHaveAttribute(
     "href",
     "/contact",
   );
-  await expect(page.locator("#about").getByRole("link", { name: "Download Résumé" })).toHaveAttribute(
+  await expect(page.locator("#about").getByRole("link", { name: "Explore My Work" })).toHaveAttribute(
     "href",
-    "/Joel_Premier_Senior_Product_Designer.pdf",
+    "/work",
   );
-  await expect(page.getByRole("link", { name: "Explore My Work", exact: true })).toHaveCount(0);
+  await expect(page.locator("#about").getByRole("link", { name: "Download Résumé" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Download Résumé" })).toHaveCount(1);
+  await expect(page.locator("#about")).toHaveCount(1);
   await expect(page.getByText("17%")).toHaveCount(0);
   await expect(page.getByText(/\bPresent\b/)).toHaveCount(0);
   await expect(page.getByRole("link", { name: "https://joel-premier-portfolio.vercel.app" })).toHaveCount(0);

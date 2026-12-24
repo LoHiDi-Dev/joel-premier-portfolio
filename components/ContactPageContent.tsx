@@ -7,11 +7,9 @@ import {
   LABEL_CLASS,
   SECTION_HEADING_CLASS,
 } from "@/components/case-study/constants";
-import { ResumeDownloadLink } from "@/components/ResumeDownloadLink";
 import { trackRecruitmentEvent } from "@/lib/analytics/client";
-import { CTA_ARROW_CLASS, CTA_BUTTON_CLASS } from "@/lib/cta-styles";
 import { caseStudySectionViewport, fadeUpVariants, staggerContainerVariants } from "@/lib/motion";
-import { CTA, IDENTITY } from "@/lib/professional";
+import { IDENTITY } from "@/lib/professional";
 
 const CONTACT_LINK_CLASS =
   "mt-2 block max-w-[36rem] text-[16px] font-medium leading-[1.7] text-[#171717] underline underline-offset-2 decoration-[#525252]/40 transition-colors hover:text-[#404040] hover:decoration-[#171717] focus:text-[#404040] focus:outline-none focus:ring-2 focus:ring-[#171717] focus:ring-offset-2 sm:text-[17px] sm:leading-[1.68] md:text-[18px] md:leading-[1.62]";
@@ -264,36 +262,6 @@ export function ContactPageContent() {
                   to see how I approach complex product challenges, or get in touch to discuss how
                   I can contribute to your team.
                 </p>
-              </div>
-              <div className="mt-8 flex flex-wrap gap-2 sm:mt-10 sm:gap-4">
-                <a
-                  href={IDENTITY.emailHref}
-                  onClick={() => {
-                    trackRecruitmentEvent("email_click", {
-                      placement: "contact-cta",
-                      pageId: "/contact",
-                    });
-                    trackRecruitmentEvent("contact_click", {
-                      placement: "contact-cta",
-                      pageId: "/contact",
-                    });
-                  }}
-                  className={CTA_BUTTON_CLASS.primaryLight}
-                >
-                  Email Me
-                  <span aria-hidden="true" className={CTA_ARROW_CLASS}>
-                    →
-                  </span>
-                </a>
-                <ResumeDownloadLink
-                  placement="contact"
-                  className={CTA_BUTTON_CLASS.secondaryLight}
-                >
-                  {CTA.downloadResume}
-                  <span aria-hidden="true" className={CTA_ARROW_CLASS}>
-                    →
-                  </span>
-                </ResumeDownloadLink>
               </div>
             </div>
           </div>

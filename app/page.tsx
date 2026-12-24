@@ -15,7 +15,7 @@ export default function Home() {
         <HomeFeaturedWorkSection />
         <HomeMoreSelectedWorkSection />
         <ApproachSection />
-        <CTASection />
+        <CTASection page="home" />
       </main>
     </>
   );

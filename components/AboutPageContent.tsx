@@ -164,7 +164,7 @@ export function AboutPageContent() {
         itemIdPrefix="about-principle"
       />
 
-      <CTASection />
+      <CTASection page="about" />
     </>
   );
 }

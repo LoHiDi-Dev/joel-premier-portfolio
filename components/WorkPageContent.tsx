@@ -53,7 +53,7 @@ export function WorkPageContent() {
           </div>
         </div>
       </section>
-      <CTASection />
+      <CTASection page="work" />
     </main>
   );
 }
