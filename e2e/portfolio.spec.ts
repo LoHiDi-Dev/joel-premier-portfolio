@@ -380,16 +380,107 @@ test("contact page presents positioning, availability, and conversion actions", 
 
 test("online résumé matches authoritative employment facts", async ({ page }) => {
   await page.goto("/resume");
+  await expect(page.getByRole("heading", { name: "Résumé", exact: true })).toBeVisible();
+  await expect(page.getByText("Joel Stefano Premier")).toBeVisible();
+  await expect(page.locator("#resume-heading").locator("xpath=following-sibling::p[1]")).toHaveText(
+    "Senior Product Designer",
+  );
+  await expect(
+    page.getByText("UX Strategy · Enterprise SaaS · Digital Products · E-commerce"),
+  ).toBeVisible();
+  await expect(page.getByText("Dallas, Texas, United States")).toBeVisible();
   const download = page.getByRole("link", { name: "Download Résumé" }).first();
   await expect(download).toHaveAttribute("href", "/Joel_Premier_Senior_Product_Designer.pdf");
-  await expect(page.getByRole("heading", { name: /12\+ years across enterprise/i })).toBeVisible();
+  await expect(page.getByRole("link", { name: "View PDF" })).toHaveAttribute(
+    "href",
+    "/Joel_Premier_Senior_Product_Designer.pdf",
+  );
+  await expect(page.getByText("PROFESSIONAL SUMMARY")).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Connecting strategy, design, and technology." }),
+  ).toBeVisible();
+  await expect(
+    page.getByText(
+      "Senior Product Designer with a multidisciplinary background in enterprise SaaS, digital commerce, healthcare, and travel.",
+    ),
+  ).toBeVisible();
+  await expect(page.getByText(/12\+/)).toHaveCount(0);
+  await expect(page.getByText(/years of experience/i)).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: /12\+ years across enterprise/i })).toHaveCount(0);
+  await expect(page.getByText("The experience in one place")).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Jillamy, Inc." })).toBeVisible();
   await expect(page.getByText("Senior Product Designer (Contract)", { exact: true }).first()).toBeVisible();
-  await expect(page.getByText("Nov 2025 – Dec 2026").first()).toBeVisible();
+  await expect(page.getByText("Nov 2025 – Dec 2026").filter({ visible: true })).toBeVisible();
+  await expect(page.getByText("Mesquite, TX")).toBeVisible();
+  await expect(
+    page.getByText("Enterprise SaaS · Warehouse Management · Mobile Product Design"),
+  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Ulta Beauty, Inc." })).toBeVisible();
+  await expect(page.getByText("Nov 2022 – Sept 2025").filter({ visible: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Tractor Supply Company" })).toBeVisible();
+  await expect(page.getByText("User Experience Designer", { exact: true })).toBeVisible();
+  await expect(page.getByText("Aug 2021 – Oct 2022").filter({ visible: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Aetna Inc." })).toBeVisible();
   await expect(page.getByText("Senior UX Strategist", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("Mar 2019 – Jul 2021").filter({ visible: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "American Airlines Group Inc." })).toBeVisible();
   await expect(page.getByText("Senior Information Architect", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("Apr 2014 – Dec 2018").filter({ visible: true })).toBeVisible();
+  await expect(page.getByText("Dallas-Fort Worth")).toBeVisible();
+  await expect(page.getByRole("link", { name: "View Case Study: Jillamy, Inc." })).toHaveAttribute(
+    "href",
+    "/work/jillamy",
+  );
+  await expect(page.getByRole("link", { name: "View Case Study: Ulta Beauty, Inc." })).toHaveAttribute(
+    "href",
+    "/work/ulta-beauty",
+  );
+  await expect(
+    page.getByRole("link", { name: "View Case Study: Tractor Supply Company" }),
+  ).toHaveAttribute("href", "/work/tractor-supply-co");
+  await expect(page.getByRole("link", { name: "View Case Study: Aetna Inc." })).toHaveAttribute(
+    "href",
+    "/work/aetna",
+  );
+  await expect(
+    page.getByRole("link", { name: "View Case Study: American Airlines Group Inc." }),
+  ).toHaveAttribute("href", "/work/american-airlines");
+  await expect(page.getByRole("heading", { name: "Core Competencies" })).toBeVisible();
+  await expect(
+    page.getByText("A multidisciplinary skill set spanning product strategy, design, and technology."),
+  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Product Design & UX Strategy" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Digital Commerce & Growth" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Enterprise SaaS, Mobile & Accessibility" }),
+  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "AI, Design Tools & Technical Fluency" })).toBeVisible();
+  await expect(
+    page.getByText(
+      "B2B/B2C platforms, complex workflows, role-based access control, dashboards, responsive design, mobile-first design, design systems, component libraries, design tokens, and WCAG accessibility.",
+    ),
+  ).toBeVisible();
+  await expect(page.getByText("EDUCATION", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "M.A., Design Management" })).toBeVisible();
+  await expect(page.getByText("Savannah College of Art and Design")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "B.A., Digital Arts" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "A.S., Web and Multimedia Technology" })).toBeVisible();
+  await expect(page.getByText("New England Institute of Technology").first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Let's design better digital experiences" })).toBeVisible();
+  await expect(
+    page.getByText(
+      "Open to senior product design opportunities and collaborations that turn complex challenges into better products.",
+    ),
+  ).toBeVisible();
+  await expect(page.locator("#about").getByRole("link", { name: "Get in Touch" })).toHaveAttribute(
+    "href",
+    "/contact",
+  );
+  await expect(page.locator("#about").getByRole("link", { name: "Download Résumé" })).toHaveAttribute(
+    "href",
+    "/Joel_Premier_Senior_Product_Designer.pdf",
+  );
+  await expect(page.getByRole("link", { name: "Explore My Work", exact: true })).toHaveCount(0);
   await expect(page.getByText("17%")).toHaveCount(0);
   await expect(page.getByText(/\bPresent\b/)).toHaveCount(0);
   await expect(page.getByRole("link", { name: "https://joel-premier-portfolio.vercel.app" })).toHaveCount(0);
@@ -483,6 +574,17 @@ for (const width of [320, 375, 430, 768, 1024, 1440, 1920]) {
   test(`contact page has no horizontal overflow at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/contact");
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+    );
+    expect(overflow).toBeFalsy();
+  });
+}
+
+for (const width of [320, 375, 430, 768, 1024, 1440, 1920]) {
+  test(`résumé page has no horizontal overflow at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/resume");
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
     );

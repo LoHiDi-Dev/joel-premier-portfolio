@@ -35,6 +35,24 @@ test("authoritative résumé PDF matches checksum, page count, and filename", ()
   assert.ok(pages.length >= 2);
 });
 
+test("online résumé page omits numerical years-of-experience copy", () => {
+  const resumePage = readFileSync(join(ROOT, "app/resume/page.tsx"), "utf8");
+  const resumeContent = readFileSync(join(ROOT, "components/ResumePageContent.tsx"), "utf8");
+  const experience = readFileSync(join(ROOT, "components/ResumeExperienceList.tsx"), "utf8");
+  for (const [file, text] of [
+    ["app/resume/page.tsx", resumePage],
+    ["components/ResumePageContent.tsx", resumeContent],
+    ["components/ResumeExperienceList.tsx", experience],
+  ]) {
+    assert.equal(text.includes("12+"), false, file);
+    assert.equal(text.includes("years of experience"), false, file);
+    assert.equal(text.includes("yearsOfExperience"), false, file);
+  }
+  assert.match(resumePage, /CTASection/);
+  assert.equal(resumePage.includes("The experience in one place"), false);
+  assert.equal(resumeContent.includes("rounded-full border"), false);
+});
+
 test("professional identity is synchronized to the approved résumé", () => {
   const source = readFileSync(join(ROOT, "lib/professional.ts"), "utf8");
   assert.match(source, /12\+/);
