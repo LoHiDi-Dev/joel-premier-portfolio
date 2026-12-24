@@ -40,7 +40,7 @@ export const PROFESSIONAL_SUMMARY_HEADLINE =
 export const PROFESSIONAL_SUMMARY_PARAGRAPHS = [PROFESSIONAL_SUMMARY] as const;
 
 export const HERO_SUPPORTING_COPY =
-  "I bring 12+ years of experience designing intuitive digital products that simplify complexity, support better decisions, and deliver meaningful experiences.";
+  "I create intuitive digital experiences that connect business goals with human needs.";
 
 export const CORE_COMPETENCIES = [
   {

@@ -16,7 +16,7 @@ test("homepage presents the original hero and résumé path", async ({ page }) =
   await expect(page.getByRole("heading", { name: "Designing complex products people can actually use" })).toBeVisible();
   await expect(
     hero.getByText(
-      "I bring 12+ years of experience designing intuitive digital products that simplify complexity, support better decisions, and deliver meaningful experiences.",
+      "I create intuitive digital experiences that connect business goals with human needs.",
     ),
   ).toBeVisible();
   await expect(hero.getByRole("link", { name: "Explore My Work" })).toHaveAttribute("href", "/work");
