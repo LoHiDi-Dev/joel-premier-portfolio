@@ -4,7 +4,7 @@ import { AboutPageContent } from "@/components/AboutPageContent";
 export const metadata = {
   title: "About",
   description:
-    "Joel Premier is a Dallas-based Senior Product Designer with 12+ years of experience across information architecture, UX strategy, digital commerce, healthcare, and enterprise SaaS.",
+    "I’m Joel Premier, a Senior Product Designer based in Dallas, Texas. I bring together design, strategy, and technology to create digital products that work better for people and businesses.",
   alternates: { canonical: "/about" },
   openGraph: {
     url: "/about",

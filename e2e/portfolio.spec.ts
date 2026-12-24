@@ -153,6 +153,63 @@ const PROJECT_IDENTITY = [
   },
 ] as const;
 
+test("about page tells the professional story without reproducing the résumé", async ({ page }) => {
+  await page.goto("/about");
+  await expect(page.getByRole("heading", { name: "About", exact: true })).toBeVisible();
+  await expect(
+    page.getByText(
+      "I’m Joel Premier, a Senior Product Designer based in Dallas, Texas. I bring together design, strategy, and technology to create digital products that work better for people and businesses.",
+    ),
+  ).toBeVisible();
+  await expect(page.getByText(/12\+ years/i)).toHaveCount(0);
+  await expect(page.getByText("MY JOURNEY")).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "A journey shaped by curiosity, complexity, and design." }),
+  ).toBeVisible();
+  await expect(
+    page.getByText(
+      "My career began with information architecture and a curiosity about how people navigate complex digital experiences.",
+    ),
+  ).toBeVisible();
+  await expect(page.getByText("American Airlines.").first()).toBeVisible();
+  await expect(page.getByText("Aetna.").first()).toBeVisible();
+  await expect(page.getByText("Tractor Supply Company.").first()).toBeVisible();
+  await expect(page.getByText("Ulta Beauty.").first()).toBeVisible();
+  await expect(page.getByText("Jillamy.").first()).toBeVisible();
+  await expect(
+    page.getByText(
+      "Today, I approach product design with a combination of strategic thinking, systems thinking, visual craft, and technical fluency.",
+    ),
+  ).toBeVisible();
+  await expect(page.getByText("Those tools extend professional judgment")).toHaveCount(0);
+  await expect(page.getByText("EXPERIENCE", { exact: true })).toHaveCount(0);
+  await expect(page.getByText("Nov 2025 – Dec 2026")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "How I Work" })).toBeVisible();
+  await expect(
+    page.getByText("The principles that guide my approach to product design."),
+  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Clarity over complexity" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Systems before screens" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Design through collaboration" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Designed for real people" })).toBeVisible();
+  await expect(page.getByText("Clarity over noise")).toHaveCount(0);
+  await expect(page.getByText("The work behind the thinking")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Let's design better digital experiences" })).toBeVisible();
+  await expect(
+    page.getByText(
+      "Open to senior product design opportunities and collaborations that turn complex challenges into better products.",
+    ),
+  ).toBeVisible();
+  await expect(page.locator("#about").getByRole("link", { name: "Get in Touch" })).toHaveAttribute(
+    "href",
+    "/contact",
+  );
+  await expect(page.locator("#about").getByRole("link", { name: "Download Résumé" })).toHaveAttribute(
+    "href",
+    "/Joel_Premier_Senior_Product_Designer.pdf",
+  );
+});
+
 test("work page uses the approved company names and specializations", async ({ page }) => {
   await page.goto("/work");
   await expect(page.getByRole("heading", { name: "Work", exact: true })).toBeVisible();
@@ -323,6 +380,17 @@ for (const width of [320, 375, 430, 768, 1024, 1440, 1920]) {
   test(`work page has no horizontal overflow at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/work");
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+    );
+    expect(overflow).toBeFalsy();
+  });
+}
+
+for (const width of [320, 375, 430, 768, 1024, 1440, 1920]) {
+  test(`about page has no horizontal overflow at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/about");
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
     );
