@@ -5,6 +5,8 @@ interface SectionHeadingProps {
   centered?: boolean;
   headingId?: string;
   level?: 1 | 2;
+  /** Let the description use the full section width so long lines can sit on one row. */
+  wideDescription?: boolean;
 }
 
 export function SectionHeading({
@@ -14,6 +16,7 @@ export function SectionHeading({
   centered = false,
   headingId,
   level = 2,
+  wideDescription = false,
 }: SectionHeadingProps) {
   const HeadingTag = level === 1 ? "h1" : "h2";
   const titleClass =
@@ -23,7 +26,7 @@ export function SectionHeading({
   const descriptionClass =
     level === 1
       ? "mt-4 max-w-[46rem] whitespace-pre-line text-[15px] leading-[1.6] text-[#525252] sm:mt-5 sm:text-[16px] sm:leading-[1.58] md:text-[20px] md:leading-[1.5]"
-      : "mt-3 max-w-[42rem] whitespace-pre-line text-[15px] leading-[1.6] text-[#525252] sm:mt-4 sm:text-[16px] sm:leading-[1.55] md:text-[18px] md:leading-[1.52]";
+      : `mt-3 ${wideDescription ? "max-w-none" : "max-w-[42rem]"} whitespace-pre-line text-[15px] leading-[1.6] text-[#525252] sm:mt-4 sm:text-[16px] sm:leading-[1.55] md:text-[18px] md:leading-[1.52]`;
 
   return (
     <div className={centered ? "text-center" : ""}>

@@ -33,10 +33,31 @@ test("homepage presents the original hero and résumé path", async ({ page }) =
   await expect(
     page.getByText("Enterprise SaaS · Warehouse Management · Mobile Product Design").first(),
   ).toBeVisible();
+  await expect(
+    page.getByText(
+      "Streamlining warehouse operations through connected workflows, real-time inventory management, and workforce accountability.",
+    ),
+  ).toBeVisible();
+  await expect(page.getByText("Role · Senior Product Designer")).toHaveCount(0);
+  await expect(
+    page.getByText(
+      "A connected operational system spanning users, inventory, receiving, picking, shipping, returns, and activity history.",
+    ),
+  ).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Ulta Beauty" }).first()).toBeVisible();
   await expect(
     page.getByText("E-commerce Strategy · Digital Commerce · Personalization & Loyalty").first(),
   ).toBeVisible();
+  await expect(
+    page.getByText(
+      "Enhancing the shopping experience through intuitive product discovery, personalized recommendations, and seamless purchasing journeys.",
+    ),
+  ).toBeVisible();
+  await expect(
+    page.getByText(
+      "Improved continuity across key shopping flows, helping customers move with less friction and more confidence.",
+    ),
+  ).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "More Selected Work" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Aetna" })).toBeVisible();
   await expect(page.getByText("Healthcare · Accessibility")).toBeVisible();
@@ -54,7 +75,7 @@ test("homepage presents the original hero and résumé path", async ({ page }) =
   await expect(page.getByText("Role · Senior UX Strategist")).toHaveCount(0);
   await expect(page.getByText("JIM Operations")).toHaveCount(0);
   await expect(page.getByText("Medicare Plan Comparison & Enrollment")).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "View All Work" })).toHaveAttribute("href", "/work");
+  await expect(page.getByRole("link", { name: "View All Work" })).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Designing for Clarity" })).toBeVisible();
   await expect(
     page.getByText(

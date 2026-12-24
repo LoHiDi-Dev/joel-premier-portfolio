@@ -18,7 +18,7 @@ export function ApproachSection() {
       className="px-3 pt-10 pb-14 sm:px-6 sm:pt-14 sm:pb-20 md:px-16 md:pt-16 md:pb-24"
       aria-labelledby="approach-heading"
     >
-      <div className="mx-auto max-w-[1280px] border-t border-[#e8e8e8] pt-10 sm:pt-10 md:pt-12">
+      <div className="mx-auto max-w-[1280px] pt-10 sm:pt-10 md:pt-12">
         <div className="mb-6 text-center sm:mb-10 md:mb-16">
           <SectionHeading
             headingId="approach-heading"

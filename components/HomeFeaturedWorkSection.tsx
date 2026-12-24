@@ -27,6 +27,7 @@ export function HomeFeaturedWorkSection() {
             headingId="featured-work-heading"
             title="Featured Work"
             description="A selection of work exploring how product strategy, thoughtful design, and technology come together to solve complex challenges."
+            wideDescription
           />
         </motion.div>
 

@@ -19,6 +19,8 @@ export function ProjectFeatureCard({
   const reducedMotion = Boolean(useReducedMotion());
   const imageRef = useRef<HTMLDivElement | null>(null);
   const isComingSoon = project.status === "coming-soon";
+  const role = project.homepageRole ?? project.role;
+  const description = project.homepageDescription ?? project.description;
 
   const { scrollYProgress } = useScroll({
     target: imageRef,
@@ -74,7 +76,7 @@ export function ProjectFeatureCard({
         variants={staggerContainerVariants(0.06)}
       >
         <motion.div
-          className="mb-5 flex flex-col gap-2"
+          className="mb-4 flex flex-col gap-2 sm:mb-5"
           variants={fadeUpVariants(reducedMotion, 10)}
         >
           <h3 className="text-[28px] font-medium leading-[1.02] tracking-[-0.8px] text-[#171717] sm:text-[34px] md:text-[44px] md:tracking-[-1.1px]">
@@ -86,27 +88,18 @@ export function ProjectFeatureCard({
         </motion.div>
 
         <motion.p
-          className="mb-5 text-[12px] font-medium uppercase tracking-[1.8px] text-[#525252] sm:text-[13px] md:text-[13px]"
+          className="mb-3 text-[12px] font-medium uppercase tracking-[1.8px] text-[#525252] sm:mb-4 sm:text-[13px] md:text-[13px]"
           variants={fadeUpVariants(reducedMotion, 10)}
         >
-          Role <span className="font-semibold">·</span> {project.role}
+          {role}
         </motion.p>
 
         <motion.p
-          className={`max-w-[32rem] whitespace-pre-line text-[14px] leading-[1.65] text-[#3d3d3d] sm:text-[15px] sm:leading-[1.62] md:max-w-[48rem] md:text-[18px] md:leading-[1.62] ${project.outcome ? "mb-4" : "mb-6"}`}
+          className="mb-5 max-w-[32rem] whitespace-pre-line text-[14px] leading-[1.65] text-[#3d3d3d] sm:mb-6 sm:text-[15px] sm:leading-[1.62] md:max-w-[48rem] md:text-[18px] md:leading-[1.62]"
           variants={fadeUpVariants(reducedMotion, 10)}
         >
-          {project.description}
+          {description}
         </motion.p>
-
-        {project.outcome && (
-          <motion.p
-            className="mb-5 whitespace-pre-line text-[15px] italic leading-[1.6] text-[#525252] sm:text-[15px] md:text-[16px] md:leading-[1.58]"
-            variants={fadeUpVariants(reducedMotion, 10)}
-          >
-            {project.outcome}
-          </motion.p>
-        )}
 
         {!isComingSoon && (
           <motion.div variants={fadeUpVariants(reducedMotion, 10)}>

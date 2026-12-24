@@ -13,8 +13,10 @@ export interface CaseStudy {
   homepageSpecialization?: string;
   status?: "published" | "coming-soon";
   role: string;
+  /** Homepage featured-card role label. Detailed `role` remains authoritative elsewhere. */
+  homepageRole?: string;
   description: string;
-  /** Concise homepage supporting-card description. Detailed `description` remains authoritative elsewhere. */
+  /** Concise homepage card description. Detailed `description` remains authoritative elsewhere. */
   homepageDescription?: string;
   summary: string;
   outcome?: string;
@@ -62,6 +64,9 @@ export const PRIMARY_CASE_STUDIES: CaseStudy[] = [
   {
     slug: "jillamy",
     ...projectIdentity("jillamy"),
+    homepageRole: "Senior Product Designer",
+    homepageDescription:
+      "Streamlining warehouse operations through connected workflows, real-time inventory management, and workforce accountability.",
     description:
       "Designing an enterprise warehouse management platform that simplifies complex operational workflows and supports workforce accountability.",
     summary:
@@ -127,6 +132,8 @@ export const PRIMARY_CASE_STUDIES: CaseStudy[] = [
   {
     slug: "ulta-beauty",
     ...projectIdentity("ulta-beauty"),
+    homepageDescription:
+      "Enhancing the shopping experience through intuitive product discovery, personalized recommendations, and seamless purchasing journeys.",
     description:
       "Designing connected digital commerce experiences that help customers discover, evaluate and purchase products while supporting personalization and loyalty.",
     summary:
