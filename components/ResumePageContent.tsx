@@ -17,6 +17,7 @@ import {
   RESUME_PDF_URL,
 } from "@/lib/resume-data";
 import { CTA } from "@/lib/professional";
+import { CTA_ARROW_CLASS, CTA_BUTTON_CLASS } from "@/lib/cta-styles";
 
 const GRAY_BLEED_CLASS =
   "relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen mt-12 border-t border-[#e5e5e5] bg-[#f7f6f4] px-3 pt-8 pb-10 sm:mt-16 sm:px-6 sm:pt-10 sm:pb-12 md:mt-20 md:px-16 md:pt-12 md:pb-14";
@@ -59,17 +60,23 @@ export function ResumePageContent() {
           <div className="mt-6 flex flex-wrap gap-2 sm:gap-4">
             <ResumeDownloadLink
               placement="resume-hero"
-              className="inline-flex h-11 items-center justify-center rounded-full bg-[#171717] px-5 text-[13px] font-medium text-white"
+              className={CTA_BUTTON_CLASS.primaryLight}
             >
               {CTA.downloadResume}
+              <span aria-hidden="true" className={CTA_ARROW_CLASS}>
+                →
+              </span>
             </ResumeDownloadLink>
             <a
               href={RESUME_PDF_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-11 items-center justify-center rounded-full border border-[#171717] px-5 text-[13px] font-medium text-[#171717]"
+              className={CTA_BUTTON_CLASS.secondaryLight}
             >
               View PDF
+              <span aria-hidden="true" className={CTA_ARROW_CLASS}>
+                →
+              </span>
             </a>
           </div>
         </motion.div>

@@ -4,6 +4,7 @@ import { BackToTop } from "@/components/BackToTop";
 import { ResumePageContent } from "@/components/ResumePageContent";
 import { ResumeDownloadLink } from "@/components/ResumeDownloadLink";
 import { CTA, IDENTITY, PROFESSIONAL_SUMMARY } from "@/lib/professional";
+import { CTA_ARROW_CLASS, CTA_BUTTON_CLASS } from "@/lib/cta-styles";
 
 export const metadata = {
   title: "Résumé",
@@ -50,21 +51,24 @@ export default function ResumePage() {
               <div className="mt-8 flex flex-wrap items-center justify-center gap-2 sm:mt-9 sm:gap-4">
                 <ResumeDownloadLink
                   placement="resume-endcap"
-                  className="group flex h-11 items-center justify-center gap-1 rounded-full bg-white px-4 text-[11px] font-medium text-[#171717] sm:h-10 sm:px-6 sm:text-xs md:h-14 md:px-8 md:text-base"
+                  className={CTA_BUTTON_CLASS.primaryDark}
                 >
                   {CTA.downloadResume}
+                  <span aria-hidden="true" className={CTA_ARROW_CLASS}>
+                    →
+                  </span>
                 </ResumeDownloadLink>
-                <Link
-                  href="/work"
-                  className="group flex h-11 items-center justify-center gap-1 rounded-full border border-white bg-transparent px-4 text-[11px] font-medium text-white sm:h-10 sm:px-6 sm:text-xs md:h-14 md:px-8 md:text-base"
-                >
+                <Link href="/work" className={CTA_BUTTON_CLASS.secondaryDark}>
                   {CTA.exploreWork}
+                  <span aria-hidden="true" className={CTA_ARROW_CLASS}>
+                    →
+                  </span>
                 </Link>
-                <Link
-                  href="/contact"
-                  className="text-[13px] font-medium text-white/80 underline-offset-4 hover:underline"
-                >
+                <Link href="/contact" className={CTA_BUTTON_CLASS.textDark}>
                   {CTA.getInTouch}
+                  <span aria-hidden="true" className={CTA_ARROW_CLASS}>
+                    →
+                  </span>
                 </Link>
               </div>
             </div>

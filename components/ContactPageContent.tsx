@@ -6,6 +6,7 @@ import { fadeUpVariants, staggerContainerVariants } from "@/lib/motion";
 import { ResumeDownloadLink } from "@/components/ResumeDownloadLink";
 import { trackRecruitmentEvent } from "@/lib/analytics/client";
 import { CTA, IDENTITY } from "@/lib/professional";
+import { CTA_ARROW_CLASS, CTA_BUTTON_CLASS } from "@/lib/cta-styles";
 
 const CONTACT_ITEMS = [
   { label: "PHONE", value: IDENTITY.phone, href: IDENTITY.phoneHref, ariaLabel: `Call ${IDENTITY.phone}`, event: "phone_click" as const },
@@ -180,22 +181,25 @@ export function ContactPageContent() {
                         trackRecruitmentEvent("email_click", { placement: "contact-cta", pageId: "/contact" });
                         trackRecruitmentEvent("contact_click", { placement: "contact-cta", pageId: "/contact" });
                       }}
-                      className="inline-flex h-11 items-center justify-center gap-1 rounded-full bg-[#171717] px-4 text-[11px] font-medium text-white shadow-sm transition-opacity hover:opacity-90 focus:opacity-90 focus:outline-none focus:ring-2 focus:ring-[#171717] focus:ring-offset-2 sm:h-10 sm:gap-2 sm:px-6 sm:text-xs md:h-14 md:px-8 md:text-base"
+                      className={CTA_BUTTON_CLASS.primaryLight}
                     >
                       Email me
+                      <span aria-hidden="true" className={CTA_ARROW_CLASS}>
+                        →
+                      </span>
                     </a>
                     <ResumeDownloadLink
                       placement="contact"
-                      className="inline-flex h-11 items-center justify-center rounded-full border border-[#171717] bg-white px-4 text-[11px] font-medium text-[#171717] sm:h-10 sm:px-6 sm:text-xs md:h-14 md:px-8 md:text-base"
+                      className={CTA_BUTTON_CLASS.secondaryLight}
                     >
                       {CTA.downloadResume}
+                      <span aria-hidden="true" className={CTA_ARROW_CLASS}>
+                        →
+                      </span>
                     </ResumeDownloadLink>
-                        <Link
-                          href="/work"
-                          className="group inline-flex h-11 items-center justify-center gap-1 rounded-full border border-[#171717] bg-white px-4 text-[11px] font-medium text-[#171717] transition-colors hover:bg-[#171717] hover:text-white focus:bg-[#171717] focus:text-white focus:outline-none focus:ring-2 focus:ring-[#171717] focus:ring-offset-2 sm:h-10 sm:gap-2 sm:px-6 sm:text-xs md:h-14 md:px-8 md:text-base"
-                        >
+                    <Link href="/work" className={CTA_BUTTON_CLASS.secondaryLight}>
                       {CTA.exploreWork}
-                      <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5 group-focus:translate-x-0.5">
+                      <span aria-hidden="true" className={CTA_ARROW_CLASS}>
                         →
                       </span>
                     </Link>

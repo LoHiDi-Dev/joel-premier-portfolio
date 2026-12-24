@@ -198,10 +198,10 @@ export function Header({ heroOverlay = false }: HeaderProps) {
           })}
           <Link
             href="/resume"
-            className={`flex h-11 items-center rounded-full border px-4 text-[11px] font-medium transition-colors sm:h-10 sm:px-6 sm:text-xs md:h-14 md:px-8 md:text-base ${
+            className={`flex h-11 items-center rounded-full border px-4 text-[11px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 sm:h-10 sm:px-6 sm:text-xs md:h-14 md:px-8 md:text-base ${
               isOverlayTop
-                ? "border-white/40 bg-white/10 text-white hover:bg-white/20 focus:bg-white/20"
-                : "border-[#171717] bg-white text-[#171717] hover:bg-[#171717] hover:text-white focus:bg-[#171717] focus:text-white"
+                ? "border-white/40 bg-white/10 text-white hover:bg-white/20 focus:bg-white/20 focus-visible:ring-white focus-visible:ring-offset-[#171717]"
+                : "border-[#171717] bg-white text-[#171717] hover:bg-[#171717] hover:text-white focus:bg-[#171717] focus:text-white focus-visible:ring-[#171717] focus-visible:ring-offset-white"
             }`}
           >
             Résumé
@@ -286,7 +286,7 @@ export function Header({ heroOverlay = false }: HeaderProps) {
               <Link
                 href="/resume"
                 onClick={closeMenu}
-                className="mt-2 flex h-12 items-center justify-center rounded-full bg-black px-6 text-base font-medium text-white transition-colors hover:bg-neutral-800 focus:bg-neutral-800 focus:outline-none"
+                className="mt-2 flex h-12 items-center justify-center rounded-full bg-[#171717] px-6 text-base font-medium text-white transition-colors hover:bg-neutral-800 focus:bg-neutral-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#171717] focus-visible:ring-offset-2"
               >
                 Résumé
               </Link>
