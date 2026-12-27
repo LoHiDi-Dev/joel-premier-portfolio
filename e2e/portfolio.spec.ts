@@ -126,7 +126,7 @@ const PROJECT_IDENTITY = [
     slug: "/work/jillamy",
     company: "Jillamy",
     specialization: "Enterprise SaaS · Warehouse Management · Mobile Product Design",
-    role: "Senior Product Designer (Contract)",
+    role: "Senior Product Designer",
   },
   {
     slug: "/work/ulta-beauty",
