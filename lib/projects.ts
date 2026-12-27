@@ -66,6 +66,7 @@ export const PRIMARY_CASE_STUDIES: CaseStudy[] = [
   {
     slug: "jillamy",
     ...projectIdentity("jillamy"),
+    role: "Senior Product Designer",
     homepageRole: "Senior Product Designer",
     homepageDescription:
       "Streamlining warehouse operations through connected workflows, real-time inventory management, and workforce accountability.",
@@ -99,7 +100,7 @@ export const PRIMARY_CASE_STUDIES: CaseStudy[] = [
     },
     myRole: {
       paragraphs: [
-        "As Senior Product Designer (Contract), I owned the product experience and collaborated with engineering throughout discovery, prototyping, implementation, and validation.",
+        "As Senior Product Designer, I owned the product experience and collaborated with engineering throughout discovery, prototyping, implementation, and validation.",
       ],
       bullets: [
         "Product design and UX architecture across access, operations, and accountability.",

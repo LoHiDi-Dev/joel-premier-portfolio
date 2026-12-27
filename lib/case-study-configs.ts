@@ -71,18 +71,19 @@ const JILLAMY_ASSETS = {
 export function getJillamyCaseStudyConfig(): CaseStudyPageConfig {
   const evidenceChapters: EvidenceChapter[] = [
     {
-      label: "ACCESS, IDENTITY & WORKFORCE MANAGEMENT",
-      title: "Establishing who is working, where, and with what access.",
+      label: "USER MANAGEMENT & ACCESS",
+      title: "Giving each user the right level of access.",
       paragraphs: [
-        "Warehouse work begins with context: location, identity, and the responsibilities attached to each role.",
-        "I designed sign-in, user management, and permissions as one access model so associates, supervisors, and managers could enter the same product without seeing the same tools. Role and employment type determine interface visibility, while activity history keeps operational actions attributable.",
+        "Warehouse associates, supervisors, and administrators require different tools and levels of authority.",
+        "The role-based access model connects employee identity, operational responsibilities, and permissions. Administrators manage accounts and authorization, while individual users access the functionality relevant to their work.",
+        "This creates a shared product experience while supporting operational accountability.",
       ],
       visuals: [
         mkScreenshot({
           src: JILLAMY_ASSETS.addUser,
           alt: "JIM Operations Add User screen with role, employment type, and generated User ID and PIN fields.",
           caption:
-            "Role and employment type determine access level, dashboard visibility, and generated credentials.",
+            "Employee identity and role assignment establish access to operational functionality.",
           label: "Add User",
           treatment: "support",
           aspectClass: "aspect-[4/3]",
@@ -91,17 +92,18 @@ export function getJillamyCaseStudyConfig(): CaseStudyPageConfig {
     },
     {
       label: "INVENTORY & RECEIVING",
-      title: "Making inventory state and inbound verification visible.",
+      title: "Making inventory easier to verify and manage.",
       paragraphs: [
-        "Inventory needed to communicate more than a quantity. SKU identity, location, count, status, notes, and activity had to sit in one operational view.",
-        "Receiving followed the same principle: expected quantities, scanning, and verification created a clear path from arrival to confirmed inventory, so accuracy was designed into the workflow rather than checked after the fact.",
+        "An inventory count is only meaningful when the product, location, and quantity can be verified together.",
+        "The inventory experience brings SKU information, bin locations, quantities, notes, and activity history into a single view. Associates can review relevant information as they verify stock and investigate discrepancies.",
+        "The design prioritizes informed decisions at the point of action.",
       ],
       visuals: [
         mkScreenshot({
           src: JILLAMY_ASSETS.inventory,
           alt: "JIM Operations Inventory Count screen showing SKU details, bin location, quantity, notes, and activity history.",
           caption:
-            "SKU details bring quantity, location, status, notes, and activity together in one operational view.",
+            "Product information, location, and inventory history support more informed verification.",
           label: "Inventory Count",
           treatment: "support",
           aspectClass: "aspect-[4/3]",
@@ -109,18 +111,19 @@ export function getJillamyCaseStudyConfig(): CaseStudyPageConfig {
       ],
     },
     {
-      label: "PICKING, SHIPPING & TASK COMPLETION",
-      title: "Connecting assigned work to sequence, status, and completion.",
+      label: "PICKING & SHIPPING",
+      title: "Making the next step clear.",
       paragraphs: [
-        "Picking turns available inventory into assigned work. Shipping depends on several actions happening in the correct order.",
-        "I designed these workflows so users could see what was assigned, what was currently actionable, and what remained locked until the required step was finished. Activity tracking closes the loop by preserving who completed the work and when.",
+        "Fulfillment requires activities to happen in the correct sequence. The interface communicates what has been completed, what requires attention, and what becomes available next.",
+        "For shipment reporting, I designed a sequential interaction model that keeps completed steps visible and restricts future actions until their prerequisites are satisfied.",
+        "This makes operational dependencies explicit while giving users a clear understanding of their progress.",
       ],
       visuals: [
         mkScreenshot({
           src: JILLAMY_ASSETS.shipment,
           alt: "JIM Operations Create Shipment Report screen with sequential pallet steps, locked future states, and generated pallet ID.",
           caption:
-            "Sequential states make dependencies visible as a shipment moves toward completion.",
+            "Sequential shipment states communicate progress and prevent premature actions.",
           label: "Create Shipment Report",
           treatment: "support",
           aspectClass: "aspect-[4/3]",
@@ -132,54 +135,52 @@ export function getJillamyCaseStudyConfig(): CaseStudyPageConfig {
   return {
     heroEyebrow: "CASE STUDY",
     heroTitle: "Jillamy",
+    heroHideRolePrefix: true,
     heroSupportingLine:
-      "Designing an enterprise warehouse management platform that simplifies complex operational workflows and supports workforce accountability.",
+      "Connecting inventory, fulfillment, and workforce operations through a unified warehouse management platform.",
     heroMetaRow: [
-      { label: "ROLE", value: "Senior Product Designer (Contract)" },
-      { label: "PERIOD", value: "Nov 2025 – Dec 2026" },
+      { label: "ROLE", value: "Senior Product Designer" },
+      { label: "PRODUCT", value: "Jillamy Inventory Management (JIM)" },
+      { label: "PLATFORMS", value: "Desktop & Mobile" },
       {
-        label: "SCOPE",
-        value: "Product architecture, UX/UI,\nand engineering collaboration",
-      },
-      {
-        label: "FOCUS",
-        value: "Role-based workflows, operational clarity, and system scalability",
+        label: "DEPLOYMENT",
+        value: "Company-wide · 4 Warehouses",
       },
     ],
     overview: {
       eyebrow: "OVERVIEW",
-      title: "Designing the product and the system behind it.",
+      title: "Designing for the people behind warehouse operations.",
       editorialMeasure: true,
       paragraphs: [
-        "As Senior Product Designer (Contract) at Jillamy from November 2025 to December 2026, I designed JIM (Jillamy Inventory Management), an enterprise warehouse platform covering receiving, inventory, picking, packing, shipping, and workforce operations.",
-        "I owned end-to-end product design, from workflow architecture through interface design, and partnered with engineering on implementation, usability testing, and iteration. Role-based permissions, interface visibility, and activity history were treated as product architecture.",
+        "Jillamy Inventory Management (JIM) is an enterprise platform connecting inventory, receiving, picking, packing, shipping, and workforce operations.",
+        "As Senior Product Designer, I led the end-to-end design of JIM across desktop and mobile, working directly with warehouse operations, site management, regional leadership, and engineering.",
+        "The objective was to simplify everyday warehouse activities while providing management with greater operational visibility and workforce accountability.",
       ],
     },
     challenge: {
       eyebrow: "CHALLENGE",
-      title: "Complexity came from the system–not a single screen.",
+      title: "Keeping inventory, people, and tasks in sync.",
       editorialMeasure: true,
       paragraphs: [
-        "Warehouse operations involve different people performing different responsibilities across shared inventory, locations, devices, and workflows.",
-        "The design challenge was to make those experiences feel like parts of one product without forcing every user into the same interface, while preserving inventory visibility, sequential dependencies, and operational accountability.",
+        "Warehouse operations depend on interconnected decisions. An inaccurate inventory count can disrupt picking, an incomplete assignment can delay fulfillment, and limited visibility can make it difficult to identify where a problem occurred.",
+        "Across four facilities, the platform needed to accommodate different operational responsibilities while maintaining consistent processes, inventory visibility, and workforce accountability.",
+        "The challenge was to simplify everyday tasks without losing the operational controls required to manage a complex warehouse environment.",
       ],
     },
     approach: {
       eyebrow: "APPROACH",
-      title: "Designing the operating model before the individual screens.",
+      title: "Understanding the work on the warehouse floor.",
       paragraphs: [
-        "Before designing individual workflows, I structured JIM as one connected system covering access, warehouse tasks, and operational activity.",
-        "I partnered with engineering through implementation, usability testing, and iteration so permissions, inventory records, and workflow states stayed consistent with the underlying system.",
-      ],
-      bullets: [
-        "Defined a shared model for access, operations, and accountability across inventory, receiving, picking, shipping, returns, and user management.",
+        "Discovery began on the warehouse floor, observing associates, pickers, packers, and supervisors as they performed their daily activities. Seeing how inventory moved between teams provided valuable context for understanding task dependencies and operational priorities.",
+        "Conversations with the Site Manager and the Regional Manager at corporate headquarters helped connect frontline needs with broader business requirements across the four facilities.",
+        "Using Figma and UX Pilot, I translated these insights into user flows, information architecture, and interactive prototypes. Close collaboration with engineering continued through implementation, usability testing, and iterative refinement.",
       ],
       image: {
         src: JILLAMY_ASSETS.overview,
         alt: "JIM Operations Manager Hub showing inventory KPIs, workflow cards for inventory, receiving, picking, shipping, returns, and activity review.",
         caption:
-          "The Manager Hub connects role context, operational workflows, inventory status, and activity visibility in one workspace.",
-        label: "Manager Hub",
+          "The Operations Manager Hub centralizes inventory information, operational workflows, and workforce activity.",
+        label: "Operations Manager Hub",
         aspectClass: "aspect-[1024/735]",
         captionNowrap: false,
       },
@@ -188,8 +189,8 @@ export function getJillamyCaseStudyConfig(): CaseStudyPageConfig {
           src: JILLAMY_ASSETS.overview,
           alt: "JIM Operations Manager Hub showing inventory KPIs, workflow cards for inventory, receiving, picking, shipping, returns, and activity review.",
           caption:
-            "The Manager Hub connects role context, operational workflows, inventory status, and activity visibility in one workspace.",
-          label: "Manager Hub",
+            "The Operations Manager Hub centralizes inventory information, operational workflows, and workforce activity.",
+          label: "Operations Manager Hub",
           aspectClass: "aspect-[1024/735]",
           treatment: "support",
         }),
@@ -197,48 +198,47 @@ export function getJillamyCaseStudyConfig(): CaseStudyPageConfig {
     },
     evidenceSection: {
       eyebrow: "DESIGN EVOLUTION",
-      title: "Three operational chapters that show how the system holds together.",
-      paragraphs: [
-        "Rather than documenting every module, these chapters show the access model, inventory accuracy, and task completion patterns that shaped JIM.",
-      ],
+      title: "Three workflows at the heart of warehouse operations.",
     },
     evidenceChapters,
     designAreas: {
       eyebrow: "KEY DESIGN DECISIONS",
-      title: "The decisions that made a complex operational system feel coherent.",
+      title: "Four decisions that shaped the product.",
       numbered: true,
       items: [
         {
-          title: "Role-Based Without Becoming Fragmented",
+          title: "Role-Based Access",
           description:
-            "Shared navigation, status language, and visual structure keep JIM consistent while roles and permissions determine what each user can access.",
+            "A shared product experience with permissions and interface visibility tailored to individual operational responsibilities.",
         },
         {
-          title: "Operational Context Before Action",
+          title: "Context Before Action",
           description:
-            "Key actions are paired with the information needed to make them confidently, including SKU details, location, expected counts, and user identity.",
+            "Relevant inventory information, locations, quantities, and status presented before users complete a task.",
         },
         {
-          title: "Explicit States and Dependencies",
+          title: "Explicit Workflow States",
           description:
-            "Locked steps, completion states, generated identifiers, and visible status make sequence and next actions clear during fulfillment.",
+            "Clear distinctions between completed, active, and unavailable actions throughout sequential warehouse activities.",
         },
         {
-          title: "Accountability as a Product Pattern",
+          title: "Accountability by Design",
           description:
-            "Identity, timestamps, assignments, and activity history make traceability part of the everyday workflow rather than a separate reporting layer.",
+            "Employee identity, task ownership, and activity history integrated into everyday operations to support traceability.",
         },
       ],
     },
     reflection: {
-      eyebrow: "REFLECTION",
-      title: "Designing the system behind the screens.",
+      eyebrow: "IMPACT & REFLECTION",
+      title: "From warehouse observations to company-wide adoption.",
       editorialMeasure: true,
       paragraphs: [
-        "JIM reinforced that the interface is only the visible layer of a product. Designing for warehouse operations meant thinking beyond individual screens to people, permissions, inventory, workflow states, and accountability.",
-        "Engineering collaboration, usability testing, and user feedback kept those decisions grounded in a working operational product. The goal was shared structure: simplify what users see without removing the context they need to act.",
+        "What began with observing daily warehouse operations evolved into a fully developed enterprise platform, deployed and actively used across all four Jillamy warehouses.",
+        "One of the most valuable lessons was understanding when to introduce structure and when to allow flexibility. An inventory discrepancy requires room for investigation, while shipment processing depends on a reliable sequence of actions.",
+        "Designing JIM reinforced a principle that continues to shape my work today. The best enterprise products are grounded in a deep understanding of the people, processes, and environments they serve.",
       ],
     },
+    showInlineBackToTop: true,
   };
 }
 
@@ -397,18 +397,18 @@ export function getAmericanAirlinesCaseStudyConfig(): CaseStudyPageConfig {
 export function getUltaCaseStudyConfig(): CaseStudyPageConfig {
   const evidenceChapters: EvidenceChapter[] = [
     {
-      label: "HOMEPAGE & MERCHANDISING",
-      title: "Creating a clearer homepage entry into shopping.",
+      label: "HOMEPAGE & DIGITAL MERCHANDISING",
+      title: "Turning promotional content into shopping opportunities.",
       paragraphs: [
-        "The homepage shifted from a crowded promotional surface to a clearer merchandising hierarchy.",
-        "Stronger organization made it easier to scan offers, orient quickly, and move into the shopping journey.",
+        "The homepage needed to accommodate seasonal campaigns, product launches, promotional offers, and brand storytelling while providing clear pathways into the product assortment.",
+        "The redesigned merchandising hierarchy balanced campaign visibility with category discovery, featured products, and shopping entry points, helping customers move from inspiration to product exploration.",
       ],
       visuals: [
         mkScreenshot({
           src: ULTA_ASSETS.homepageBefore,
           alt: "Ulta Beauty homepage before redesign showing a dense promotional layout with multiple competing merchandising areas.",
           caption:
-            "Promotions, navigation, and hero messaging competed more heavily for attention.",
+            "Competing promotional messages and limited hierarchy between shopping entry points.",
           label: "Before – Competing promotional signals",
           badgeLabel: "BEFORE",
           treatment: "before",
@@ -417,7 +417,7 @@ export function getUltaCaseStudyConfig(): CaseStudyPageConfig {
           src: ULTA_ASSETS.homepageAfter,
           alt: "Ulta Beauty homepage after redesign showing clearer merchandising hierarchy and more structured promotional organization.",
           caption:
-            "A cleaner structure created clearer pathways into shopping and a more modern promotional rhythm.",
+            "A more structured balance between digital merchandising, brand storytelling, and product discovery.",
           label: "After – Clearer merchandising hierarchy",
           badgeLabel: "AFTER",
           treatment: "after",
@@ -426,17 +426,17 @@ export function getUltaCaseStudyConfig(): CaseStudyPageConfig {
     },
     {
       label: "NAVIGATION & PRODUCT DISCOVERY",
-      title: "Creating clearer paths from intent into the assortment.",
+      title: "Connecting product discovery with purchase intent.",
       paragraphs: [
-        "Navigation and category entry were simplified so customers could move from browse intent into the right part of the catalog with less friction.",
-        "Clearer pathways, search, filtering, and subcategory structure supported product discovery without requiring customers to decode a dense browse model.",
+        "Customers navigate beauty products through different entry points, including search, categories, brands, and personalized recommendations.",
+        "I redesigned navigation and category pathways alongside PLP and PDP experiences, focusing on how customers narrow their choices, compare products, and find the information needed to make purchasing decisions.",
+        "Search, filtering, sorting, and product information hierarchy were central to supporting these different shopping behaviors.",
       ],
       visuals: [
         mkScreenshot({
           src: ULTA_ASSETS.navigationBefore,
           alt: "Ulta Beauty shop navigation before redesign showing a dense browse structure with many competing navigation options.",
-          caption:
-            "The earlier navigation placed more decision weight on users at the start of the journey.",
+          caption: "Dense navigation with multiple competing product discovery options.",
           label: "Before – Dense browse structure",
           badgeLabel: "BEFORE",
           treatment: "before",
@@ -445,7 +445,7 @@ export function getUltaCaseStudyConfig(): CaseStudyPageConfig {
           src: ULTA_ASSETS.navigationAfter,
           alt: "Ulta Beauty shop navigation after redesign showing cleaner category pathways and clearer browse entry points.",
           caption:
-            "Clearer entry points and a more structured browse model made navigation easier to scan and act on.",
+            "Clearer category relationships and more direct pathways into the product assortment.",
           label: "After – Cleaner category access",
           badgeLabel: "AFTER",
           treatment: "after",
@@ -453,18 +453,19 @@ export function getUltaCaseStudyConfig(): CaseStudyPageConfig {
       ],
     },
     {
-      label: "ACCOUNT, PERSONALIZATION & LOYALTY",
-      title: "Clarifying sign-in, personalization, and loyalty entry.",
+      label: "PERSONALIZATION, ACCOUNT & LOYALTY",
+      title: "Making loyalty part of the shopping journey.",
       paragraphs: [
-        "Account access was clarified so sign-in, account creation, and loyalty value felt more focused and easier to act on.",
-        "The same journey also had to support personalized shopping, recommendations, and purchasing decisions, including cart and checkout, without overwhelming customers with competing messages.",
+        "Account access connects customers to personalized recommendations, loyalty benefits, purchasing activity, and relevant shopping experiences.",
+        "The redesigned sign-in experience established a clearer hierarchy between authentication, account creation, and membership benefits.",
+        "The broader design approach connected personalization and product recommendations with relevant shopping moments, supporting customer engagement and retention throughout the browse-to-buy journey.",
       ],
       visuals: [
         mkScreenshot({
           src: ULTA_ASSETS.loginBefore,
           alt: "Ulta Beauty sign-in modal before redesign showing multiple competing account actions and benefit messages.",
           caption:
-            "Sign-in, account creation, and benefit messaging competed within a more crowded modal flow.",
+            "A crowded sign-in experience with competing account actions and benefit messages.",
           label: "Before – Split attention across account actions",
           badgeLabel: "BEFORE",
           treatment: "before",
@@ -473,7 +474,7 @@ export function getUltaCaseStudyConfig(): CaseStudyPageConfig {
           src: ULTA_ASSETS.loginAfter,
           alt: "Ulta Beauty sign-in experience after redesign showing a more focused and trustworthy account access flow.",
           caption:
-            "A more focused sign-in experience created stronger clarity, better trust, and a clearer path into loyalty.",
+            "A focused account experience with clearer actions and access to loyalty benefits.",
           label: "After – More focused account access",
           badgeLabel: "AFTER",
           treatment: "after",
@@ -483,27 +484,28 @@ export function getUltaCaseStudyConfig(): CaseStudyPageConfig {
   ];
 
   return {
+    heroEyebrow: "CASE STUDY",
+    heroTitle: "Ulta Beauty",
+    heroHideRolePrefix: true,
+    heroSupportingLine:
+      "Redesigning the browse-to-buy journey to help customers discover, evaluate, and purchase products through a more intuitive and personalized shopping experience.",
     heroMetaRow: [
       { label: "ROLE", value: "Senior Product Designer" },
-      { label: "PERIOD", value: "Nov 2022 – Sept 2025" },
+      { label: "PRODUCT", value: "E-commerce" },
+      { label: "PLATFORMS", value: "Desktop · Responsive Web · Mobile" },
       {
         label: "SCOPE",
-        value: "Browse-to-buy, personalization,\nloyalty, cart, and checkout",
-      },
-      {
-        label: "FOCUS",
-        value: "Digital commerce strategy,\npersonalization, and loyalty",
+        value: "Browse-to-Buy Journey Redesign",
       },
     ],
-    heroSupportingLine:
-      "Designing connected digital commerce experiences that help customers discover, evaluate and purchase products while supporting personalization and loyalty.",
     overview: {
       eyebrow: "OVERVIEW",
-      title: "Designing a more coherent browse-to-buy journey for Ulta Beauty.",
+      title: "Redesigning the browse-to-buy experience.",
       editorialMeasure: true,
       paragraphs: [
-        "As Senior Product Designer at Ulta Beauty, Inc. from November 2022 to September 2025, I led product design across desktop, responsive web, and mobile commerce, spanning discovery, personalized shopping, loyalty, cart, and checkout.",
-        "I used FullStory, customer research, behavioral analytics, and A/B testing insights to inform product decisions, and partnered with product, engineering, analytics, and merchandising while contributing to scalable Figma design systems. This case study does not claim unpublished conversion, revenue, or retention improvements.",
+        "Ulta Beauty's digital commerce experience connects product discovery, personalized recommendations, merchandising, loyalty, and purchasing across multiple customer touchpoints.",
+        "As Senior Product Designer, I led design initiatives spanning the browse-to-buy journey across desktop, responsive web, and mobile. My work covered navigation, search, Product Listing Pages (PLP), Product Detail Pages (PDP), personalization, shopping cart, and checkout.",
+        "The redesign brought together multidisciplinary design, product, engineering, analytics, and merchandising teams to improve the customer experience while supporting commercial objectives.",
       ],
     },
     challenge: {
@@ -511,73 +513,85 @@ export function getUltaCaseStudyConfig(): CaseStudyPageConfig {
       title: "Balancing merchandising complexity with customer clarity.",
       editorialMeasure: true,
       paragraphs: [
-        "Ulta needed to support high-volume promotions, broad product discovery, personalization, and loyalty value without creating too much decision friction.",
-        "The challenge was continuity across discovery, evaluation, cart, and checkout, so customers could keep moving while merchandising and commercial objectives remained visible.",
+        "Beauty shopping is highly personal. Some customers arrive with a specific product in mind, while others explore brands, compare ingredients, discover new products, or seek recommendations tailored to their preferences.",
+        "Supporting these different shopping behaviors while accommodating seasonal campaigns, promotions, product assortment, and loyalty benefits created a complex digital environment.",
+        "The challenge was to reduce friction throughout product discovery, evaluation, and checkout while maintaining opportunities for personalization, conversion, and customer retention.",
       ],
     },
     approach: {
       eyebrow: "APPROACH",
-      title: "Designing for continuity across the shopping journey.",
+      title: "Understanding how customers shop.",
       paragraphs: [
-        "Before refining individual screens, I looked at the shopping experience as a connected journey–reviewing how homepage, browse, category entry, and account access worked together to shape discovery, consideration, and purchase.",
-      ],
-      bullets: [
-        "Audited key entry points and shopping moments to identify friction in hierarchy, navigation, and merchandising",
+        "Customer research, FullStory behavioral analytics, usability testing, and A/B testing insights informed design decisions across product discovery, evaluation, and checkout.",
+        "Working alongside product designers, UX researchers, and content designers, I translated these insights into user flows, interactive prototypes, and high-fidelity designs in Figma. Design critiques with peers and design leadership helped refine solutions and maintain consistency across experiences.",
+        "Collaboration with product management, engineering, analytics, and merchandising teams continued through implementation and release, aligning customer needs with commercial priorities and delivery milestones.",
       ],
       image: {
         src: ULTA_ASSETS.shopPageAfter,
         alt: "Ulta Beauty category page showing more direct subcategory entry and clearer discovery pathways.",
         caption:
-          "Category entry was refined so discovery, browse, and purchase paths felt more continuous across the journey.",
+          "Category navigation supports different shopping intentions through clearer pathways into products, brands, and collections.",
         label: "Category discovery",
         aspectClass: "aspect-[1024/498]",
-        captionNowrap: true,
+        captionNowrap: false,
       },
+      lightboxVisuals: [
+        mkScreenshot({
+          src: ULTA_ASSETS.shopPageAfter,
+          alt: "Ulta Beauty category page showing more direct subcategory entry and clearer discovery pathways.",
+          caption:
+            "Category navigation supports different shopping intentions through clearer pathways into products, brands, and collections.",
+          label: "Category discovery",
+          aspectClass: "aspect-[1024/498]",
+          treatment: "support",
+        }),
+      ],
     },
     evidenceChapters,
     evidenceSection: {
       eyebrow: "DESIGN EVOLUTION",
-      title: "Key moments that improved clarity across the shopping journey.",
-      paragraphs: [
-        "These chapters show merchandising, discovery, and loyalty decisions that shaped the browse-to-buy experience.",
-      ],
+      title: "Three key moments in the browse-to-buy journey.",
     },
     designAreas: {
       eyebrow: "KEY DESIGN DECISIONS",
-      title: "Key moments where hierarchy, trust, and task flow had to align.",
+      title: "Four decisions that shaped the shopping experience.",
+      numbered: true,
       items: [
         {
-          title: "Homepage & Merchandising Hierarchy",
+          title: "Digital Merchandising",
           description:
-            "Reduced visual competition across promotional content so customers could scan priorities faster and enter shopping with more clarity.",
+            "Balancing campaigns, promotional content, and brand storytelling with clear shopping pathways.",
         },
         {
-          title: "Navigation & Product Discovery",
+          title: "Product Discovery & Evaluation",
           description:
-            "Simplified category access, browse structure, and subcategory entry so customers could move from intent into the assortment with less friction.",
+            "Connecting search, navigation, filtering, PLP, and PDP experiences to support informed purchasing decisions.",
         },
         {
-          title: "Account, Personalization & Loyalty",
+          title: "Personalization & Loyalty",
           description:
-            "Clarified sign-in, loyalty value, and personalized shopping cues so account and purchasing decisions felt more focused and easier to act on.",
+            "Integrating product recommendations, customer accounts, and loyalty benefits into relevant shopping moments.",
         },
         {
-          title: "Continuity Across Browse-to-Buy",
+          title: "Conversion & Checkout",
           description:
-            "Treated discovery, evaluation, cart, and checkout as one journey, using research and testing insights to keep commercial content and customer decisions aligned.",
+            "Addressing friction across shopping cart and checkout experiences while maintaining continuity throughout the purchase journey.",
         },
       ],
-      numbered: true,
     },
     reflection: {
-      eyebrow: "REFLECTION",
-      title: "Designing across the journey, not just the screens.",
+      eyebrow: "IMPACT & REFLECTION",
+      title: "Balancing customer needs with commercial goals.",
       editorialMeasure: true,
       paragraphs: [
-        "The strongest decisions came from treating homepage, navigation, product discovery, personalization, and loyalty as connected parts of one commerce experience.",
-        "Validation drew on FullStory, customer research, behavioral analytics, and A/B testing insights. No conversion, revenue, engagement, or retention percentages are claimed.",
+        "The redesigned experiences were implemented and released as part of Ulta Beauty's digital commerce platform, connecting product discovery, personalization, account access, and purchasing workflows.",
+        "One of the most valuable lessons was understanding how individual design decisions influence the broader shopping journey. A promotional placement can encourage discovery, a well-structured product page can build confidence, and a streamlined checkout can remove barriers to purchase.",
+        "Working within a multidisciplinary design organization strengthened my ability to balance customer insights, merchandising priorities, design consistency, and technical feasibility throughout product delivery.",
       ],
     },
+    showInlineBackToTop: true,
+    nextCaseStudySummary:
+      "Simplifying Medicare plan discovery, comparison, and enrollment through accessible healthcare experiences.",
   };
 }
 

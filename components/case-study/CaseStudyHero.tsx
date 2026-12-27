@@ -11,12 +11,14 @@ interface CaseStudyHeroProps {
   project: CaseStudy;
   heroSupportingLine?: string;
   heroEyebrow?: string;
+  hideRolePrefix?: boolean;
 }
 
 export function CaseStudyHero({
   project,
   heroSupportingLine,
   heroEyebrow,
+  hideRolePrefix = false,
 }: CaseStudyHeroProps) {
   const reducedMotion = Boolean(useReducedMotion());
   const title = project.title;
@@ -84,7 +86,8 @@ export function CaseStudyHero({
           </motion.p>
           <motion.h1
             id="case-study-title"
-            className="mt-5 max-w-[16ch] text-[40px] font-medium leading-[0.92] tracking-[-1.4px] text-white sm:text-[56px] sm:tracking-[-1.8px] md:text-[82px] md:tracking-[-2.4px]"
+            tabIndex={-1}
+            className="mt-5 max-w-[16ch] text-[40px] font-medium leading-[0.92] tracking-[-1.4px] text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#171717] sm:text-[56px] sm:tracking-[-1.8px] md:text-[82px] md:tracking-[-2.4px]"
             variants={fadeUpVariants(reducedMotion, 16)}
           >
             {title}
@@ -99,7 +102,13 @@ export function CaseStudyHero({
             className="mt-4 text-[12px] font-semibold uppercase tracking-[1.8px] text-white/78 sm:text-[13px]"
             variants={fadeUpVariants(reducedMotion, 16)}
           >
-            Role <span className="font-semibold">·</span> {project.role}
+            {hideRolePrefix ? (
+              project.role
+            ) : (
+              <>
+                Role <span className="font-semibold">·</span> {project.role}
+              </>
+            )}
           </motion.p>
           <motion.p
             className="mt-5 max-w-full whitespace-pre-line text-[16px] leading-[1.55] text-white/92 sm:text-[19px] sm:leading-[1.5] md:text-[25px] md:leading-[1.38]"

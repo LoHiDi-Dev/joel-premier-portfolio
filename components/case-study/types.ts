@@ -62,6 +62,8 @@ export interface CaseStudyPageConfig {
   heroSubtitle?: string;
   heroSupportingLine?: string;
   heroEyebrow?: string;
+  /** When true, render the role without a redundant ROLE prefix. */
+  heroHideRolePrefix?: boolean;
   heroMetaRow?: Array<{ label: string; value: string }>;
   metaCards?: Array<{
     label: string;
@@ -111,4 +113,8 @@ export interface CaseStudyPageConfig {
     numbered?: boolean;
   };
   reflection?: EditorialSectionContent & { editorialMeasure?: boolean; relaxedBodyMeasure?: boolean; wideBodyMeasure?: boolean };
+  /** Inline Back to Top control before the next-case-study endcap. */
+  showInlineBackToTop?: boolean;
+  /** Optional next-case-study supporting copy that does not change the destination project. */
+  nextCaseStudySummary?: string;
 }

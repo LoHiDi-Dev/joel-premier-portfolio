@@ -16,6 +16,7 @@ import { CardGridSection } from "./CardGridSection";
 import { CaseStudyEndcap } from "./CaseStudyEndcap";
 import { BeforeAfterLightbox } from "./BeforeAfterLightbox";
 import { BackToTopButton } from "./BackToTopButton";
+import { InlineBackToTop } from "./InlineBackToTop";
 
 interface CaseStudyPageTemplateProps {
   project: CaseStudy;
@@ -67,6 +68,25 @@ export function CaseStudyPageTemplate({
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
+  const scrollToTopFromInlineControl = useCallback(() => {
+    const prefersReducedMotion =
+      reducedMotion ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? "instant" : "smooth",
+    });
+    const focusTarget = document.getElementById("case-study-title");
+    if (focusTarget instanceof HTMLElement) {
+      window.setTimeout(
+        () => {
+          focusTarget.focus({ preventScroll: true });
+        },
+        prefersReducedMotion ? 0 : 350,
+      );
+    }
+  }, [reducedMotion]);
+
   const approach = config.approach;
   const hasEvidence = config.evidenceChapters && config.evidenceChapters.length > 0;
   const isAuditLed = config.layoutVariant === "audit-led";
@@ -79,6 +99,7 @@ export function CaseStudyPageTemplate({
         project={project}
         heroSupportingLine={config.heroSupportingLine}
         heroEyebrow={config.heroEyebrow}
+        hideRolePrefix={config.heroHideRolePrefix}
       />
 
       {config.heroMetaRow && config.heroMetaRow.length > 0 && (
@@ -296,16 +317,23 @@ export function CaseStudyPageTemplate({
         />
       )}
 
+      {config.showInlineBackToTop && (
+        <InlineBackToTop onClick={scrollToTopFromInlineControl} />
+      )}
+
       <CaseStudyEndcap
         nextProject={nextProject}
         reducedMotion={reducedMotion}
+        summary={config.nextCaseStudySummary}
       />
 
-      <BackToTopButton
-        visible={showBackToTop}
-        reducedMotion={reducedMotion}
-        onClick={scrollToTop}
-      />
+      {!config.showInlineBackToTop && (
+        <BackToTopButton
+          visible={showBackToTop}
+          reducedMotion={reducedMotion}
+          onClick={scrollToTop}
+        />
+      )}
     </article>
   );
 }

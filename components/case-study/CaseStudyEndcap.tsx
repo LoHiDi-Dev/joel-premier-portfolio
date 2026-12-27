@@ -10,11 +10,13 @@ import { SECTION_MAX } from "./constants";
 interface CaseStudyEndcapProps {
   nextProject: CaseStudy;
   reducedMotion: boolean;
+  summary?: string;
 }
 
 export function CaseStudyEndcap({
   nextProject,
   reducedMotion,
+  summary,
 }: CaseStudyEndcapProps) {
   return (
     <motion.section
@@ -41,7 +43,7 @@ export function CaseStudyEndcap({
               {nextProject.title}
             </h2>
             <p className="mx-auto mt-5 max-w-[36rem] whitespace-pre-line text-[14px] leading-[1.6] text-[#c7c7c7] sm:mt-6 sm:text-[16px] sm:leading-[1.58] md:max-w-[40rem] md:text-[18px] md:leading-[1.56]">
-              {nextProject.summary}
+              {summary ?? nextProject.summary}
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-2 sm:mt-9 sm:gap-4">
               <Link
