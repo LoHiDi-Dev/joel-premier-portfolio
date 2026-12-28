@@ -6,6 +6,7 @@ import {
   LABEL_CLASS,
   SECTION_HEADING_CLASS,
   BODY_CLASS,
+  INLINE_LINK_CLASS,
   SECTION_MAX,
   CONTENT_MAX,
   CONTENT_MAX_WIDE,
@@ -16,11 +17,40 @@ import {
   SECTION_DEFAULT,
   SECTION_LOOSE,
 } from "./constants";
+import type { EditorialInlineLink } from "./types";
+
+function renderParagraph(paragraph: string, inlineLink?: EditorialInlineLink) {
+  if (!inlineLink) {
+    return paragraph;
+  }
+
+  const index = paragraph.indexOf(inlineLink.phrase);
+  if (index === -1) {
+    return paragraph;
+  }
+
+  return (
+    <>
+      {paragraph.slice(0, index)}
+      <a
+        href={inlineLink.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={INLINE_LINK_CLASS}
+      >
+        {inlineLink.phrase}
+        <span className="sr-only"> (opens in a new tab)</span>
+      </a>
+      {paragraph.slice(index + inlineLink.phrase.length)}
+    </>
+  );
+}
 
 interface EditorialSectionProps {
   eyebrow: string;
   title: string;
   paragraphs: string[];
+  inlineLink?: EditorialInlineLink;
   bullets?: string[];
   reducedMotion: boolean;
   muted?: boolean;
@@ -46,6 +76,7 @@ export function EditorialSection({
   eyebrow,
   title,
   paragraphs,
+  inlineLink,
   bullets,
   reducedMotion,
   muted = false,
@@ -101,7 +132,7 @@ export function EditorialSection({
                 className={`${BODY_CLASS} ${paragraph.includes("\n") ? "whitespace-pre-line" : ""}`}
                 variants={fadeUpVariants(reducedMotion, 10)}
               >
-                {paragraph}
+                {renderParagraph(paragraph, inlineLink)}
               </motion.p>
             ))}
             {bullets && bullets.length > 0 && (

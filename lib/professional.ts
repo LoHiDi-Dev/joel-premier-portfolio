@@ -148,8 +148,8 @@ export const EXPERIENCE = [
   },
   {
     id: "tractor-supply-co",
-    company: "Tractor Supply Company",
-    shortName: "Tractor Supply Company",
+    company: "Tractor Supply",
+    shortName: "Tractor Supply",
     title: "User Experience Designer",
     dates: "Aug 2021 – Oct 2022",
     location: "Remote",

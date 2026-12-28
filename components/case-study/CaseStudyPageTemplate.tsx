@@ -97,8 +97,10 @@ export function CaseStudyPageTemplate({
       <Header heroOverlay />
       <CaseStudyHero
         project={project}
+        heroTitle={config.heroTitle}
         heroSupportingLine={config.heroSupportingLine}
         heroEyebrow={config.heroEyebrow}
+        heroSpecialization={config.heroSpecialization}
         hideRolePrefix={config.heroHideRolePrefix}
       />
 
@@ -124,6 +126,7 @@ export function CaseStudyPageTemplate({
           eyebrow={config.overview.eyebrow}
           title={config.overview.title}
           paragraphs={config.overview.paragraphs}
+          inlineLink={config.overview.inlineLink}
           reducedMotion={reducedMotion}
           wideContent={config.overview.wideContent}
           relaxedHeadingGap={config.overview.relaxedHeadingGap}

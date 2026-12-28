@@ -68,7 +68,7 @@ test("homepage presents the original hero and résumé path", async ({ page }) =
   await expect(page.getByText("Healthcare · Accessibility")).toHaveCount(0);
   await expect(page.getByText("Senior UX Strategist")).toBeVisible();
   await expect(page.getByText("Simplifying Medicare plan comparison and enrollment.")).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Tractor Supply Company" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Tractor Supply" })).toBeVisible();
   await expect(page.getByText("E-commerce · Design Systems")).toHaveCount(0);
   await expect(page.getByText("User Experience Designer")).toBeVisible();
   await expect(
@@ -137,13 +137,13 @@ const PROJECT_IDENTITY = [
   {
     slug: "/work/tractor-supply-co",
     company: "Tractor Supply Company",
-    specialization: "E-commerce Optimization · Product Discovery · Design Systems",
+    specialization: "E-commerce Optimization · UX Strategy · Design Systems",
     role: "User Experience Designer",
   },
   {
     slug: "/work/aetna",
     company: "Aetna",
-    specialization: "Healthcare Product Design · Accessibility · Consumer Decision-Making",
+    specialization: "Healthcare UX Strategy · Medicare Enrollment · Accessibility",
     role: "Senior UX Strategist",
   },
   {
@@ -174,7 +174,7 @@ test("about page tells the professional story without reproducing the résumé",
   ).toBeVisible();
   await expect(page.getByText("American Airlines.").first()).toBeVisible();
   await expect(page.getByText("Aetna.").first()).toBeVisible();
-  await expect(page.getByText("Tractor Supply Company.").first()).toBeVisible();
+  await expect(page.getByText("Tractor Supply.").first()).toBeVisible();
   await expect(page.getByText("Ulta Beauty.").first()).toBeVisible();
   await expect(page.getByText("Jillamy.").first()).toBeVisible();
   await expect(
@@ -247,20 +247,20 @@ test("work page uses the approved company names and specializations", async ({ p
       href: "/work/ulta-beauty",
     },
     {
+      company: "Tractor Supply",
+      specialization: "E-commerce Optimization · Product Discovery · Design Systems",
+      role: "User Experience Designer",
+      description:
+        "Improving product discovery and scaling digital commerce experiences through UX research and reusable design systems.",
+      href: "/work/tractor-supply-co",
+    },
+    {
       company: "Aetna",
       specialization: "Healthcare Product Design · Accessibility · Consumer Decision-Making",
       role: "Senior UX Strategist",
       description:
         "Simplifying Medicare plan comparison and enrollment through accessible, consumer-centered digital experiences.",
       href: "/work/aetna",
-    },
-    {
-      company: "Tractor Supply Company",
-      specialization: "E-commerce Optimization · Product Discovery · Design Systems",
-      role: "User Experience Designer",
-      description:
-        "Improving product discovery and scaling digital commerce experiences through UX research and reusable design systems.",
-      href: "/work/tractor-supply-co",
     },
     {
       company: "American Airlines",
@@ -429,7 +429,7 @@ test("online résumé matches authoritative employment facts", async ({ page }) 
   ).toBeVisible();
   await expect(page.getByRole("heading", { name: "Ulta Beauty, Inc." })).toBeVisible();
   await expect(page.getByText("Nov 2022 – Sept 2025").filter({ visible: true })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Tractor Supply Company" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Tractor Supply" })).toBeVisible();
   await expect(page.getByText("User Experience Designer", { exact: true })).toBeVisible();
   await expect(page.getByText("Aug 2021 – Oct 2022").filter({ visible: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Aetna Inc." })).toBeVisible();
@@ -448,7 +448,7 @@ test("online résumé matches authoritative employment facts", async ({ page }) 
     "/work/ulta-beauty",
   );
   await expect(
-    page.getByRole("link", { name: "View Case Study: Tractor Supply Company" }),
+    page.getByRole("link", { name: "View Case Study: Tractor Supply" }),
   ).toHaveAttribute("href", "/work/tractor-supply-co");
   await expect(page.getByRole("link", { name: "View Case Study: Aetna Inc." })).toHaveAttribute(
     "href",

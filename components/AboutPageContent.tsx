@@ -55,7 +55,7 @@ const JOURNEY = [
     text: "I expanded into UX strategy, helping people navigate Medicare options and make informed healthcare decisions through accessible digital experiences.",
   },
   {
-    company: "Tractor Supply Company",
+    company: "Tractor Supply",
     text: "I focused on improving product discovery, optimizing digital commerce, and establishing scalable design system foundations.",
   },
   {

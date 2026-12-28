@@ -590,80 +590,76 @@ export function getUltaCaseStudyConfig(): CaseStudyPageConfig {
       ],
     },
     showInlineBackToTop: true,
-    nextCaseStudySummary:
-      "Simplifying Medicare plan discovery, comparison, and enrollment through accessible healthcare experiences.",
   };
 }
 
 export function getAetnaCaseStudyConfig(): CaseStudyPageConfig {
   return {
+    heroEyebrow: "CASE STUDY",
     heroTitle: "Aetna",
+    heroSpecialization: "Healthcare UX Strategy · Medicare Enrollment · Accessibility",
+    heroHideRolePrefix: true,
+    heroSupportingLine:
+      "Simplifying Medicare plan discovery, comparison, and enrollment through accessible digital experiences that help people make informed healthcare decisions.",
     heroMetaRow: [
       { label: "ROLE", value: "Senior UX Strategist" },
-      { label: "PERIOD", value: "Mar 2019 – Jul 2021" },
-      {
-        label: "SCOPE",
-        value: "Medicare Shop, Buy & Enroll,\ncomparison, and plan detail",
-      },
+      { label: "PRODUCT", value: "Medicare Shop, Buy & Enroll" },
+      { label: "PLATFORMS", value: "Desktop · Responsive Web · Mobile" },
       {
         label: "FOCUS",
-        value: "Accessibility, inclusive design,\nand consumer decision-making",
+        value: "Accessibility, Compliance & Enrollment",
       },
     ],
-    heroSupportingLine:
-      "Simplifying complex Medicare decisions through accessible, inclusive and consumer-centered digital experiences.",
     overview: {
       eyebrow: "OVERVIEW",
-      title: "Designing clearer Medicare plan shopping\nand enrollment.",
+      title: "Helping people make informed Medicare decisions.",
       editorialMeasure: true,
       paragraphs: [
-        "As Senior UX Strategist at Aetna Inc. from March 2019 to July 2021, I led UX strategy and experience design for Medicare Shop, Buy & Enroll journeys, helping eligible consumers discover, understand, compare, and enroll in Medicare plans.",
-        "I designed plan listing, comparison, and detail experiences, and applied behavioral insights, inclusive design principles, and WCAG accessibility standards for older adults. This case study does not claim formal accessibility certification.",
+        "Choosing a Medicare plan involves understanding coverage, costs, benefits, and personal healthcare needs. For many Medicare-eligible individuals, navigating these decisions online can feel overwhelming.",
+        "As Senior UX Strategist at Aetna, I led UX strategy and experience design for the Medicare Shop, Buy & Enroll journey, spanning Medicare Advantage, Medicare Supplement, and prescription drug plans.",
+        "The initiative brought together design, research, product management, engineering, content, legal, and compliance teams to balance customer needs, accessibility, enrollment objectives, and federal regulatory requirements.",
       ],
     },
     challenge: {
       eyebrow: "CHALLENGE",
-      title: "Reducing decision friction in a high-stakes healthcare journey.",
+      title: "Making complex healthcare information easier to understand.",
       editorialMeasure: true,
-      wideBodyMeasure: true,
       paragraphs: [
-        "The challenge was helping people navigate dense plan details, understand tradeoffs, and move toward enrollment without losing confidence or context.",
-        "Because Medicare users often include older adults with varying levels of digital comfort, the experience needed clear hierarchy, readable content, accessibility, and trustworthy guidance across search, comparison, and review.",
+        "Medicare shoppers must evaluate premiums, deductibles, provider networks, prescription drug coverage, and plan benefits while considering their individual healthcare and financial circumstances.",
+        "Older adults and individuals with varying levels of digital literacy faced additional challenges navigating unfamiliar terminology, dense information, and multistep enrollment processes.",
+        "The experience also needed to accommodate Centers for Medicare & Medicaid Services (CMS) requirements, mandatory disclosures, and accessibility standards while making information easier to understand and act upon.",
       ],
     },
     approach: {
       eyebrow: "APPROACH",
-      title: "Designing for clarity across the Medicare decision journey.",
+      title: "Understanding how people choose a Medicare plan.",
       paragraphs: [
-        "I looked at the Medicare experience through the lens of the people using it, focusing on decision pain points, information overload, and clarity for members with varying levels of digital comfort.",
-      ],
-      bullets: [
-        "Treated plan search, comparison, and review as one connected journey, identifying where structure, hierarchy, and decision support mattered most.",
+        "Usability testing and interviews with Medicare-eligible individuals, supported by Adobe Analytics and UserTesting insights, revealed challenges in understanding coverage, comparing plans, and navigating enrollment.",
+        "Working alongside UX researchers, designers, and content strategists, I translated these findings into customer journeys, information architecture, and interactive prototypes using Sketch. I also contributed to the team's early transition to Figma.",
+        "Collaboration with accessibility specialists, engineering, and compliance teams guided design decisions around readability, keyboard navigation, screen reader compatibility, and accessible form interactions.",
       ],
       image: {
         src: AETNA_ASSETS.entryAfter,
-        alt: "Aetna Medicare shopping entry showing clearer pathways into plan shopping.",
+        alt: "Aetna Find plans menu showing Medicare pathways, including Explore Medicare and Shop Medicare plans.",
         caption:
-          "Homepage Medicare pathways were restructured to create a clearer, more direct entry into plan search.",
+          "The Find plans menu organizes Medicare entry points, including Explore Medicare and Shop Medicare plans.",
         label: "Medicare shopping entry",
         aspectClass: "aspect-[1024/495]",
-        captionNowrap: true,
+        captionNowrap: false,
       },
     },
     evidenceSection: {
       eyebrow: "DESIGN EVOLUTION",
-      title: "Key moments that improved clarity across Medicare plan shopping.",
-      paragraphs: [
-        "These chapters show how plan information, comparison, and enrollment review were structured for consumer decision-making.",
-      ],
+      title: "Three critical moments in the Medicare enrollment journey.",
     },
     evidenceChapters: [
       {
-        label: "PLAN DISCOVERY & INFORMATION HIERARCHY",
-        title: "Structuring plan information so consumers could scan what mattered first.",
+        label: "PLAN DISCOVERY & INFORMATION ARCHITECTURE",
+        title: "Making relevant Medicare plans easier to find.",
         paragraphs: [
-          "Medicare shopping began with discovery, then quickly became a hierarchy problem: premium, deductible, coverage, provider, pharmacy, and drug information had to be understandable without overwhelming older adults.",
-          "I structured plan details into a clearer scan order so consumers could evaluate coverage with less cognitive load while regulated plan information remained available.",
+          "The shopping journey began with identifying plans available in a customer's location. ZIP code-based searches, provider lookup, pharmacy selection, and prescription drug searches helped customers narrow their options.",
+          "I reorganized plan listings and detail pages around the information people needed most, including monthly premiums, deductibles, coverage, and out-of-pocket costs.",
+          "Consistent information hierarchy and accessible navigation supported customers as they explored plans relevant to their healthcare needs.",
         ],
         visuals: [
           mkScreenshot({
@@ -679,10 +675,11 @@ export function getAetnaCaseStudyConfig(): CaseStudyPageConfig {
       },
       {
         label: "MEDICARE PLAN COMPARISON",
-        title: "Supporting comparison without losing decision context.",
+        title: "Helping people compare what matters most.",
         paragraphs: [
-          "Plan selection was rarely linear. Consumers needed to compare coverage, cost, and benefits while keeping selected plans in view.",
-          "Reusable plan cards and a persistent compare pattern made side-by-side evaluation easier to revisit as members moved through the journey.",
+          "Plans that appear similar can differ significantly in coverage, provider networks, prescription benefits, and overall costs.",
+          "Reusable plan cards and side-by-side comparison patterns allowed customers to evaluate selected plans without repeatedly navigating between individual detail pages.",
+          "Consistent terminology, aligned information, and predictable interactions helped make important differences easier to identify while reducing the cognitive effort required to compare options.",
         ],
         visuals: [
           mkScreenshot({
@@ -697,11 +694,12 @@ export function getAetnaCaseStudyConfig(): CaseStudyPageConfig {
         ],
       },
       {
-        label: "REVIEW BEFORE ENROLLMENT",
-        title: "Carrying trust and clarity into review before enrollment.",
+        label: "REVIEW & ENROLLMENT",
+        title: "Building confidence before enrollment.",
         paragraphs: [
-          "Plan selection was only part of the journey.",
-          "Review screens helped members confirm requirements, understand plan details, and move toward enrollment with more confidence in a regulated healthcare context.",
+          "Choosing a Medicare plan is a consequential personal decision. Customers need to understand their selection, review important information, and confirm their details before proceeding.",
+          "The redesigned review experience brought together selected plan information, enrollment requirements, mandatory disclosures, and next steps.",
+          "Accessible form controls, clear instructions, and validation feedback supported customers through the enrollment process while accommodating regulatory requirements.",
         ],
         visuals: [
           mkScreenshot({
@@ -718,41 +716,42 @@ export function getAetnaCaseStudyConfig(): CaseStudyPageConfig {
     ],
     designAreas: {
       eyebrow: "KEY DESIGN DECISIONS",
-      title: "Key moments where hierarchy, trust, and task flow had to align.",
+      title: "Four decisions that shaped the Medicare experience.",
+      numbered: true,
       items: [
         {
-          title: "Plan discovery and information hierarchy",
+          title: "Information Architecture",
           description:
-            "Structured premiums, deductibles, benefits, provider, pharmacy, and Rx details into a more predictable scan order for consumer decision-making.",
+            "Organized complex healthcare information around the questions customers needed answered when evaluating coverage, costs, providers, and prescription benefits.",
         },
         {
-          title: "Medicare plan comparison",
+          title: "Accessible Plan Comparison",
           description:
-            "Designed reusable comparison patterns so members could evaluate multiple plans without losing decision context.",
+            "Established consistent comparison patterns that made differences between Medicare plans easier to identify and evaluate.",
         },
         {
-          title: "Review before enrollment",
+          title: "Accessibility & Inclusive Design",
           description:
-            "Extended clarity into review screens so members could confirm requirements and plan details before enrollment.",
+            "Applied WCAG 2.1 AA principles and Section 508 considerations to support older adults and people with visual, motor, and cognitive accessibility needs.",
         },
         {
-          title: "Accessibility and inclusive design",
+          title: "Regulatory Compliance & Trust",
           description:
-            "Applied inclusive design and WCAG-oriented patterns to support older adults and varying levels of digital comfort. No formal certification is claimed.",
+            "Integrated CMS requirements, mandatory disclosures, and approved healthcare terminology into the shopping and enrollment journey.",
         },
       ],
-      numbered: true,
     },
     reflection: {
-      eyebrow: "REFLECTION",
-      title: "Designing for trust, not just transactions.",
+      eyebrow: "IMPACT & REFLECTION",
+      title: "Designing for trust in a regulated industry.",
       editorialMeasure: true,
-      wideBodyMeasure: true,
       paragraphs: [
-        "Healthcare plan shopping requires helping people, including older members with varying levels of digital comfort, understand complex tradeoffs through clearer hierarchy, stronger structure, and more trustworthy interactions.",
-        "The strongest work treated search, comparison, and enrollment as one connected journey. Accessibility was applied as a design standard; this portfolio does not claim a formal WCAG certification.",
+        "The redesigned Medicare shopping and enrollment experiences were implemented and released to customers, connecting plan discovery, comparison, and enrollment through a more consistent digital journey.",
+        "Working closely with accessibility, research, content, legal, compliance, and engineering teams reinforced the importance of addressing customer needs and regulatory requirements throughout product development.",
+        "One of the most valuable lessons was understanding how design decisions can influence a person's confidence when making consequential healthcare choices. Accessibility, transparency, and comprehension became fundamental measures of design quality.",
       ],
     },
+    showInlineBackToTop: true,
   };
 }
 
@@ -762,55 +761,58 @@ function mkScreenshot(input: ScreenshotConfig): ScreenshotConfig {
 
 export function getTractorSupplyCaseStudyConfig(): CaseStudyPageConfig {
   return {
-    layoutVariant: "audit-led",
+    heroEyebrow: "CASE STUDY",
+    heroTitle: "Tractor Supply Company",
+    heroSpecialization: "E-commerce Optimization · UX Strategy · Design Systems",
+    heroHideRolePrefix: true,
+    heroSupportingLine:
+      "Translating UX research into e-commerce improvements while leading the migration from Adobe XD to Figma.",
     heroMetaRow: [
       { label: "ROLE", value: "User Experience Designer" },
-      { label: "PERIOD", value: "Aug 2021 – Oct 2022" },
+      { label: "PRODUCT", value: "E-commerce" },
+      { label: "PLATFORMS", value: "Desktop · Responsive Web · Mobile" },
       {
         label: "SCOPE",
-        value: "UX audit, PLP/PDP,\nsearch, and design systems",
-      },
-      {
-        label: "FOCUS",
-        value: "Audit-driven optimization\nand design system migration",
+        value: "UX Audit Remediation & Design System Migration",
       },
     ],
-    heroEyebrow: "CASE STUDY",
-    heroSupportingLine:
-      "Translating UX audit findings into actionable digital commerce improvements and scalable design system foundations.",
     overview: {
       eyebrow: "OVERVIEW",
-      title: "Designing clearer product discovery\nand purchase decisions for TSC.",
+      title: "Turning UX research into product improvements.",
       editorialMeasure: true,
       paragraphs: [
-        "As User Experience Designer at Tractor Supply Company from August 2021 to October 2022, I translated Nielsen Norman Group UX audit findings into a prioritized e-commerce optimization roadmap.",
-        "The work addressed product discovery, navigation, and purchasing journeys, including redesigned product listing pages, product detail pages, search, and filtering. I also led the Adobe XD-to-Figma design system migration, establishing reusable components and scalable interaction patterns.",
+        "Tractor Supply Company engaged Baymard Institute, a UX research organization specializing in e-commerce usability, to conduct a comprehensive evaluation of its digital shopping experience across desktop and mobile.",
+        "I joined the team as a User Experience Designer to translate these findings into a prioritized design roadmap, addressing product discovery, navigation, filtering, product evaluation, and purchasing decisions.",
+        "Alongside the e-commerce redesign, I led the migration of the design system from Adobe XD to Figma, establishing reusable components and interaction patterns to support consistency across the platform.",
       ],
+      inlineLink: {
+        phrase: "Baymard Institute",
+        href: "https://baymard.com/",
+      },
     },
     challenge: {
       eyebrow: "CHALLENGE",
-      title: "Reducing decision friction across product discovery and purchase.",
+      title: "Making a complex product assortment easier to navigate.",
       editorialMeasure: true,
-      wideBodyMeasure: true,
       paragraphs: [
-        "Tractor Supply needed to support broad product discovery, comparison, and purchase decisions without making shoppers work too hard at key points in the journey.",
-        "The challenge was not simply modernizing the interface. It was reducing friction across product listing, product evaluation, and mobile decision-making so shoppers could compare options and move toward purchase with more confidence.",
+        "Tractor Supply serves customers shopping across a diverse assortment of products, from agricultural equipment and outdoor tools to pet supplies and everyday essentials.",
+        "Customers needed to narrow their choices, compare product specifications, evaluate purchasing options, and make informed decisions across different devices.",
+        "The challenge was to translate extensive audit recommendations into practical design improvements while maintaining consistency across the shopping experience and modernizing the underlying design system.",
       ],
     },
     approach: {
       eyebrow: "APPROACH",
-      title: "Using UX audit findings to shape the redesign.",
+      title: "Translating audit findings into design priorities.",
       paragraphs: [
-        "Nielsen Norman Group UX audit findings surfaced where Tractor Supply's browse-to-buy experience was creating the most friction. I used those findings to focus the redesign on product lists, product pages, search, filtering, and mobile shopping.",
-      ],
-      bullets: [
-        "Turned the most critical issues into clearer hierarchy, easier comparison, and stronger purchase flows.",
+        "Baymard Institute's UX evaluation identified usability challenges across product discovery, filtering, product evaluation, and mobile shopping.",
+        "I translated these findings into design priorities, focusing on how customers search for products, compare options, evaluate recommendations, and make purchasing decisions.",
+        "Working closely with product and engineering teams, I developed responsive design solutions while establishing reusable components in Figma to support consistency across the shopping experience.",
       ],
       image: {
         src: TSC_ASSETS.auditWebPlp,
-        alt: "Baymard Institute Product Lists & Filtering area summary showing performance metrics for Tractor Supply Co.",
+        alt: "Baymard Institute Product Lists & Filtering area summary for Tractor Supply.",
         caption:
-          "Benchmark findings helped identify where browse, evaluation, and mobile decision-making needed clearer support.",
+          "Baymard Institute's evaluation of product listings and filtering informed redesign priorities across the shopping experience.",
         label: "Product Lists & Filtering",
         aspectClass: "aspect-[1024/498]",
         captionNowrap: false,
@@ -820,48 +822,34 @@ export function getTractorSupplyCaseStudyConfig(): CaseStudyPageConfig {
       lightboxVisuals: [
         mkScreenshot({
           src: TSC_ASSETS.auditWebPlp,
-          alt: "Baymard Institute Product Lists & Filtering area summary showing performance metrics for Tractor Supply Co.",
-          caption: "Product Lists & Filtering",
+          alt: "Baymard Institute Product Lists & Filtering area summary for Tractor Supply.",
+          caption:
+            "Baymard Institute's evaluation of product listings and filtering informed redesign priorities across the shopping experience.",
           label: "Product Lists & Filtering",
-        }),
-        mkScreenshot({
-          src: TSC_ASSETS.auditWebPdp,
-          alt: "Baymard Institute Product Page area summary showing performance metrics for Tractor Supply Co.",
-          caption: "Product Page",
-          label: "Product Page",
-        }),
-        mkScreenshot({
-          src: TSC_ASSETS.auditMobileWeb,
-          alt: "Baymard Institute Key Findings Summarized (Mobile Web) for Tractor Supply Co.",
-          caption: "Mobile Web",
-          label: "Mobile Web",
-        }),
-        mkScreenshot({
-          src: TSC_ASSETS.auditMobileApp,
-          alt: "Baymard Institute Mobile App area summary for Tractor Supply Co.",
-          caption: "Mobile App",
-          label: "Mobile App",
+          aspectClass: "aspect-[1024/498]",
+          treatment: "support",
         }),
       ],
     },
     evidenceSection: {
       eyebrow: "DESIGN EVOLUTION",
-      title: "Key redesigns that improved clarity across browse and purchase.",
+      title: "Three redesigns informed by usability research.",
     },
     evidenceChapters: [
       {
-        label: "PRODUCT LISTING PAGE",
-        title: "Creating a clearer path through product discovery.",
+        label: "PRODUCT LISTING PAGE (PLP)",
+        title: "Making product discovery and comparison easier.",
         paragraphs: [
-          "The product list needed to support faster scanning, easier comparison, and more confident filtering across a dense retail catalog.",
-          "The redesign reduced visual competition, clarified product-card hierarchy, and created a lighter browsing experience.",
+          "The product listing experience needed to support efficient browsing across a large assortment while helping customers narrow their options through relevant filters and product information.",
+          "The redesign simplified visual hierarchy, refined filtering interactions, and reorganized product cards to make important attributes easier to scan and compare.",
+          "These decisions addressed usability concerns identified during the audit and supported a more focused path from browsing to product evaluation.",
         ],
         visuals: [
           mkScreenshot({
             src: TSC_ASSETS.webPlpBefore,
             alt: "Tractor Supply product list page before redesign with heavier filtering and denser cards.",
             caption:
-              "Filtering and product scanning competed too heavily for attention, making comparison feel denser and less direct.",
+              "Dense product cards and competing filtering controls made comparison more demanding.",
             label: "Before",
             badgeLabel: "BEFORE",
             treatment: "before",
@@ -870,7 +858,7 @@ export function getTractorSupplyCaseStudyConfig(): CaseStudyPageConfig {
             src: TSC_ASSETS.webPlpAfter,
             alt: "Tractor Supply product list page after redesign with lighter browsing and stronger hierarchy.",
             caption:
-              "A lighter structure made discovery, comparison, and product hierarchy easier to follow.",
+              "Refined filtering and a clearer product hierarchy support browsing and comparison.",
             label: "After",
             badgeLabel: "AFTER",
             treatment: "after",
@@ -878,18 +866,19 @@ export function getTractorSupplyCaseStudyConfig(): CaseStudyPageConfig {
         ],
       },
       {
-        label: "PRODUCT DETAIL PAGE",
-        title: "Restructuring the product page around purchase decisions.",
+        label: "PRODUCT DETAIL PAGE (PDP)",
+        title: "Organizing product information around purchase decisions.",
         paragraphs: [
-          "The product detail page needed to help shoppers evaluate options and move toward purchase without unnecessary friction.",
-          "The redesign reorganized the page around key decisions, creating a clearer path to purchase.",
+          "Customers evaluating a product need to understand its specifications, pricing, availability, and purchasing options before committing to a purchase.",
+          "I reorganized the product detail experience around these decisions, strengthening information hierarchy and establishing clearer relationships between product details, available options, product recommendations, and primary purchasing actions.",
+          "The resulting layout gives customers a more structured way to evaluate products and determine their next step.",
         ],
         visuals: [
           mkScreenshot({
             src: TSC_ASSETS.webPdpBefore,
             alt: "Tractor Supply product detail page before redesign showing sparse grouping and weaker decision support.",
             caption:
-              "Sparser grouping, weaker decision support, and less clarity around package and purchase options.",
+              "Product information and purchasing actions lacked a clear visual relationship.",
             label: "Before",
             badgeLabel: "BEFORE",
             treatment: "before",
@@ -898,7 +887,7 @@ export function getTractorSupplyCaseStudyConfig(): CaseStudyPageConfig {
             src: TSC_ASSETS.webPdpAfter,
             alt: "Tractor Supply product detail page after redesign with clearer hierarchy and stronger buy flow.",
             caption:
-              "Clearer hierarchy, stronger purchase flow, and better visibility into package and purchase options.",
+              "Improved information hierarchy brings product evaluation and purchasing decisions together.",
             label: "After",
             badgeLabel: "AFTER",
             treatment: "after",
@@ -907,17 +896,18 @@ export function getTractorSupplyCaseStudyConfig(): CaseStudyPageConfig {
       },
       {
         label: "MOBILE SHOPPING EXPERIENCE",
-        title: "Strengthening purchase clarity on mobile.",
+        title: "Bringing essential purchase information forward.",
         paragraphs: [
-          "The mobile shopping experience needed to support quick product understanding and purchase decisions within a tighter viewport.",
-          "The redesign surfaced key choices earlier, improved information grouping, and clarified the add-to-cart flow on mobile.",
+          "On smaller screens, customers need to evaluate products and identify purchasing options without navigating excessive content or losing their place.",
+          "The mobile redesign prioritized essential product information, simplified content grouping, and positioned key purchasing actions earlier in the experience.",
+          "This approach maintained consistency with the desktop experience while accommodating the constraints of mobile shopping.",
         ],
         visuals: [
           mkScreenshot({
             src: TSC_ASSETS.mobilePdpBefore,
             alt: "Tractor Supply mobile product detail page before redesign with text-heavy flow.",
             caption:
-              "Important decisions appeared later in the flow, weakening purchase momentum on mobile.",
+              "Essential purchasing information appeared later in a lengthy mobile experience.",
             label: "Before",
             badgeLabel: "BEFORE",
             treatment: "before",
@@ -926,7 +916,7 @@ export function getTractorSupplyCaseStudyConfig(): CaseStudyPageConfig {
             src: TSC_ASSETS.mobilePdpAfter,
             alt: "Tractor Supply mobile product detail page after redesign with earlier decision support.",
             caption:
-              "Earlier decision support and clearer structure created a stronger mobile purchase path.",
+              "Prioritized product information and clearer purchasing actions support mobile decision-making.",
             label: "After",
             badgeLabel: "AFTER",
             treatment: "after",
@@ -936,49 +926,51 @@ export function getTractorSupplyCaseStudyConfig(): CaseStudyPageConfig {
     ],
     designAreas: {
       eyebrow: "KEY DESIGN DECISIONS",
-      title: "Key moments where audit insight, redesign, and validation came together.",
+      title: "Four decisions that shaped the redesign.",
+      numbered: true,
       items: [
         {
-          title: "UX Audit as Design Input",
+          title: "Research-Led Prioritization",
           description:
-            "Used Nielsen Norman Group UX audit findings to identify where browse-to-buy friction was most visible across product lists, product pages, and mobile experiences.",
+            "Translating Baymard Institute findings into a focused design roadmap addressing product discovery, evaluation, and purchasing friction.",
         },
         {
-          title: "Focused Redesign Response",
+          title: "Product Information Hierarchy",
           description:
-            "Translated those findings into targeted redesigns that improved hierarchy, comparison, purchase options, and decision flow across PLP, PDP, and mobile PDP.",
+            "Organizing product attributes, specifications, and purchasing options around the decisions customers need to make.",
         },
         {
-          title: "Validation Through Testing",
+          title: "Responsive Shopping Experiences",
           description:
-            "Tested revised concepts against the original pain points to assess whether the new patterns created clearer and more confident shopping decisions.",
+            "Adapting navigation, content hierarchy, and purchasing interactions to accommodate desktop and mobile shopping behaviors.",
         },
         {
-          title: "Validation & Design Confidence",
+          title: "Design System Migration",
           description:
-            "Refined the work through validation feedback to better support user acceptance and create a stronger foundation for measuring design impact.",
+            "Leading the transition from Adobe XD to Figma and establishing reusable components and interaction patterns to support consistent product development.",
         },
       ],
-      numbered: true,
     },
     reflection: {
-      eyebrow: "REFLECTION",
-      title: "Designing for clarity, not just conversion.",
+      eyebrow: "IMPACT & REFLECTION",
+      title: "From individual redesigns to a scalable design system.",
       editorialMeasure: true,
-      wideBodyMeasure: true,
       paragraphs: [
-        "This project reinforced that effective commerce design is not just about showcasing products.\nIt is about helping shoppers understand options, compare with confidence, and move toward purchase through clearer structure, stronger hierarchy, and more usable decision flows.",
-        "The strongest outcomes came from treating PLP, PDP, and mobile shopping as one connected journey – using audit insight to focus the redesign, then validating whether the new patterns made purchase decisions clearer and easier to act on.",
-        "The Adobe XD-to-Figma migration was a strategic contribution: it created reusable components and interaction patterns the team could apply beyond a single redesign.",
+        "The project translated Baymard Institute's independent UX audit into focused improvements across product listing, product detail, filtering, and mobile shopping experiences.",
+        "Leading the migration from Adobe XD to Figma also created an opportunity to address consistency beyond individual screens. Reusable components and shared interaction patterns established a foundation for future design and engineering collaboration.",
+        "One of the most valuable lessons was learning how to balance established usability research with the realities of an existing product. Effective recommendations need to account for customer behavior, business priorities, technical constraints, and the design system supporting the experience.",
       ],
     },
+    showInlineBackToTop: true,
+    nextCaseStudySummary:
+      "Simplifying Medicare plan discovery, comparison, and enrollment through accessible healthcare experiences.",
   };
 }
 
 function withAuthoritativeIdentity(config: CaseStudyPageConfig, project: CaseStudy): CaseStudyPageConfig {
   return {
     ...config,
-    heroTitle: project.title,
+    heroTitle: config.heroTitle ?? project.title,
     heroMetaRow: config.heroMetaRow?.map((item) =>
       item.label === "ROLE" ? { ...item, value: project.role } : item,
     ),

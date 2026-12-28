@@ -24,10 +24,17 @@ export interface EvidenceChapter {
   visuals: ScreenshotConfig[];
 }
 
+export interface EditorialInlineLink {
+  phrase: string;
+  href: string;
+}
+
 export interface EditorialSectionContent {
   eyebrow: string;
   title: string;
   paragraphs: string[];
+  /** First matching phrase in the section body becomes an external inline link. */
+  inlineLink?: EditorialInlineLink;
 }
 
 export interface SplitNarrativeContent {
@@ -62,6 +69,8 @@ export interface CaseStudyPageConfig {
   heroSubtitle?: string;
   heroSupportingLine?: string;
   heroEyebrow?: string;
+  /** Optional case-study specialization that does not change résumé or listing copy. */
+  heroSpecialization?: string;
   /** When true, render the role without a redundant ROLE prefix. */
   heroHideRolePrefix?: boolean;
   heroMetaRow?: Array<{ label: string; value: string }>;

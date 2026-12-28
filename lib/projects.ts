@@ -30,6 +30,10 @@ export interface CaseStudy {
   caseStudyHeroImageAlt?: string;
   /** Optional hero `object-position` for Next/Image cover (e.g. service-page screenshots). */
   heroObjectPosition?: string;
+  /** Optional responsive Tailwind object-position classes for the case study hero image. */
+  heroImagePositionClass?: string;
+  /** When true, add a left-side fade so hero copy stays readable over busy photography. */
+  heroLeftFade?: boolean;
   emphasis: "primary" | "secondary";
   context: CaseStudySection;
   challenge: CaseStudySection;
@@ -46,6 +50,7 @@ const IMAGES = {
   ultaBeauty: "/heroes/ulta-beauty.jpg",
   aetna: "/heroes/aetna.jpg",
   tractorSupply: "/heroes/tractor-supply.jpg",
+  tractorSupplyCaseStudyHero: "/heroes/tractor-supply-ashland-city-storefront.jpg",
   americanAirlines: "/heroes/american-airlines-thumb.png",
   americanAirlinesCaseStudyHero: "/heroes/american-airlines-flagship-suite-seats-scaled.jpg",
 };
@@ -201,6 +206,77 @@ export const PRIMARY_CASE_STUDIES: CaseStudy[] = [
     },
   },
   {
+    slug: "tractor-supply-co",
+    ...projectIdentity("tractor-supply-co"),
+    homepageSpecialization: "E-commerce · Design Systems",
+    homepageDescription:
+      "Improving product discovery and scaling digital commerce experiences.",
+    workDescription:
+      "Improving product discovery and scaling digital commerce experiences through UX research and reusable design systems.",
+    description:
+      "Translating UX audit findings into actionable digital commerce improvements and scalable design system foundations.",
+    summary:
+      "Translated Baymard Institute UX audit findings into e-commerce improvements and led the Adobe XD-to-Figma design system migration.",
+    outcome:
+      "Helped modernize core patterns and improve consistency across commerce touchpoints.",
+    image: IMAGES.tractorSupply,
+    imageAlt: "Tractor Supply store exterior",
+    caseStudyHeroImage: IMAGES.tractorSupplyCaseStudyHero,
+    caseStudyHeroImageAlt:
+      "Tractor Supply Co. Ashland City storefront at sunset, with the company sign, water tower, and entrance.",
+    heroImagePositionClass:
+      "object-[90%_48%] md:object-[88%_46%] lg:object-[50%_36%]",
+    heroLeftFade: true,
+    emphasis: "primary",
+    context: {
+      paragraphs: [
+        "Tractor Supply's commerce experience served customers with practical, task-oriented shopping needs across a broad catalog and a mix of desktop and mobile behaviors.",
+        "At the same time, the team was evolving how design work was created and shared, including a transition of system components from Adobe XD to Figma.",
+      ],
+    },
+    challenge: {
+      paragraphs: [
+        "The work required improving the usability of existing commerce experiences while also helping stabilize the foundations the team used to design and scale them.",
+        "That meant balancing near-term UX fixes with longer-term system consistency instead of treating them as separate tracks.",
+      ],
+    },
+    myRole: {
+      paragraphs: [
+        "As User Experience Designer, I applied audit findings to commerce flows and supported the transition of shared design components into a more scalable Figma-based system.",
+      ],
+      bullets: [
+        "Assessed experience gaps across web and mobile shopping moments.",
+        "Helped prioritize practical usability improvements based on audit signals.",
+        "Supported design system component migration from Adobe XD to Figma.",
+      ],
+    },
+    approach: {
+      bullets: [
+        "Reviewed audit findings and translated them into concrete opportunities for clearer flows and interactions.",
+        "Focused on usability improvements that could strengthen shopping tasks without requiring unnecessary redesign.",
+        "Worked on shared component foundations so design decisions could be repeated more consistently over time.",
+      ],
+    },
+    keyDesignDecisions: {
+      bullets: [
+        "Prioritized improvements that addressed recurring friction instead of isolated visual issues.",
+        "Used system migration work to reinforce consistency, reuse, and delivery efficiency.",
+        "Kept the work grounded in customer tasks so updates felt practical and measurable in day-to-day use.",
+      ],
+    },
+    outcomes: {
+      paragraphs: [
+        "The work strengthened commerce usability while also helping the team move toward a more maintainable design foundation.",
+        "It created a clearer bridge between evaluative audit work and actual product improvements.",
+      ],
+    },
+    reflection: {
+      paragraphs: [
+        "This project highlighted the value of pairing UX refinement with system stewardship. The design impact was stronger because the team was not only fixing issues, but improving how future work could be built.",
+      ],
+    },
+  },
+  {
     slug: "aetna",
     ...projectIdentity("aetna"),
     homepageSpecialization: "Healthcare · Accessibility",
@@ -215,6 +291,9 @@ export const PRIMARY_CASE_STUDIES: CaseStudy[] = [
       "Reduced friction in a complex, regulated journey and helped members make more confident decisions.",
     image: IMAGES.aetna,
     imageAlt: "Aetna Medicare Extra Benefits Card",
+    heroImagePositionClass:
+      "scale-[1.14] object-[0%_40%] origin-[50%_25%] sm:scale-[1.12] sm:object-[2%_40%] md:scale-[1.12] md:object-[12%_46%] md:origin-center lg:scale-[1.16] lg:object-[0%_0%] lg:origin-[0%_50%] xl:scale-[1.12] xl:object-[0%_24%] xl:origin-[15%_50%] 2xl:object-[0%_35%] 2xl:origin-[30%_50%]",
+    heroLeftFade: true,
     emphasis: "primary",
     context: {
       paragraphs: [
@@ -263,71 +342,6 @@ export const PRIMARY_CASE_STUDIES: CaseStudy[] = [
       paragraphs: [
         "This project reinforced that accessibility and clarity are not finishing steps in healthcare design. They are foundational product decisions.",
         "The most valuable contribution was helping complex information feel more navigable without compromising accuracy or trust.",
-      ],
-    },
-  },
-  {
-    slug: "tractor-supply-co",
-    ...projectIdentity("tractor-supply-co"),
-    homepageSpecialization: "E-commerce · Design Systems",
-    homepageDescription:
-      "Improving product discovery and scaling digital commerce experiences.",
-    workDescription:
-      "Improving product discovery and scaling digital commerce experiences through UX research and reusable design systems.",
-    description:
-      "Translating UX audit findings into actionable digital commerce improvements and scalable design system foundations.",
-    summary:
-      "Converted Nielsen Norman Group UX audit findings into a commerce optimization roadmap and led the Adobe XD-to-Figma design system migration.",
-    outcome:
-      "Helped modernize core patterns and improve consistency across commerce touchpoints.",
-    image: IMAGES.tractorSupply,
-    imageAlt: "Tractor Supply Co store exterior",
-    emphasis: "primary",
-    context: {
-      paragraphs: [
-        "Tractor Supply's commerce experience served customers with practical, task-oriented shopping needs across a broad catalog and a mix of desktop and mobile behaviors.",
-        "At the same time, the team was evolving how design work was created and shared, including a transition of system components from Adobe XD to Figma.",
-      ],
-    },
-    challenge: {
-      paragraphs: [
-        "The work required improving the usability of existing commerce experiences while also helping stabilize the foundations the team used to design and scale them.",
-        "That meant balancing near-term UX fixes with longer-term system consistency instead of treating them as separate tracks.",
-      ],
-    },
-    myRole: {
-      paragraphs: [
-        "As User Experience Designer, I applied audit findings to commerce flows and supported the transition of shared design components into a more scalable Figma-based system.",
-      ],
-      bullets: [
-        "Assessed experience gaps across web and mobile shopping moments.",
-        "Helped prioritize practical usability improvements based on audit signals.",
-        "Supported design system component migration from Adobe XD to Figma.",
-      ],
-    },
-    approach: {
-      bullets: [
-        "Reviewed audit findings and translated them into concrete opportunities for clearer flows and interactions.",
-        "Focused on usability improvements that could strengthen shopping tasks without requiring unnecessary redesign.",
-        "Worked on shared component foundations so design decisions could be repeated more consistently over time.",
-      ],
-    },
-    keyDesignDecisions: {
-      bullets: [
-        "Prioritized improvements that addressed recurring friction instead of isolated visual issues.",
-        "Used system migration work to reinforce consistency, reuse, and delivery efficiency.",
-        "Kept the work grounded in customer tasks so updates felt practical and measurable in day-to-day use.",
-      ],
-    },
-    outcomes: {
-      paragraphs: [
-        "The work strengthened commerce usability while also helping the team move toward a more maintainable design foundation.",
-        "It created a clearer bridge between evaluative audit work and actual product improvements.",
-      ],
-    },
-    reflection: {
-      paragraphs: [
-        "This project highlighted the value of pairing UX refinement with system stewardship. The design impact was stronger because the team was not only fixing issues, but improving how future work could be built.",
       ],
     },
   },

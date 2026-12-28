@@ -6,27 +6,49 @@ import { motion, useReducedMotion } from "framer-motion";
 import type { CaseStudy } from "@/lib/projects";
 import { fadeUpVariants, staggerContainerVariants } from "@/lib/motion";
 import { SECTION_MAX } from "./constants";
+import aetnaStyles from "./AetnaHero.module.css";
 
 interface CaseStudyHeroProps {
   project: CaseStudy;
+  heroTitle?: string;
   heroSupportingLine?: string;
   heroEyebrow?: string;
+  heroSpecialization?: string;
   hideRolePrefix?: boolean;
 }
 
 export function CaseStudyHero({
   project,
+  heroTitle,
   heroSupportingLine,
   heroEyebrow,
+  heroSpecialization,
   hideRolePrefix = false,
 }: CaseStudyHeroProps) {
   const reducedMotion = Boolean(useReducedMotion());
-  const title = project.title;
-  const specialization = project.specialization;
+  const title = heroTitle ?? project.title;
+  const specialization = heroSpecialization ?? project.specialization;
   const supportingLine = heroSupportingLine ?? project.summary;
   const eyebrow = heroEyebrow ?? "CASE STUDY";
   const heroSrc = project.caseStudyHeroImage ?? project.image;
   const heroAlt = project.caseStudyHeroImageAlt ?? project.imageAlt;
+  const isAetna = project.slug === "aetna";
+
+  const heroImage = (
+    <Image
+      src={heroSrc}
+      alt={heroAlt}
+      fill
+      priority
+      sizes="100vw"
+      className={`object-cover ${project.heroImagePositionClass ?? ""}`}
+      style={
+        project.heroImagePositionClass
+          ? undefined
+          : { objectPosition: project.heroObjectPosition ?? "50% 24%" }
+      }
+    />
+  );
 
   return (
     <section
@@ -40,17 +62,14 @@ export function CaseStudyHero({
         animate="visible"
         variants={fadeUpVariants(reducedMotion, 16)}
       >
-        <Image
-          src={heroSrc}
-          alt={heroAlt}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-          style={{
-            objectPosition: project.heroObjectPosition ?? "50% 24%",
-          }}
-        />
+        {isAetna ? (
+          <>
+            <div className={aetnaStyles.background} aria-hidden="true" />
+            <div className={aetnaStyles.layer}>{heroImage}</div>
+          </>
+        ) : (
+          heroImage
+        )}
         <div
           className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,8,8,0.82)_0%,rgba(8,8,8,0.36)_24%,rgba(8,8,8,0.24)_52%,rgba(8,8,8,0.86)_100%)]"
           aria-hidden="true"
@@ -59,6 +78,12 @@ export function CaseStudyHero({
           className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.12),transparent_30%),radial-gradient(circle_at_bottom_right,rgba(255,255,255,0.08),transparent_34%)]"
           aria-hidden="true"
         />
+        {project.heroLeftFade ? (
+          <div
+            className={`absolute inset-0 bg-[linear-gradient(90deg,rgba(8,8,8,0.4)_0%,rgba(8,8,8,0.2)_34%,rgba(8,8,8,0.05)_56%,transparent_72%)] ${isAetna ? aetnaStyles.fade : ""}`}
+            aria-hidden="true"
+          />
+        ) : null}
       </motion.div>
 
       <motion.div
