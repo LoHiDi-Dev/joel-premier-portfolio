@@ -7,7 +7,7 @@ import test from "node:test";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const AUTHORITATIVE_SHA =
-  "5abf521b652288e70aaac6dc1e0bfaab67b7363138ca078d2f87d37ee6234f1b";
+  "0dda5cfb54cb12e49d692d5d81bb2d205690e7220ee63f6c2bbbff461238082a";
 
 function walk(dir, files = []) {
   for (const entry of readdirSync(dir)) {
@@ -71,13 +71,15 @@ test("shared recruitment CTA configs stay page-specific and omit years of experi
 
 test("professional identity is synchronized to the approved résumé", () => {
   const source = readFileSync(join(ROOT, "lib/professional.ts"), "utf8");
-  assert.match(source, /12\+/);
+  assert.doesNotMatch(source, /12\+/);
+  assert.match(source, /Baymard Institute/);
+  assert.doesNotMatch(source, /Nielsen Norman Group/);
   assert.match(source, /Senior Product Designer \(Contract\)/);
   assert.match(source, /Nov 2025 – Dec 2026/);
   assert.match(source, /Senior UX Strategist/);
   assert.match(source, /Senior Information Architect/);
   assert.match(source, /Joel_Premier_Senior_Product_Designer\.pdf/);
-  assert.match(source, /Senior Product Designer with 12\+ years of experience/);
+  assert.match(source, /Senior Product Designer with experience/);
   assert.match(source, /jojo\.s\.1er@gmail\.com/);
   assert.match(source, /\+1 \(214\) 243-4649/);
   assert.doesNotMatch(source, /Present/);

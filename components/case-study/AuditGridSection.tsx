@@ -31,7 +31,7 @@ export function AuditGridSection({
 
   return (
     <motion.section
-      className={`bg-[#f7f6f4] ${SECTION_DEFAULT}`}
+      className={`motion-reveal bg-[#f7f6f4] ${SECTION_DEFAULT}`}
       initial="hidden"
       whileInView="visible"
       viewport={caseStudySectionViewport}

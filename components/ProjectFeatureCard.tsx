@@ -3,7 +3,8 @@
 import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import type { Project } from "@/lib/projects";
 import { fadeUpVariants, staggerContainerVariants } from "@/lib/motion";
 
@@ -35,10 +36,10 @@ export function ProjectFeatureCard({
     <article className="flex flex-col gap-4 sm:gap-8 md:gap-12">
       <motion.div
         ref={imageRef}
-        className="relative aspect-[16/10] w-full overflow-hidden rounded-[20px] border border-[#e5e5e5] bg-gradient-to-br from-[#f5f5f5] to-[#fafafa] shadow-[0_8px_24px_rgba(23,23,23,0.04)]"
+        className="featured-project-image relative aspect-[16/10] w-full overflow-hidden rounded-[20px] border border-[#e5e5e5] bg-gradient-to-br from-[#f5f5f5] to-[#fafafa] shadow-[0_8px_24px_rgba(23,23,23,0.04)]"
         style={
           reducedMotion
-            ? undefined
+            ? { opacity: 1, y: 0, scale: 1, transform: "none" }
             : {
                 opacity: imageOpacity,
                 y: imageY,
@@ -69,7 +70,7 @@ export function ProjectFeatureCard({
       </motion.div>
 
       <motion.div
-        className="flex flex-col"
+        className="motion-reveal flex flex-col"
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.15 }}
@@ -82,20 +83,20 @@ export function ProjectFeatureCard({
           <h3 className="text-[28px] font-medium leading-[1.02] tracking-[-0.8px] text-[#171717] sm:text-[34px] md:text-[44px] md:tracking-[-1.1px]">
             {project.title}
           </h3>
-          <p className="max-w-[48rem] text-[14px] leading-[1.45] text-[#525252] sm:text-[15px] md:text-[18px] md:leading-[1.4]">
+          <p className="max-w-[48rem] text-[15px] leading-[1.45] text-[#525252] md:text-[18px] md:leading-[1.4]">
             {project.specialization}
           </p>
         </motion.div>
 
         <motion.p
-          className="mb-2 text-[13px] font-medium leading-[1.45] text-[#525252] sm:mb-3 sm:text-sm md:text-base"
+          className="mb-2 text-[14px] font-medium leading-[1.45] text-[#525252] sm:mb-3 md:text-base"
           variants={fadeUpVariants(reducedMotion, 10)}
         >
           {role}
         </motion.p>
 
         <motion.p
-          className="mb-5 max-w-[60rem] whitespace-pre-line text-[14px] leading-[1.6] text-[#3d3d3d] sm:mb-6 sm:text-[15px] sm:leading-[1.58] md:text-[18px] md:leading-[1.55]"
+          className="mb-5 max-w-[60rem] whitespace-pre-line text-[16px] leading-[1.6] text-[#3d3d3d] sm:mb-6 sm:leading-[1.58] md:text-[18px] md:leading-[1.55]"
           variants={fadeUpVariants(reducedMotion, 10)}
         >
           {description}
@@ -105,7 +106,8 @@ export function ProjectFeatureCard({
           <motion.div variants={fadeUpVariants(reducedMotion, 10)}>
             <Link
               href={`/work/${project.slug}`}
-              className="group inline-flex h-11 items-center justify-center gap-1 rounded-full border border-[#171717] bg-white px-4 text-xs font-medium text-[#171717] transition-colors duration-200 hover:bg-[#171717] hover:text-white focus:bg-[#171717] focus:text-white focus:outline-none focus:ring-2 focus:ring-[#171717] focus:ring-offset-2 sm:h-10 sm:gap-2 sm:px-6 sm:text-[13px] md:h-14 md:px-8 md:text-base"
+              aria-label={`View Case Study: ${project.companyName ?? project.title}`}
+              className="group inline-flex min-h-11 items-center justify-center gap-1 rounded-full border border-[#171717] bg-white px-4 text-[13px] font-medium text-[#171717] transition-colors duration-200 hover:bg-[#171717] hover:text-white focus:bg-[#171717] focus:text-white focus:outline-none focus:ring-2 focus:ring-[#171717] focus:ring-offset-2 sm:min-h-11 sm:gap-2 sm:px-6 sm:text-[14px] md:min-h-14 md:px-8 md:text-base"
             >
               View Case Study
               <span

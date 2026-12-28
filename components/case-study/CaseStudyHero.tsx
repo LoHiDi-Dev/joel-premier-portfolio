@@ -1,12 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import type { CaseStudy } from "@/lib/projects";
 import { fadeUpVariants, staggerContainerVariants } from "@/lib/motion";
-import { SECTION_MAX } from "./constants";
 import aetnaStyles from "./AetnaHero.module.css";
+import contrastStyles from "./HeroContrast.module.css";
 
 interface CaseStudyHeroProps {
   project: CaseStudy;
@@ -67,6 +67,10 @@ export function CaseStudyHero({
             <div className={aetnaStyles.background} aria-hidden="true" />
             <div className={aetnaStyles.layer}>{heroImage}</div>
           </>
+        ) : project.slug === "tractor-supply-co" ? (
+          <div className={contrastStyles.tractorLayer}>
+            <div className={contrastStyles.tractorForeground}>{heroImage}</div>
+          </div>
         ) : (
           heroImage
         )}
@@ -87,24 +91,20 @@ export function CaseStudyHero({
       </motion.div>
 
       <motion.div
-        className={`relative z-10 mx-auto flex min-h-[60svh] ${SECTION_MAX} flex-col px-4 pb-10 pt-16 sm:px-8 sm:pb-16 sm:pt-24 md:min-h-[90svh] md:px-12 md:pb-20 md:pt-[96px]`}
+        className={`relative z-10 mx-auto flex w-full min-h-[60svh] page-gutter-contained flex-col pb-10 pt-[88px] sm:pb-16 sm:pt-[120px] md:min-h-[90svh] md:pb-20 md:pt-[120px] ${
+          project.slug === "tractor-supply-co" ? contrastStyles.tractorContent : ""
+        }`}
         initial={false}
         animate="visible"
         variants={staggerContainerVariants(0.08)}
       >
-        <motion.div variants={fadeUpVariants(reducedMotion, 10)}>
-          <Link
-            href="/work"
-            className="inline-flex items-center gap-2 text-[12px] font-medium text-white/88 transition-colors duration-200 hover:text-white focus:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#171717] sm:text-sm"
-          >
-            <span aria-hidden="true">←</span>
-            Back to Work
-          </Link>
-        </motion.div>
-
-        <div className="mt-auto max-w-[860px] pt-14 sm:pt-20 md:pt-24">
+        <div
+          className={`${contrastStyles.copy} ${
+            isAetna ? contrastStyles.aetna : ""
+          } ${project.slug === "ulta-beauty" ? contrastStyles.ulta : ""} mt-auto max-w-[860px] pt-14 sm:pt-20 md:pt-24`}
+        >
           <motion.p
-            className="text-[12px] font-semibold uppercase tracking-[1.8px] text-white/78 sm:text-sm"
+            className="text-[12px] font-semibold uppercase tracking-[1.8px] text-white sm:text-sm"
             variants={fadeUpVariants(reducedMotion, 16)}
           >
             {eyebrow}
@@ -118,13 +118,13 @@ export function CaseStudyHero({
             {title}
           </motion.h1>
           <motion.p
-            className="mt-5 max-w-[40rem] text-[15px] leading-[1.45] text-white/82 sm:text-[17px] md:text-[20px] md:leading-[1.4]"
+            className="mt-5 max-w-[40rem] text-[16px] leading-[1.45] text-white sm:text-[17px] md:text-[20px] md:leading-[1.4]"
             variants={fadeUpVariants(reducedMotion, 16)}
           >
             {specialization}
           </motion.p>
           <motion.p
-            className="mt-4 text-[12px] font-semibold uppercase tracking-[1.8px] text-white/78 sm:text-[13px]"
+            className="mt-4 text-[12px] font-semibold uppercase tracking-[1.8px] text-white sm:text-[13px]"
             variants={fadeUpVariants(reducedMotion, 16)}
           >
             {hideRolePrefix ? (
@@ -136,7 +136,7 @@ export function CaseStudyHero({
             )}
           </motion.p>
           <motion.p
-            className="mt-5 max-w-full whitespace-pre-line text-[16px] leading-[1.55] text-white/92 sm:text-[19px] sm:leading-[1.5] md:text-[25px] md:leading-[1.38]"
+            className="mt-5 max-w-full whitespace-pre-line text-[16px] leading-[1.55] text-white sm:text-[19px] sm:leading-[1.5] md:text-[25px] md:leading-[1.38]"
             variants={fadeUpVariants(reducedMotion, 16)}
           >
             {supportingLine}

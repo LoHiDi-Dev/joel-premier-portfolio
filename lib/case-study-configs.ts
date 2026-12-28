@@ -257,6 +257,7 @@ export function getAmericanAirlinesCaseStudyConfig(): CaseStudyPageConfig {
       },
     ],
     heroEyebrow: "CASE STUDY",
+    heroHideRolePrefix: true,
     heroSupportingLine:
       "Designing intuitive information architectures and transactional experiences across a complex digital travel ecosystem.",
     overview: {
@@ -383,7 +384,7 @@ export function getAmericanAirlinesCaseStudyConfig(): CaseStudyPageConfig {
       ],
     },
     reflection: {
-      eyebrow: "REFLECTION",
+      eyebrow: "IMPACT & REFLECTION",
       title: "Designing clarity through structure, not just interface.",
       editorialMeasure: true,
       paragraphs: [
@@ -391,6 +392,7 @@ export function getAmericanAirlinesCaseStudyConfig(): CaseStudyPageConfig {
         "That information-architecture foundation later informed UX strategy and senior product design work in healthcare, commerce, and enterprise operations. No unpublished conversion or revenue metrics are claimed.",
       ],
     },
+    showInlineBackToTop: true,
   };
 }
 

@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { fadeUpVariants, staggerContainerVariants } from "@/lib/motion";
 import { ResumeDownloadLink } from "@/components/ResumeDownloadLink";
 import { trackRecruitmentEvent } from "@/lib/analytics/client";
@@ -76,7 +77,7 @@ export function CTASection({ page }: CTASectionProps) {
   return (
     <section
       id="about"
-      className="bg-[#171717] px-3 py-12 sm:px-6 sm:py-20 md:px-16 md:py-24"
+      className="bg-[#171717] page-gutter py-12 sm:py-20 md:py-24"
       aria-labelledby="cta-heading"
     >
       <motion.div
@@ -94,11 +95,21 @@ export function CTASection({ page }: CTASectionProps) {
         </motion.h2>
 
         <motion.p
-          className="mx-auto mt-4 max-w-[720px] text-[14px] leading-[1.6] text-[#c2c2c2] sm:mt-6 sm:text-base sm:leading-[1.55] md:max-w-[820px] md:text-xl md:leading-[1.5] [text-wrap:balance]"
+          className="mx-auto mt-4 max-w-[720px] text-[16px] leading-[1.6] text-[#c2c2c2] sm:mt-6 sm:text-base sm:leading-[1.55] md:max-w-[820px] md:text-xl md:leading-[1.5] [text-wrap:balance]"
           variants={fadeUpVariants(reducedMotion)}
         >
           {config.supportingCopy}
         </motion.p>
+
+        {page === "contact" && (
+          <motion.p
+            className="mx-auto mt-3 max-w-[820px] text-[16px] leading-[1.6] text-[#c2c2c2] [text-wrap:balance]"
+            variants={fadeUpVariants(reducedMotion)}
+          >
+            I&apos;m open to full-time opportunities, contract engagements, and
+            international consulting collaborations.
+          </motion.p>
+        )}
 
         <motion.div
           className="mt-6 flex flex-wrap items-center justify-center gap-2 sm:mt-10 sm:gap-4"
@@ -111,6 +122,20 @@ export function CTASection({ page }: CTASectionProps) {
             <RecruitmentButton action={config.secondary} variant="secondaryDark" />
           </motion.div>
         </motion.div>
+
+        {page === "contact" && (
+          <motion.div
+            className="mx-auto mt-4 max-w-[720px] text-[16px] leading-[1.6] text-[#c2c2c2]"
+            variants={fadeUpVariants(reducedMotion)}
+          >
+            <Link
+              href="/work"
+              className="focus-on-dark mt-2 inline-flex min-h-11 items-center font-medium text-white underline underline-offset-4 decoration-white/60 hover:decoration-white"
+            >
+              Explore my work
+            </Link>
+          </motion.div>
+        )}
       </motion.div>
     </section>
   );

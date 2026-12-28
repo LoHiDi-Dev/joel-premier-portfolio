@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import {
   BODY_CLASS,
   LABEL_CLASS,
@@ -15,10 +15,7 @@ const CONTACT_LINK_CLASS =
   "mt-2 block max-w-[36rem] text-[16px] font-medium leading-[1.7] text-[#171717] underline underline-offset-2 decoration-[#525252]/40 transition-colors hover:text-[#404040] hover:decoration-[#171717] focus:text-[#404040] focus:outline-none focus:ring-2 focus:ring-[#171717] focus:ring-offset-2 sm:text-[17px] sm:leading-[1.68] md:text-[18px] md:leading-[1.62]";
 
 const CONTACT_TEXT_CLASS =
-  "mt-2 max-w-[36rem] text-[15px] leading-[1.7] text-[#171717] sm:text-[16px] sm:leading-[1.68] md:text-[18px] md:leading-[1.62]";
-
-const INLINE_LINK_CLASS =
-  "font-medium text-[#171717] underline underline-offset-2 decoration-[#525252]/40 transition-colors hover:text-[#404040] hover:decoration-[#171717] focus:text-[#404040] focus:outline-none focus:ring-2 focus:ring-[#171717] focus:ring-offset-2";
+  "mt-2 max-w-[36rem] text-[16px] leading-[1.7] text-[#171717] sm:text-[16px] sm:leading-[1.68] md:text-[18px] md:leading-[1.62]";
 
 const CONTACT_ITEMS = [
   {
@@ -95,7 +92,7 @@ export function ContactPageContent() {
   return (
     <>
       <section
-        className="px-3 pt-12 pb-10 sm:px-6 sm:pt-20 sm:pb-14 md:px-16 md:pt-24 md:pb-20"
+        className="page-gutter pt-12 pb-10 sm:pt-20 sm:pb-14 md:pt-24 md:pb-20"
         aria-labelledby="contact-heading"
       >
         <div className="mx-auto max-w-[1280px]">
@@ -113,7 +110,7 @@ export function ContactPageContent() {
               Let&apos;s Connect
             </motion.h1>
             <motion.p
-              className="mt-3 max-w-[60rem] text-[15px] leading-[1.6] text-[#525252] sm:mt-4 sm:text-[16px] sm:leading-[1.55] md:mt-4 md:text-[18px] md:leading-[1.55]"
+              className="mt-3 max-w-[46rem] text-[16px] leading-[1.6] text-[#525252] sm:mt-4 sm:text-[16px] sm:leading-[1.55] md:mt-4 md:text-[18px] md:leading-[1.55]"
               variants={fadeUpVariants(reducedMotion, 16)}
             >
               I&apos;m open to product design, UX strategy, and design leadership opportunities
@@ -125,7 +122,7 @@ export function ContactPageContent() {
       </section>
 
       <motion.section
-        className="border-t border-[#e5e5e5] bg-[#f7f6f4] px-3 py-8 sm:px-6 sm:py-10 md:px-16 md:py-12"
+        className="motion-reveal border-t border-[#e5e5e5] bg-[#f7f6f4] profile-section"
         initial="hidden"
         whileInView="visible"
         viewport={caseStudySectionViewport}
@@ -133,12 +130,12 @@ export function ContactPageContent() {
         aria-labelledby="contact-details-heading"
       >
         <motion.div className="mx-auto max-w-[1280px]" variants={fadeUpVariants(reducedMotion, 10)}>
-          <div className="grid gap-6 md:grid-cols-[180px_minmax(0,1fr)] md:items-start md:gap-x-12">
+          <div className="grid gap-5 md:grid-cols-[180px_minmax(0,1fr)] md:items-start md:gap-x-12">
             <p id="contact-details-heading" className={LABEL_CLASS}>
               GET IN TOUCH
             </p>
             <motion.ul
-              className="mt-5 space-y-6 sm:space-y-8 md:mt-0"
+              className="space-y-6 sm:space-y-8"
               variants={staggerContainerVariants(0.06)}
             >
               {CONTACT_ITEMS.map((item) => (
@@ -175,7 +172,7 @@ export function ContactPageContent() {
       </motion.section>
 
       <motion.section
-        className="bg-white px-3 py-8 sm:px-6 sm:py-10 md:px-16 md:py-12"
+        className="motion-reveal bg-white profile-section"
         initial="hidden"
         whileInView="visible"
         viewport={caseStudySectionViewport}
@@ -187,7 +184,7 @@ export function ContactPageContent() {
           variants={fadeUpVariants(reducedMotion, 10)}
         >
           <p className={LABEL_CLASS}>AREAS OF OPPORTUNITY</p>
-          <div className="mt-5 min-w-0 md:mt-0">
+          <div className="min-w-0">
             <h2
               id="areas-of-opportunity-heading"
               className={`${SECTION_HEADING_CLASS} mt-0 max-w-[56rem]`}
@@ -213,10 +210,10 @@ export function ContactPageContent() {
                   <h3 className="max-w-[40rem] text-[18px] font-medium leading-[1.2] tracking-[-0.2px] text-[#171717] sm:text-[20px] md:text-[22px]">
                     {item.title}
                   </h3>
-                  <p className="mt-3 max-w-[40rem] text-[14px] leading-[1.62] text-[#3d3d3d] sm:text-[15px] md:text-[16px] md:leading-[1.6]">
+                  <p className="mt-3 max-w-[40rem] text-[16px] leading-[1.62] text-[#3d3d3d] md:leading-[1.6]">
                     {item.description}
                   </p>
-                  <p className="mt-3 max-w-[40rem] text-[13px] leading-[1.55] text-[#525252] sm:text-[14px] sm:leading-[1.55]">
+                  <p className="mt-3 max-w-[40rem] text-[14px] leading-[1.55] text-[#525252]">
                     <span className="font-medium text-[#3d3d3d]">Relevant opportunities: </span>
                     {item.opportunities}
                   </p>
@@ -227,46 +224,6 @@ export function ContactPageContent() {
         </motion.div>
       </motion.section>
 
-      <motion.section
-        className="border-t border-[#e5e5e5] bg-[#f7f6f4] px-3 py-8 sm:px-6 sm:py-10 md:px-16 md:py-12"
-        initial="hidden"
-        whileInView="visible"
-        viewport={caseStudySectionViewport}
-        variants={staggerContainerVariants(0.08)}
-        aria-labelledby="lets-talk-heading"
-      >
-        <motion.div className="mx-auto max-w-[1280px]" variants={fadeUpVariants(reducedMotion, 10)}>
-          <div className="grid gap-6 md:grid-cols-[180px_minmax(0,1fr)] md:items-start md:gap-x-12">
-            <p className={LABEL_CLASS}>LET&apos;S TALK</p>
-            <div className="mt-5 min-w-0 md:mt-0">
-              <h2
-                id="lets-talk-heading"
-                className={`${SECTION_HEADING_CLASS} mt-0 max-w-[56rem]`}
-              >
-                Let&apos;s build something meaningful.
-              </h2>
-              <div className="mt-4 max-w-[46rem] space-y-5">
-                <p className={BODY_CLASS}>
-                  Whether you&apos;re building a new product, evolving an existing platform,
-                  scaling a design system, or leading a digital transformation initiative, I
-                  bring the strategic perspective and hands-on expertise to help move it forward.
-                </p>
-                <p className={BODY_CLASS}>
-                  I&apos;m open to full-time opportunities, contract engagements, and
-                  international consulting collaborations.
-                </p>
-                <p className={BODY_CLASS}>
-                  <Link href="/work" className={INLINE_LINK_CLASS}>
-                    Explore my work
-                  </Link>{" "}
-                  to see how I approach complex product challenges, or get in touch to discuss how
-                  I can contribute to your team.
-                </p>
-              </div>
-            </div>
-          </div>
-        </motion.div>
-      </motion.section>
     </>
   );
 }

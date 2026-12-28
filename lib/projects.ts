@@ -8,6 +8,7 @@ export interface CaseStudySection {
 export interface CaseStudy {
   slug: string;
   title: string;
+  companyName?: string;
   specialization: string;
   /** Concise homepage supporting-card specialization. Detailed `specialization` remains authoritative elsewhere. */
   homepageSpecialization?: string;
@@ -62,6 +63,7 @@ function projectIdentity(slug: string) {
   }
   return {
     title: entry.shortName,
+    companyName: entry.company,
     specialization: entry.industry,
     role: entry.title,
   };

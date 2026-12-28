@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import {
   BODY_CLASS,
   CARD_TITLE_CLASS,
@@ -22,7 +23,7 @@ import { CTA_ARROW_CLASS, CTA_BUTTON_CLASS } from "@/lib/cta-styles";
 import { fadeUpVariants, staggerContainerVariants } from "@/lib/motion";
 
 const CONTACT_LINK_CLASS =
-  "font-medium text-[#171717] underline underline-offset-2 decoration-[#525252]/40 transition-colors hover:text-[#404040] hover:decoration-[#171717] focus:text-[#404040] focus:outline-none focus:ring-2 focus:ring-[#171717] focus:ring-offset-2";
+  "inline-flex min-h-6 items-center font-medium text-[#171717] underline underline-offset-2 decoration-[#525252]/40 transition-colors hover:text-[#404040] hover:decoration-[#171717] focus:text-[#404040] focus:outline-none focus:ring-2 focus:ring-[#171717] focus:ring-offset-2";
 
 const RESUME_SPECIALIZATIONS =
   "UX Strategy · Enterprise SaaS · Digital Products · E-commerce";
@@ -52,7 +53,7 @@ export function ResumePageContent() {
   return (
     <>
       <section
-        className="px-3 pt-12 pb-10 sm:px-6 sm:pt-20 sm:pb-14 md:px-16 md:pt-24 md:pb-20"
+        className="page-gutter pt-12 pb-10 sm:pt-20 sm:pb-14 md:pt-24 md:pb-20"
         aria-labelledby="resume-heading"
       >
         <div className="mx-auto max-w-[1280px]">
@@ -82,13 +83,13 @@ export function ResumePageContent() {
               {IDENTITY.role}
             </motion.p>
             <motion.p
-              className="mt-2 max-w-[46rem] text-[15px] leading-[1.6] text-[#525252] sm:text-[16px] sm:leading-[1.55] md:text-[18px] md:leading-[1.55]"
+              className="mt-2 max-w-[46rem] text-[16px] leading-[1.6] text-[#525252] sm:text-[16px] sm:leading-[1.55] md:text-[18px] md:leading-[1.55]"
               variants={fadeUpVariants(reducedMotion, 10)}
             >
               {RESUME_SPECIALIZATIONS}
             </motion.p>
             <motion.ul
-              className="mt-4 space-y-1 text-[14px] leading-[1.6] text-[#3d3d3d] sm:text-[15px]"
+              className="mt-4 space-y-1 text-[15px] leading-[1.6] text-[#3d3d3d]"
               variants={fadeUpVariants(reducedMotion, 10)}
             >
               <li>{IDENTITY.location}</li>
@@ -132,7 +133,7 @@ export function ResumePageContent() {
       </section>
 
       <section
-        className="border-t border-[#e5e5e5] bg-[#f7f6f4] px-3 pt-8 pb-10 sm:px-6 sm:pt-10 sm:pb-12 md:px-16 md:pt-12 md:pb-16"
+        className="border-t border-[#e5e5e5] bg-[#f7f6f4] profile-section"
         aria-labelledby="resume-summary-heading"
       >
         <motion.div
@@ -141,17 +142,17 @@ export function ResumePageContent() {
           animate="visible"
           variants={staggerContainerVariants(0.08)}
         >
-          <div className="grid gap-6 md:grid-cols-[180px_minmax(0,1fr)] md:items-start md:gap-x-12">
+          <div className="grid gap-5 md:grid-cols-[180px_minmax(0,1fr)] md:items-start md:gap-x-12">
             <motion.p className={LABEL_CLASS} variants={fadeUpVariants(reducedMotion, 10)}>
               PROFESSIONAL SUMMARY
             </motion.p>
             <motion.div
-              className="mt-5 min-w-0 space-y-6 md:mt-0"
+              className="min-w-0 space-y-6"
               variants={staggerContainerVariants(0.06)}
             >
               <motion.h2
                 id="resume-summary-heading"
-                className={`${SECTION_HEADING_CLASS} ${HEADING_MAX_EDITORIAL}`}
+                className={`${SECTION_HEADING_CLASS} !mt-0 ${HEADING_MAX_EDITORIAL}`}
                 variants={fadeUpVariants(reducedMotion, 16)}
               >
                 {SUMMARY_HEADING}
@@ -173,7 +174,7 @@ export function ResumePageContent() {
       </section>
 
       <section
-        className="border-t border-[#e5e5e5] bg-white px-3 py-10 sm:px-6 sm:py-12 md:px-16 md:py-16"
+        className="border-t border-[#e5e5e5] bg-white profile-section"
         aria-labelledby="resume-experience-heading"
       >
         <motion.div
@@ -182,7 +183,7 @@ export function ResumePageContent() {
           animate="visible"
           variants={staggerContainerVariants(0.08)}
         >
-          <div className="grid gap-6 md:grid-cols-[180px_minmax(0,1fr)] md:items-start md:gap-x-12">
+          <div className="grid gap-5 md:grid-cols-[180px_minmax(0,1fr)] md:items-start md:gap-x-12">
             <div>
               <p className={LABEL_CLASS}>PROFESSIONAL EXPERIENCE</p>
               <h2 id="resume-experience-heading" className="sr-only">
@@ -190,7 +191,7 @@ export function ResumePageContent() {
               </h2>
             </div>
             <motion.div
-              className={`mt-5 min-w-0 md:mt-0 ${CONTENT_MAX_EDITORIAL}`}
+              className={`min-w-0 ${CONTENT_MAX_EDITORIAL}`}
               variants={fadeUpVariants(reducedMotion, 10)}
             >
               <ResumeExperienceList />
@@ -200,7 +201,7 @@ export function ResumePageContent() {
       </section>
 
       <section
-        className="border-t border-[#e5e5e5] bg-[#f7f6f4] px-3 py-10 sm:px-6 sm:py-12 md:px-16 md:py-16"
+        className="border-t border-[#e5e5e5] bg-[#f7f6f4] profile-section"
         aria-labelledby="resume-competencies-heading"
       >
         <motion.div
@@ -217,7 +218,7 @@ export function ResumePageContent() {
             Core Competencies
           </motion.h2>
           <motion.p
-            className={`mt-3 max-w-[42rem] text-[15px] leading-[1.6] text-[#525252] sm:mt-4 sm:text-[16px] sm:leading-[1.55] md:text-[18px] md:leading-[1.55]`}
+            className={`mt-3 max-w-[42rem] text-[16px] leading-[1.6] text-[#525252] sm:mt-4 sm:text-[16px] sm:leading-[1.55] md:text-[18px] md:leading-[1.55]`}
             variants={fadeUpVariants(reducedMotion, 10)}
           >
             A multidisciplinary skill set spanning product strategy, design, and technology.
@@ -233,7 +234,7 @@ export function ResumePageContent() {
                 className="min-w-0"
                 variants={fadeUpVariants(reducedMotion, 10)}
               >
-                <h3 className="text-[15px] font-medium leading-[1.18] tracking-[-0.2px] text-[#171717] sm:text-[18px] md:text-[20px]">
+                <h3 className="text-[18px] font-medium leading-[1.25] tracking-[-0.2px] text-[#171717] md:text-[20px]">
                   {group.label}
                 </h3>
                 <p className={`mt-3 ${BODY_CLASS}`}>{COMPETENCY_DESCRIPTIONS[group.label]}</p>
@@ -244,7 +245,7 @@ export function ResumePageContent() {
       </section>
 
       <section
-        className="border-t border-[#e5e5e5] bg-white px-3 py-10 sm:px-6 sm:py-12 md:px-16 md:py-16"
+        className="border-t border-[#e5e5e5] bg-white profile-section"
         aria-labelledby="resume-education-heading"
       >
         <motion.div
@@ -253,14 +254,14 @@ export function ResumePageContent() {
           animate="visible"
           variants={staggerContainerVariants(0.08)}
         >
-          <div className="grid gap-6 md:grid-cols-[180px_minmax(0,1fr)] md:items-start md:gap-x-12">
+          <div className="grid gap-5 md:grid-cols-[180px_minmax(0,1fr)] md:items-start md:gap-x-12">
             <div>
               <p className={LABEL_CLASS}>EDUCATION</p>
               <h2 id="resume-education-heading" className="sr-only">
                 Education
               </h2>
             </div>
-            <div className={`mt-5 min-w-0 md:mt-0 ${CONTENT_MAX_EDITORIAL}`}>
+            <div className={`min-w-0 ${CONTENT_MAX_EDITORIAL}`}>
               {EDUCATION.map((entry, index) => (
                 <motion.article
                   key={`${entry.degree}-${entry.institution}`}
@@ -268,7 +269,7 @@ export function ResumePageContent() {
                   variants={fadeUpVariants(reducedMotion, 10)}
                 >
                   <h3 className={`${CARD_TITLE_CLASS} text-[#171717]`}>{entry.degree}</h3>
-                  <p className="mt-2 text-[15px] leading-[1.62] text-[#3d3d3d] md:text-[16px]">
+                  <p className="mt-2 text-[16px] leading-[1.62] text-[#3d3d3d]">
                     {entry.institution}
                   </p>
                 </motion.article>

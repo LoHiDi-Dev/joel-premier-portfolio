@@ -12,7 +12,7 @@ const NAV_LINKS = [
 ] as const;
 
 const navLinkClass =
-  "text-[13px] font-normal text-[#b0b0b0] transition-colors duration-200 hover:text-white hover:underline hover:underline-offset-2 hover:decoration-white/60 focus:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#525252] focus-visible:ring-offset-2 focus-visible:ring-offset-[#171717] sm:text-sm";
+  "inline-flex min-h-11 min-w-11 items-center justify-center px-2 text-[13px] font-normal text-[#b0b0b0] transition-colors duration-200 hover:text-white hover:underline hover:underline-offset-2 hover:decoration-white/60 focus:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#171717] sm:text-sm";
 
 const FOOTER_COPY = {
   name: "Joel Premier",
@@ -22,31 +22,15 @@ Enterprise SaaS, digital commerce, healthcare, and travel.`,
   legal2: "Designed & developed with ❤️ in Dallas, Texas 🇺🇸.",
 } as const;
 
-type FooterVariant = "home" | "inner";
-
-function useFooterVariant(): FooterVariant {
-  const pathname = usePathname();
-  return pathname === "/" ? "home" : "inner";
-}
-
-const variantClasses = {
-  home: {
-    footer: "border-t border-[#2e2e2e] bg-[#171717] px-3 pt-3 pb-4 sm:px-6 sm:pt-10 sm:pb-8 md:px-16",
-    mainGap: "gap-8 sm:flex-row sm:gap-6",
-    leftGap: "space-y-2.5",
-    dividerGap: "pt-3 md:mt-8 md:pt-6",
-  },
-  inner: {
-    footer: "border-t border-[#2e2e2e] bg-[#171717] px-3 pt-3 pb-4 sm:px-6 sm:pt-10 sm:pb-6 md:px-16",
-    mainGap: "gap-6 sm:flex-row sm:gap-4",
-    leftGap: "space-y-2",
-    dividerGap: "pt-3 md:mt-6 md:pt-5",
-  },
+const footerClasses = {
+  footer: "border-t border-[#2e2e2e] bg-[#171717] page-gutter pt-3 pb-6 sm:pt-10 sm:pb-8",
+  mainGap: "gap-8 sm:flex-row sm:gap-6",
+  leftGap: "space-y-2.5",
+  dividerGap: "pt-3 md:mt-8 md:pt-6",
 } as const;
 
 export function Footer() {
-  const variant = useFooterVariant();
-  const classes = variantClasses[variant];
+  const classes = footerClasses;
   const pathname = usePathname();
   return (
     <footer className={classes.footer} role="contentinfo">
@@ -71,7 +55,7 @@ export function Footer() {
           </div>
 
           <nav
-            className="flex flex-wrap gap-x-5 gap-y-2 sm:gap-x-6 sm:gap-y-0 sm:self-start"
+            className="flex flex-wrap gap-x-5 gap-y-2 sm:gap-x-6 sm:gap-y-2 sm:self-start"
             aria-label="Footer navigation"
           >
             {NAV_LINKS.map(({ href, label }) => {

@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { Menu, X } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { Logo } from "@/components/Logo";
@@ -38,7 +39,21 @@ export function Header({ heroOverlay = false }: HeaderProps) {
   const isHomepage = pathname === "/";
   const isHeroOverlay = heroOverlay;
 
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeMenu = () => setMenuOpen(false);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [menuOpen]);
 
   // Reset menu when route changes so it never opens already-expanded on a new page
   useEffect(() => {
@@ -147,14 +162,24 @@ export function Header({ heroOverlay = false }: HeaderProps) {
   return (
     <motion.header
       className={`${isHeroOverlay ? "fixed inset-x-0 top-0" : "sticky top-0"} z-[1000] isolate border-b`}
+      onBlur={(event) => {
+        if (
+          menuOpen &&
+          event.relatedTarget &&
+          !event.currentTarget.contains(event.relatedTarget as Node)
+        ) {
+          setMenuOpen(false);
+        }
+      }}
       role="banner"
+      data-overlay={isOverlayTop ? "true" : undefined}
       initial={false}
       animate={isScrolled ? "scrolled" : "top"}
       variants={navVariants}
       transition={reducedMotion ? NAV_TRANSITION_REDUCED : NAV_TRANSITION}
     >
       <nav
-        className="mx-auto flex h-[56px] max-w-[1408px] items-center justify-between px-3 sm:px-6 md:h-[72px] md:px-16"
+        className="page-gutter-contained mx-auto flex h-[56px] w-full items-center justify-between md:h-[72px]"
         aria-label="Main navigation"
       >
         <Link
@@ -165,7 +190,11 @@ export function Header({ heroOverlay = false }: HeaderProps) {
               window.location.href = "/";
             }
           }}
-          className="flex items-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#171717] focus-visible:ring-offset-2"
+          className={`flex items-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
+            isOverlayTop
+              ? "focus-visible:ring-white focus-visible:ring-offset-[#171717]"
+              : "focus-visible:ring-[#171717] focus-visible:ring-offset-white"
+          }`}
         >
           <Logo variant={isOverlayTop ? "white" : "dark"} />
         </Link>
@@ -182,11 +211,11 @@ export function Header({ heroOverlay = false }: HeaderProps) {
                 key={link.href}
                 href={link.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`text-[11px] transition-colors sm:text-sm md:text-base ${
+                className={`inline-flex min-h-11 items-center rounded-sm text-[11px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 sm:text-sm md:text-base ${
                   isOverlayTop
                     ? isActive
-                      ? "text-white"
-                      : "text-white/78 hover:text-white"
+                      ? "text-white focus-visible:outline-white"
+                      : "text-white hover:text-white focus-visible:outline-white"
                     : isActive
                       ? "text-[#171717]"
                       : "text-[#404040] hover:text-[#171717]"
@@ -198,7 +227,7 @@ export function Header({ heroOverlay = false }: HeaderProps) {
           })}
           <Link
             href="/resume"
-            className={`flex h-11 items-center rounded-full border px-4 text-[11px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 sm:h-10 sm:px-6 sm:text-xs md:h-14 md:px-8 md:text-base ${
+            className={`flex h-11 items-center rounded-full border px-4 text-[13px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 sm:h-10 sm:px-6 sm:text-[14px] md:h-14 md:px-8 md:text-base ${
               isOverlayTop
                 ? "border-white/40 bg-white/10 text-white hover:bg-white/20 focus:bg-white/20 focus-visible:ring-white focus-visible:ring-offset-[#171717]"
                 : "border-[#171717] bg-white text-[#171717] hover:bg-[#171717] hover:text-white focus:bg-[#171717] focus:text-white focus-visible:ring-[#171717] focus-visible:ring-offset-white"
@@ -210,6 +239,7 @@ export function Header({ heroOverlay = false }: HeaderProps) {
 
         {/* Mobile hamburger – relative z-10 so it stays on top within header */}
         <button
+          ref={menuButtonRef}
           type="button"
           onClick={() => setMenuOpen((prev) => !prev)}
           className={`relative z-[1010] flex h-11 w-11 shrink-0 items-center justify-center rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 md:hidden ${
@@ -218,7 +248,7 @@ export function Header({ heroOverlay = false }: HeaderProps) {
               : "text-[#171717] hover:bg-[#f5f5f5] focus:ring-[#171717] focus:ring-offset-white"
           }`}
           aria-expanded={menuOpen}
-          aria-controls="mobile-nav"
+          aria-controls={menuOpen ? "mobile-nav" : undefined}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
         >
           {menuOpen ? (
@@ -240,11 +270,11 @@ export function Header({ heroOverlay = false }: HeaderProps) {
             exit={{ height: 0, opacity: 0 }}
             transition={{
               height: {
-                duration: 0.32,
+                duration: reducedMotion ? 0 : 0.32,
                 ease: [0.22, 1, 0.36, 1],
               },
               opacity: {
-                duration: 0.2,
+                duration: reducedMotion ? 0 : 0.2,
                 ease: "easeOut",
               },
             }}
@@ -257,11 +287,11 @@ export function Header({ heroOverlay = false }: HeaderProps) {
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: -8, opacity: 0 }}
               transition={{
-                duration: 0.24,
+                duration: reducedMotion ? 0 : 0.24,
                 ease: [0.22, 1, 0.36, 1],
-                delay: 0.08,
+                delay: reducedMotion ? 0 : 0.08,
               }}
-              className="flex flex-col gap-1 px-4 py-4"
+              className="page-gutter-contained flex flex-col gap-1 py-4"
             >
               {NAV_LINKS.map((link) => {
                 const isActive =
@@ -273,7 +303,7 @@ export function Header({ heroOverlay = false }: HeaderProps) {
                     href={link.href}
                     onClick={closeMenu}
                     aria-current={isActive ? "page" : undefined}
-                    className={`rounded-lg px-4 py-3 text-base font-medium transition-colors focus:outline-none ${
+                    className={`rounded-lg px-4 py-3 text-base font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#171717] ${
                       isActive
                         ? "bg-[#f5f5f5] text-[#171717]"
                         : "text-[#171717] hover:bg-[#f5f5f5]"
@@ -303,7 +333,7 @@ export function Header({ heroOverlay = false }: HeaderProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: reducedMotion ? 0 : 0.2 }}
             className="fixed inset-0 z-[995] bg-black/20 md:hidden"
             style={{ top: "56px" }}
             onClick={closeMenu}

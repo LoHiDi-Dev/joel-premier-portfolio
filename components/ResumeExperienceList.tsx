@@ -3,7 +3,7 @@ import { CTA } from "@/lib/professional";
 import { EXPERIENCE } from "@/lib/resume-data";
 
 const CASE_STUDY_LINK_CLASS =
-  "group mt-5 inline-flex items-center gap-1 text-[12px] font-medium text-[#171717] transition-opacity hover:opacity-80 focus:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#171717] focus-visible:ring-offset-2 sm:text-xs md:gap-2 md:text-base";
+  "group mt-3 inline-flex min-h-11 items-center gap-1 text-[13px] font-medium text-[#171717] transition-opacity hover:opacity-80 focus:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#171717] focus-visible:ring-offset-2 sm:text-[14px] md:gap-2 md:text-base";
 
 export function ResumeExperienceList() {
   return (
@@ -24,7 +24,7 @@ export function ResumeExperienceList() {
               <p className="mt-1 text-[14px] leading-[1.5] text-[#525252] md:hidden">
                 {entry.dates}
               </p>
-              <p className="mt-0.5 text-[14px] leading-[1.5] text-[#737373] md:mt-1">
+              <p className="mt-0.5 text-[14px] leading-[1.5] text-[#525252] md:mt-1">
                 {entry.location}
               </p>
             </div>
@@ -32,14 +32,14 @@ export function ResumeExperienceList() {
               {entry.dates}
             </p>
           </div>
-          <p className="mt-3 text-[13px] font-medium leading-[1.5] text-[#525252] sm:text-[14px]">
+          <p className="mt-3 text-[14px] font-medium leading-[1.5] text-[#525252]">
             {entry.industry}
           </p>
           <ul className="mt-5 space-y-4">
             {entry.bullets.map((bullet) => (
               <li
                 key={bullet}
-                className="flex gap-3 text-[15px] leading-[1.7] text-[#3d3d3d] md:text-[16px] md:leading-[1.68]"
+                className="flex gap-3 text-[16px] leading-[1.65] text-[#3d3d3d] md:text-[16px] md:leading-[1.68]"
               >
                 <span className="mt-[0.45em] flex-shrink-0 text-[12px] text-[#525252]">–</span>
                 <span>{bullet}</span>

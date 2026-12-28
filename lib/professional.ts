@@ -6,7 +6,7 @@ export const RESUME_PDF_PATH = "/Joel_Premier_Senior_Product_Designer.pdf";
 export const RESUME_PDF_URL = RESUME_PDF_PATH;
 export const RESUME_DOWNLOAD_NAME = "Joel_Premier_Senior_Product_Designer.pdf";
 export const RESUME_PDF_SHA256 =
-  "5abf521b652288e70aaac6dc1e0bfaab67b7363138ca078d2f87d37ee6234f1b";
+  "0dda5cfb54cb12e49d692d5d81bb2d205690e7220ee63f6c2bbbff461238082a";
 export const RESUME_PDF_PAGE_COUNT = 2;
 export const LEGACY_RESUME_PATHS = [
   "/Joel_Premier_Senior_Product_Designer_Resume.pdf",
@@ -28,11 +28,10 @@ export const IDENTITY = {
   email: "jojo.s.1er@gmail.com",
   emailHref: "mailto:jojo.s.1er@gmail.com",
   portfolio: SITE_URL,
-  yearsOfExperience: "12+",
 } as const;
 
 export const PROFESSIONAL_SUMMARY =
-  "Senior Product Designer with 12+ years of experience designing complex digital products across enterprise SaaS, e-commerce, healthcare and travel. Expertise in end-to-end product design, UX strategy, B2B/B2C platforms, mobile experiences, accessibility and scalable design systems. Combines strategic thinking, behavioral insights, visual design and technical fluency to translate complex business challenges into intuitive, accessible and scalable digital solutions, from product discovery through engineering implementation and validation.";
+  "Senior Product Designer with experience designing complex digital products across enterprise SaaS, e-commerce, healthcare and travel. Expertise in end-to-end product design, UX strategy, B2B/B2C platforms, mobile experiences, accessibility and scalable design systems. Combines strategic thinking, behavioral insights, visual design and technical fluency to translate complex business challenges into intuitive, accessible and scalable digital solutions, from product discovery through engineering implementation and validation.";
 
 export const PROFESSIONAL_SUMMARY_HEADLINE =
   "Senior Product Designer\nUX Strategy, Digital Products,\nEnterprise SaaS & E-commerce";
@@ -157,7 +156,7 @@ export const EXPERIENCE = [
     caseStudySlug: "tractor-supply-co",
     current: false,
     bullets: [
-      "Translated Nielsen Norman Group UX audit findings into a prioritized e-commerce optimization roadmap, addressing product discovery, navigation and customer purchasing journeys.",
+      "Translated Baymard Institute UX audit findings into a prioritized e-commerce optimization roadmap, addressing product discovery, navigation and customer purchasing journeys.",
       "Redesigned product listing pages (PLP), product detail pages (PDP), search and filtering experiences across responsive digital commerce platforms.",
       "Led the Adobe XD-to-Figma design system migration, establishing reusable components and scalable interaction patterns while partnering with product and engineering on implementation.",
     ],

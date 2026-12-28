@@ -8,7 +8,7 @@ interface InlineBackToTopProps {
 
 export function InlineBackToTop({ onClick }: InlineBackToTopProps) {
   return (
-    <div className="bg-[#f7f6f4] px-4 pb-10 sm:px-8 sm:pb-12 md:px-12 md:pb-14">
+    <div className="bg-[#f7f6f4] page-gutter pb-10 sm:pb-12 md:pb-14">
       <div className={`mx-auto flex ${SECTION_MAX} justify-end`}>
         <button
           type="button"

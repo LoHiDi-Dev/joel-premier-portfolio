@@ -38,14 +38,14 @@ export function SplitNarrativeSection({
 }: SplitNarrativeSectionProps) {
   return (
     <motion.section
-      className={`${muted ? "bg-[#f7f6f4]" : "bg-white"} ${SECTION_DEFAULT}`}
+      className={`motion-reveal ${muted ? "bg-[#f7f6f4]" : "bg-white"} ${SECTION_DEFAULT}`}
       initial="hidden"
       whileInView="visible"
       viewport={caseStudySectionViewport}
       variants={staggerContainerVariants(0.06)}
     >
       <div
-        className={`mx-auto grid ${SECTION_MAX} gap-10 md:grid-cols-[minmax(0,0.38fr)_minmax(0,0.62fr)] md:items-start md:gap-16`}
+        className={`mx-auto grid ${SECTION_MAX} gap-10 xl:grid-cols-[minmax(0,0.38fr)_minmax(0,0.62fr)] xl:items-start xl:gap-16`}
       >
         <motion.div variants={fadeUpVariants(reducedMotion, 10)}>
           <p className={LABEL_CLASS}>{eyebrow}</p>

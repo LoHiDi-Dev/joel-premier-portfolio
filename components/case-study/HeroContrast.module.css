@@ -1,0 +1,118 @@
+.copy {
+  position: relative;
+  isolation: isolate;
+}
+
+.copy::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -16px -100vw -120px -100vw;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 8, 8, 0) 0,
+    rgba(8, 8, 8, 0.12) 20px,
+    rgba(8, 8, 8, calc(var(--copy-shade, 0.44) * 0.6)) 44px,
+    rgba(8, 8, 8, var(--copy-shade, 0.44)) 70px,
+    rgba(8, 8, 8, var(--copy-shade, 0.44)) 100%
+  );
+}
+
+@media (min-width: 768px) {
+  .copy::before {
+    background: linear-gradient(
+      180deg,
+      rgba(8, 8, 8, 0) 0,
+      rgba(8, 8, 8, calc(var(--copy-shade, 0.44) * 0.15)) 22px,
+      rgba(8, 8, 8, calc(var(--copy-shade, 0.44) * 0.4)) 46px,
+      rgba(8, 8, 8, calc(var(--copy-shade, 0.44) * 0.7)) 70px,
+      rgba(8, 8, 8, calc(var(--copy-shade, 0.44) * 0.92)) 92px,
+      rgba(8, 8, 8, var(--copy-shade, 0.44)) 110px,
+      rgba(8, 8, 8, var(--copy-shade, 0.44)) 100%
+    );
+  }
+}
+
+@media (min-width: 1024px) {
+  .copy::before {
+    right: -220px;
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      #000 0,
+      #000 calc(100% - 220px),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      #000 0,
+      #000 calc(100% - 220px),
+      transparent 100%
+    );
+  }
+
+  .aetna {
+    --copy-shade: 0.16;
+  }
+}
+
+.ulta {
+  --copy-shade: 0.5;
+}
+
+.tractorLayer,
+.tractorForeground {
+  position: absolute;
+  inset: 0;
+}
+
+@media (max-width: 639px) {
+  .tractorLayer {
+    overflow: hidden;
+    background: linear-gradient(180deg, #4b4742 0%, #3b3835 40%, #1c1c1c 100%);
+  }
+
+  .tractorForeground {
+    position: absolute;
+    inset: 0;
+  }
+
+  .tractorForeground > img {
+    width: 155% !important;
+    max-width: none !important;
+    height: auto !important;
+    aspect-ratio: 1280 / 843;
+    left: auto !important;
+    right: 0 !important;
+    top: calc(124px - 45.42vw) !important;
+    bottom: auto !important;
+    object-position: center !important;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 64%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 64%, transparent 100%);
+  }
+
+  .tractorContent.tractorContent {
+    padding-top: calc(100px + 16.5vw);
+    padding-bottom: 32px;
+  }
+
+  .tractorContent .copy {
+    padding-top: 32px;
+  }
+
+  .tractorContent .copy > * + * {
+    margin-top: 12px;
+  }
+
+  .tractorContent .copy::before {
+    top: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(8, 8, 8, 0) 0,
+      rgba(8, 8, 8, 0.12) 10px,
+      rgba(8, 8, 8, 0.3) 21px,
+      rgba(8, 8, 8, 0.5) 32px,
+      rgba(8, 8, 8, 0.5) 100%
+    );
+  }
+}
