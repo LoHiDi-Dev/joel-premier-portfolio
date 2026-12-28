@@ -1,11 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { Header } from "@/components/Header";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import type { CaseStudy } from "@/lib/projects";
 import { caseStudySectionViewport, fadeUpVariants, staggerContainerVariants } from "@/lib/motion";
-import { LABEL_CLASS, SECTION_HEADING_CLASS, SECTION_MAX, CONTENT_MAX_EDITORIAL, BODY_CLASS } from "./constants";
+import { LABEL_CLASS, SECTION_DEFAULT, SECTION_HEADING_CLASS, SECTION_MAX, CONTENT_MAX_EDITORIAL, BODY_CLASS } from "./constants";
 import type { CaseStudyPageConfig } from "./types";
 import { CaseStudyHero } from "./CaseStudyHero";
 import { CaseStudyMetaRow } from "./CaseStudyMetaRow";
@@ -94,7 +94,6 @@ export function CaseStudyPageTemplate({
 
   return (
     <article className="bg-white overflow-x-clip">
-      <Header heroOverlay />
       <CaseStudyHero
         project={project}
         heroTitle={config.heroTitle}
@@ -196,7 +195,7 @@ export function CaseStudyPageTemplate({
 
       {hasEvidence && (
         <motion.section
-          className="bg-white px-4 py-12 sm:px-8 sm:py-20 md:px-12 md:py-28"
+          className={`motion-reveal bg-white ${SECTION_DEFAULT}`}
           initial="hidden"
           whileInView="visible"
           viewport={caseStudySectionViewport}

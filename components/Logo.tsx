@@ -31,7 +31,7 @@ function Logo({ variant = "dark" }: { variant?: "dark" | "white" }) {
           Joel Premier
         </span>
         <span
-          className={`text-[9px] font-medium uppercase tracking-[0.12em] sm:text-[10px] ${isDark ? "text-[#525252]" : "text-white/70"}`}
+          className={`text-[9px] font-medium uppercase tracking-[0.12em] sm:text-[10px] ${isDark ? "text-[#525252]" : "text-white"}`}
         >
           Product Designer
         </span>

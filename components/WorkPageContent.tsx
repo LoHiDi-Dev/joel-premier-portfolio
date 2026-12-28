@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { CTASection } from "@/components/CTASection";
 import { WorkCaseStudyCard } from "@/components/WorkCaseStudyCard";
 import { PRIMARY_CASE_STUDIES } from "@/lib/projects";
@@ -11,9 +12,9 @@ export function WorkPageContent() {
   const allCaseStudies = PRIMARY_CASE_STUDIES;
 
   return (
-    <main>
+    <main id="main-content">
       <section
-        className="px-3 pt-12 pb-10 sm:px-6 sm:pt-20 sm:pb-14 md:px-16 md:pt-24 md:pb-20"
+        className="page-gutter pt-12 pb-10 sm:pt-20 sm:pb-14 md:pt-24 md:pb-20"
         aria-labelledby="work-heading"
       >
         <div className="mx-auto max-w-[1280px]">
@@ -31,7 +32,7 @@ export function WorkPageContent() {
               Work
             </motion.h1>
             <motion.p
-              className="mt-3 max-w-[60rem] text-[15px] leading-[1.6] text-[#525252] sm:mt-4 sm:text-[16px] sm:leading-[1.55] md:mt-4 md:text-[18px] md:leading-[1.55]"
+              className="mt-3 max-w-[46rem] text-[16px] leading-[1.6] text-[#525252] sm:mt-4 sm:text-[16px] sm:leading-[1.55] md:mt-4 md:text-[18px] md:leading-[1.55]"
               variants={fadeUpVariants(reducedMotion, 16)}
             >
               Selected product design work across enterprise SaaS, e-commerce, healthcare, and travel.

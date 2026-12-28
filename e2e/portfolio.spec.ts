@@ -355,7 +355,8 @@ test("contact page presents positioning, availability, and conversion actions", 
     page.getByRole("heading", { name: "Digital Innovation & Transformation" }),
   ).toBeVisible();
   await expect(page.getByText("BEST FIT", { exact: true })).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: "Let's build something meaningful." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Let's build something meaningful." })).toHaveCount(0);
+  await expect(page.locator("main section").last()).toHaveAttribute("id", "about");
   await expect(page.getByRole("link", { name: "Explore my work", exact: true })).toHaveAttribute(
     "href",
     "/work",

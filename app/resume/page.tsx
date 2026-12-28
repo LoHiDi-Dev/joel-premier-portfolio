@@ -16,7 +16,7 @@ export default function ResumePage() {
   return (
     <>
       <Header />
-      <main>
+      <main id="main-content">
         <ResumePageContent />
         <CTASection page="resume" />
       </main>

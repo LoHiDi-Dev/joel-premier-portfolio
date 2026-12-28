@@ -20,7 +20,7 @@ export function CaseStudyEndcap({
 }: CaseStudyEndcapProps) {
   return (
     <motion.section
-      className="border-t border-[#242424] bg-[#171717] px-4 py-16 text-white sm:px-8 sm:py-20 md:px-12 md:py-24"
+      className="motion-reveal border-t border-[#242424] bg-[#171717] page-gutter py-16 text-white sm:py-20 md:py-24"
       initial="hidden"
       whileInView="visible"
       viewport={caseStudySectionViewport}
@@ -42,7 +42,7 @@ export function CaseStudyEndcap({
             >
               {nextProject.title}
             </h2>
-            <p className="mx-auto mt-5 max-w-[36rem] whitespace-pre-line text-[14px] leading-[1.6] text-[#c7c7c7] sm:mt-6 sm:text-[16px] sm:leading-[1.58] md:max-w-[40rem] md:text-[18px] md:leading-[1.56]">
+            <p className="mx-auto mt-5 max-w-[36rem] whitespace-pre-line text-[16px] leading-[1.6] text-[#c7c7c7] sm:mt-6 sm:text-[16px] sm:leading-[1.58] md:max-w-[40rem] md:text-[18px] md:leading-[1.56]">
               {summary ?? nextProject.summary}
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-2 sm:mt-9 sm:gap-4">

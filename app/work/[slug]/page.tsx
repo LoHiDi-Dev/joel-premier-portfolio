@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { CaseStudyPageTemplate } from "@/components/case-study/CaseStudyPageTemplate";
+import { Header } from "@/components/Header";
 import {
   ALL_CASE_STUDIES,
   getNextCaseStudy,
@@ -45,12 +46,15 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
   const config = getCaseStudyPageConfig(project);
 
   return (
-    <main className="min-h-screen bg-white">
-      <CaseStudyPageTemplate
-        project={project}
-        nextProject={nextProject}
-        config={config}
-      />
-    </main>
+    <>
+      <Header heroOverlay />
+      <main id="main-content" className="min-h-screen bg-white">
+        <CaseStudyPageTemplate
+          project={project}
+          nextProject={nextProject}
+          config={config}
+        />
+      </main>
+    </>
   );
 }

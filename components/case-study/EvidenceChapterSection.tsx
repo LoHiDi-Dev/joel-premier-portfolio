@@ -31,7 +31,7 @@ export function EvidenceChapterSection({
           ? "grid gap-8 border-t border-[#ebebeb] pt-8 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:items-start md:gap-10 md:pt-12 lg:gap-12"
           : isTextOnly
             ? "border-t border-[#ebebeb] pt-8 md:pt-12"
-            : "grid gap-6 border-t border-[#ebebeb] pt-8 md:grid-cols-[minmax(0,0.28fr)_minmax(0,0.72fr)] md:gap-16 md:pt-12"
+            : "grid gap-6 border-t border-[#ebebeb] pt-8 md:gap-10 md:pt-12 xl:grid-cols-[minmax(0,0.28fr)_minmax(0,0.72fr)] xl:gap-16"
       }
       variants={staggerContainerVariants(0.06)}
     >
@@ -42,7 +42,7 @@ export function EvidenceChapterSection({
         </h3>
         <div
           className={`mt-5 space-y-4 ${
-            isSingleVisual || isTextOnly ? "max-w-[46rem]" : "max-w-[30rem]"
+            isSingleVisual || isTextOnly ? "max-w-[46rem]" : "max-w-[46rem] xl:max-w-[30rem]"
           }`}
         >
           {chapter.paragraphs.map((paragraph) => (

@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { Maximize2 } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { fadeUpVariants } from "@/lib/motion";
 import { MOTION } from "@/lib/motion";
 import { CAPTION_CLASS, RADIUS } from "./constants";

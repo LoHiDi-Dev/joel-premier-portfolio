@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { fadeUpVariants, staggerContainerVariants } from "@/lib/motion";
 import {
   BODY_CLASS,
@@ -74,7 +75,7 @@ export function AboutPageContent() {
   return (
     <>
       <section
-        className="px-3 pt-12 pb-10 sm:px-6 sm:pt-20 sm:pb-14 md:px-16 md:pt-24 md:pb-20"
+        className="page-gutter pt-12 pb-10 sm:pt-20 sm:pb-14 md:pt-24 md:pb-20"
         aria-labelledby="about-heading"
       >
         <div className="mx-auto max-w-[1280px]">
@@ -92,7 +93,7 @@ export function AboutPageContent() {
               About
             </motion.h1>
             <motion.p
-              className="mt-3 max-w-[60rem] text-[15px] leading-[1.6] text-[#525252] sm:mt-4 sm:text-[16px] sm:leading-[1.55] md:mt-4 md:text-[18px] md:leading-[1.55]"
+              className="mt-3 max-w-[46rem] text-[16px] leading-[1.6] text-[#525252] sm:mt-4 sm:text-[16px] sm:leading-[1.55] md:mt-4 md:text-[18px] md:leading-[1.55]"
               variants={fadeUpVariants(reducedMotion, 16)}
             >
               I’m Joel Premier, a Senior Product Designer based in Dallas, Texas. I bring together
@@ -104,7 +105,7 @@ export function AboutPageContent() {
       </section>
 
       <section
-        className="border-t border-[#e5e5e5] bg-[#f7f6f4] px-3 pt-8 pb-10 sm:px-6 sm:pt-10 sm:pb-12 md:px-16 md:pt-12 md:pb-16"
+        className="border-t border-[#e5e5e5] bg-[#f7f6f4] profile-section"
         aria-labelledby="about-journey-heading"
       >
         <motion.div
@@ -113,17 +114,17 @@ export function AboutPageContent() {
           animate="visible"
           variants={staggerContainerVariants(0.08)}
         >
-          <div className="grid gap-6 md:grid-cols-[180px_minmax(0,1fr)] md:items-start md:gap-x-12">
+          <div className="grid gap-5 md:grid-cols-[180px_minmax(0,1fr)] md:items-start md:gap-x-12">
             <motion.p className={LABEL_CLASS} variants={fadeUpVariants(reducedMotion, 10)}>
               MY JOURNEY
             </motion.p>
             <motion.div
-              className="mt-5 min-w-0 space-y-6 md:mt-0"
+              className="min-w-0 space-y-6"
               variants={staggerContainerVariants(0.06)}
             >
               <motion.h2
                 id="about-journey-heading"
-                className={`${SECTION_HEADING_CLASS} ${HEADING_MAX_EDITORIAL}`}
+                className={`${SECTION_HEADING_CLASS} !mt-0 ${HEADING_MAX_EDITORIAL}`}
                 variants={fadeUpVariants(reducedMotion, 16)}
               >
                 A journey shaped by curiosity, complexity, and design.
@@ -162,6 +163,7 @@ export function AboutPageContent() {
         description="Guided by curiosity, informed by research, and grounded in the needs of people and businesses."
         items={HOW_I_WORK_ITEMS}
         itemIdPrefix="about-principle"
+        cardLayout
       />
 
       <CTASection page="about" />

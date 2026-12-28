@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ProjectFeatureCard } from "@/components/ProjectFeatureCard";
 import { FEATURED_PROJECTS } from "@/lib/projects";
@@ -12,12 +13,12 @@ export function HomeFeaturedWorkSection() {
   return (
     <section
       id="work"
-      className="px-3 pt-12 pb-8 sm:px-6 sm:pt-20 sm:pb-12 md:px-16 md:pt-24 md:pb-16"
+      className="page-gutter pt-12 pb-8 sm:pt-20 sm:pb-12 md:pt-24 md:pb-16"
       aria-labelledby="featured-work-heading"
     >
       <div className="mx-auto max-w-[1280px]">
         <motion.div
-          className="mb-6 sm:mb-8 md:mb-12"
+          className="motion-reveal mb-6 sm:mb-8 md:mb-12"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}

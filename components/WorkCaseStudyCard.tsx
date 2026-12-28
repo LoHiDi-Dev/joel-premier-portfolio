@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import type { Project } from "@/lib/projects";
 import { fadeUpVariants, MOTION, staggerContainerVariants } from "@/lib/motion";
 
@@ -97,7 +98,7 @@ export function WorkCaseStudyCard({
             className="mb-4 flex flex-col gap-2 sm:mb-5"
             variants={fadeUpVariants(reducedMotion, 10)}
           >
-            <motion.h3
+            <motion.h2
               className={`font-medium tracking-[-0.35px] text-[#171717] ${
                 isFeature
                   ? "text-[28px] leading-[1.08] sm:text-[34px] md:text-[44px] md:leading-[1.06] md:tracking-[-0.9px]"
@@ -105,10 +106,10 @@ export function WorkCaseStudyCard({
               }`}
             >
               {project.title}
-            </motion.h3>
+            </motion.h2>
             <p
-              className={`text-[14px] leading-[1.45] text-[#525252] ${
-                isFeature ? "sm:text-[15px] md:text-[18px] md:leading-[1.4]" : "sm:text-[14px] md:text-[16px]"
+              className={`text-[15px] leading-[1.45] text-[#525252] ${
+                isFeature ? "sm:text-[15px] md:text-[18px] md:leading-[1.4]" : "sm:text-[15px] md:text-[16px]"
               }`}
             >
               {project.specialization}
@@ -116,17 +117,17 @@ export function WorkCaseStudyCard({
           </motion.div>
 
           <motion.p
-            className="mb-2 text-[13px] font-medium leading-[1.45] text-[#3d3d3d] sm:mb-3 sm:text-sm md:text-base"
+            className="mb-2 text-[14px] font-medium leading-[1.45] text-[#3d3d3d] sm:mb-3 md:text-base"
             variants={fadeUpVariants(reducedMotion, 10)}
           >
             {role}
           </motion.p>
 
           <motion.p
-            className={`whitespace-pre-line text-[14px] leading-[1.6] text-[#3d3d3d] ${
+            className={`whitespace-pre-line text-[16px] leading-[1.6] text-[#3d3d3d] ${
               isFeature
-                ? "mb-5 sm:mb-6 sm:text-[15px] sm:leading-[1.58] md:text-[18px] md:leading-[1.55]"
-                : "mb-6 sm:text-[14px] sm:leading-[1.6] md:text-[16px] md:leading-[1.58]"
+                ? "mb-5 sm:mb-6 sm:leading-[1.58] md:text-[18px] md:leading-[1.55]"
+                : "mb-6 sm:text-[16px] sm:leading-[1.6] md:text-[16px] md:leading-[1.58]"
             }`}
             variants={fadeUpVariants(reducedMotion, 10)}
           >
@@ -138,7 +139,8 @@ export function WorkCaseStudyCard({
           <motion.div variants={fadeUpVariants(reducedMotion, 10)}>
             <Link
               href={`/work/${project.slug}`}
-              className="group inline-flex h-11 items-center justify-center gap-1 rounded-full border border-[#171717] bg-white px-4 text-xs font-medium text-[#171717] transition-colors duration-200 hover:bg-[#171717] hover:text-white focus:bg-[#171717] focus:text-white focus:outline-none focus:ring-2 focus:ring-[#171717] focus:ring-offset-2 sm:h-10 sm:gap-2 sm:px-6 sm:text-[13px] md:h-14 md:px-8 md:text-base"
+              aria-label={`View Case Study: ${project.companyName ?? project.title}`}
+              className="group inline-flex min-h-11 items-center justify-center gap-1 rounded-full border border-[#171717] bg-white px-4 text-[13px] font-medium text-[#171717] transition-colors duration-200 hover:bg-[#171717] hover:text-white focus:bg-[#171717] focus:text-white focus:outline-none focus:ring-2 focus:ring-[#171717] focus:ring-offset-2 sm:min-h-11 sm:gap-2 sm:px-6 sm:text-[14px] md:min-h-14 md:px-8 md:text-base"
             >
               View Case Study
               <span

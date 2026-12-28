@@ -105,7 +105,7 @@ export function EditorialSection({
   const gridGap = compactGrid ? "md:gap-x-8" : "md:gap-x-12";
   return (
     <motion.section
-      className={`${muted ? "bg-[#f7f6f4]" : "bg-white"} ${sectionPadding}`}
+      className={`motion-reveal ${muted ? "bg-[#f7f6f4]" : "bg-white"} ${sectionPadding}`}
       initial="hidden"
       whileInView="visible"
       viewport={caseStudySectionViewport}
@@ -120,7 +120,7 @@ export function EditorialSection({
           variants={staggerContainerVariants(0.06)}
         >
           <motion.h2
-            className={`${SECTION_HEADING_CLASS} ${headingMax} ${title.includes("\n") ? "whitespace-pre-line" : ""}`}
+            className={`${SECTION_HEADING_CLASS} !mt-0 ${headingMax} ${title.includes("\n") ? "whitespace-pre-line" : ""}`}
             variants={fadeUpVariants(reducedMotion, 10)}
           >
             {title}

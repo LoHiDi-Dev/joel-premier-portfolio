@@ -7,13 +7,15 @@ export const LABEL_CLASS_DARK =
 export const SECTION_HEADING_CLASS =
   "mt-5 text-[28px] font-medium leading-[1.04] tracking-[-0.8px] text-[#171717] sm:text-[34px] md:text-[44px] md:tracking-[-1.1px]";
 export const BODY_CLASS =
-  "text-[15px] leading-[1.65] text-[#2d2d2d] sm:text-[16px] sm:leading-[1.62] md:text-[18px] md:leading-[1.66]";
+  "text-[16px] leading-[1.65] text-[#2d2d2d] sm:leading-[1.62] md:text-[18px] md:leading-[1.66] [text-wrap:pretty]";
 export const INLINE_LINK_CLASS =
   "font-medium text-[#171717] underline underline-offset-2 decoration-[#525252]/40 transition-colors hover:text-[#404040] hover:decoration-[#171717] focus:text-[#404040] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#171717] focus-visible:ring-offset-2";
 export const CARD_TITLE_CLASS =
   "text-[18px] font-medium leading-[1.12] tracking-[-0.35px] sm:text-[20px] md:text-[22px]";
 export const CAPTION_CLASS =
   "text-[14px] leading-[1.6] text-[#3d3d3d] sm:text-[15px] sm:leading-[1.62] md:text-[16px] md:leading-[1.62]";
+export const CARD_BODY_CLASS =
+  "text-[16px] leading-[1.65] [text-wrap:pretty]";
 
 export const SECTION_MAX = "max-w-[1280px]";
 export const CONTENT_MAX = "max-w-[46rem]";
@@ -33,6 +35,6 @@ export const EVIDENCE_ASPECT = "aspect-[4/3]";
 /** Subtle background tint for lead/anchor card in Key Design Decisions. Same on Ulta and Aetna. */
 export const LEAD_CARD_BG = "bg-[#f6f5f4]";
 
-export const SECTION_TIGHT = "px-4 py-16 sm:px-8 sm:py-18 md:px-12 md:py-22";
-export const SECTION_DEFAULT = "px-4 py-18 sm:px-8 sm:py-22 md:px-12 md:py-26";
-export const SECTION_LOOSE = "px-4 py-22 sm:px-8 sm:py-26 md:px-12 md:py-32";
+export const SECTION_TIGHT = "page-gutter py-14 sm:py-18 md:py-22";
+export const SECTION_DEFAULT = "page-gutter py-16 sm:py-20 md:py-24";
+export const SECTION_LOOSE = "page-gutter py-16 sm:py-20 md:py-24";

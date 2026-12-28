@@ -9,9 +9,8 @@ export default function Home() {
   return (
     <>
       <Header />
-      <Hero />
-
-      <main>
+      <main id="main-content">
+        <Hero />
         <HomeFeaturedWorkSection />
         <HomeMoreSelectedWorkSection />
         <ApproachSection />

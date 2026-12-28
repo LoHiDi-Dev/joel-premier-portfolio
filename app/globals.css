@@ -8,6 +8,50 @@
   --border: #e5e5e5;
   --accent-purple: #c294ff;
   --accent-yellow: #ffc042;
+  --page-gutter: 16px;
+  --page-max-width: 1280px;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --page-gutter: 32px;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --page-gutter: 48px;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --page-gutter: 64px;
+  }
+}
+
+@utility page-gutter {
+  padding-inline: var(--page-gutter);
+}
+
+@utility page-gutter-contained {
+  padding-inline: max(
+    var(--page-gutter),
+    calc((100% - var(--page-max-width)) / 2)
+  );
+}
+
+@utility profile-section {
+  padding-inline: var(--page-gutter);
+  padding-block: 40px;
+
+  @media (min-width: 640px) {
+    padding-block: 48px;
+  }
+
+  @media (min-width: 768px) {
+    padding-block: 64px;
+  }
 }
 
 @theme inline {
@@ -22,11 +66,46 @@ body {
   font-family: var(--font-inter), system-ui, sans-serif;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .featured-project-image,
+  .hero-decoration,
+  .motion-reveal,
+  .motion-reveal [style*="opacity"]:not([role="dialog"] *) {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+html {
+  position: relative;
+  scroll-padding-top: 72px;
+  scroll-padding-bottom: 16px;
+}
+
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: 88px;
+  }
+}
+
 /* Focus styles for accessibility */
 a:focus-visible,
 button:focus-visible {
   outline: 2px solid var(--foreground);
   outline-offset: 2px;
+}
+
+header[data-overlay="true"] nav[aria-label="Main navigation"] a:focus-visible {
+  outline-color: #ffffff;
+  box-shadow: 0 0 0 2px #171717;
+}
+
+main#main-content:focus {
+  outline: none;
+}
+
+a.focus-on-dark:focus-visible {
+  outline-color: #ffffff;
 }
 
 @media (max-width: 768px) {

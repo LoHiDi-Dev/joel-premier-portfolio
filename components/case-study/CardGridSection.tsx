@@ -1,19 +1,23 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { caseStudySectionViewport, fadeUpVariants, staggerContainerVariants } from "@/lib/motion";
+import {
+  caseStudySectionViewport,
+  fadeUpVariants,
+  staggerContainerVariants,
+} from "@/lib/motion";
 import {
   LABEL_CLASS,
   LABEL_CLASS_DARK,
   SECTION_HEADING_CLASS,
   CARD_TITLE_CLASS,
-  CAPTION_CLASS,
+  CARD_BODY_CLASS,
   SECTION_MAX,
   CONTENT_MAX_EDITORIAL,
   HEADING_MAX_EDITORIAL,
   RADIUS,
-  SECTION_TIGHT,
+  SECTION_DEFAULT,
   LEAD_CARD_BG,
 } from "./constants";
 import type { CardGridItem } from "./types";
@@ -40,7 +44,7 @@ export function CardGridSection({
 }: CardGridSectionProps) {
   return (
     <motion.section
-      className={`${dark ? "bg-[#171717] text-white" : "bg-white"} ${SECTION_TIGHT}`}
+      className={`motion-reveal ${dark ? "bg-[#171717] text-white" : "bg-white"} ${SECTION_DEFAULT}`}
       initial="hidden"
       whileInView="visible"
       viewport={caseStudySectionViewport}
@@ -86,7 +90,7 @@ export function CardGridSection({
 
                 {/* DESKTOP: static card */}
                 <article
-                  className={`hidden sm:block ${RADIUS} border cursor-default px-5 py-6 sm:px-6 sm:py-7 ${cardBg}`}
+                  className={`h-full hidden sm:block ${RADIUS} border cursor-default px-5 py-6 sm:px-6 sm:py-7 ${cardBg}`}
                 >
                   {numbered && (
                     <p
@@ -103,7 +107,7 @@ export function CardGridSection({
                     {item.title}
                   </h3>
                   <p
-                    className={`mt-5 ${CAPTION_CLASS} ${dark ? "text-white/78" : "text-[#525252]"}`}
+                    className={`mt-5 ${CARD_BODY_CLASS} ${dark ? "text-white/78" : "text-[#525252]"}`}
                   >
                     {item.description}
                   </p>
@@ -131,48 +135,50 @@ function MobileAccordionCard({
   cardNum: string;
 }) {
   const [open, setOpen] = useState(false);
+  const panelId = useId();
 
   return (
-    <div
-      className={`sm:hidden ${RADIUS} border ${cardBg} overflow-hidden`}
-    >
-      <button
-        type="button"
-        onClick={() => setOpen(!open)}
-        className="flex w-full items-start justify-between gap-3 px-5 py-4 text-left"
-        aria-expanded={open}
-      >
-        <div className="min-w-0 flex-1">
-          {numbered && (
-            <p
-              className={`mb-1 hidden text-[10px] font-semibold uppercase tracking-[1.8px] ${
-                dark ? "text-white/72" : "text-[#525252]"
-              }`}
-              aria-hidden="true"
-            >
-              {cardNum}
-            </p>
-          )}
-          <h3
-            className={`${CARD_TITLE_CLASS} ${dark ? "text-white" : "text-[#171717]"}`}
-          >
-            {item.title}
-          </h3>
-        </div>
-        <motion.span
-          animate={{ rotate: open ? 180 : 0 }}
-          transition={{
-            duration: 0.2,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-          className={`mt-1 flex-shrink-0 text-[18px] leading-none ${
-            dark ? "text-white/60" : "text-[#525252]"
-          }`}
-          aria-hidden="true"
+    <div className={`sm:hidden ${RADIUS} border ${cardBg} overflow-hidden`}>
+      <h3>
+        <button
+          type="button"
+          onClick={() => setOpen(!open)}
+          className="flex w-full items-start justify-between gap-3 px-5 py-4 text-left"
+          aria-expanded={open}
+          aria-controls={open ? panelId : undefined}
         >
-          ↓
-        </motion.span>
-      </button>
+          <div className="min-w-0 flex-1">
+            {numbered && (
+              <p
+                className={`mb-1 hidden text-[10px] font-semibold uppercase tracking-[1.8px] ${
+                  dark ? "text-white/72" : "text-[#525252]"
+                }`}
+                aria-hidden="true"
+              >
+                {cardNum}
+              </p>
+            )}
+            <span
+              className={`block ${CARD_TITLE_CLASS} ${dark ? "text-white" : "text-[#171717]"}`}
+            >
+              {item.title}
+            </span>
+          </div>
+          <motion.span
+            animate={{ rotate: open ? 180 : 0 }}
+            transition={{
+              duration: 0.2,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className={`mt-1 flex-shrink-0 text-[18px] leading-none ${
+              dark ? "text-white/60" : "text-[#525252]"
+            }`}
+            aria-hidden="true"
+          >
+            ↓
+          </motion.span>
+        </button>
+      </h3>
 
       <AnimatePresence initial={false}>
         {open && (
@@ -190,7 +196,8 @@ function MobileAccordionCard({
             className="overflow-hidden"
           >
             <p
-              className={`px-5 pb-4 ${CAPTION_CLASS} ${
+              id={panelId}
+              className={`px-5 pb-4 ${CARD_BODY_CLASS} ${
                 dark ? "text-white/78" : "text-[#525252]"
               }`}
             >
